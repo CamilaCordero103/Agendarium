@@ -295,7 +295,7 @@ const Almacen = (() => {
 
 // Carga el resto de la app solo cuando los datos ya están en memoria.
 // Cambia este número (junto con sw.js e index.html) en cada publicación: así nadie mezcla archivos viejos y nuevos.
-const VERSION_ARCHIVOS = '12';
+const VERSION_ARCHIVOS = '13';
 
 (function arrancarAgendarium() {
     // El orden importa: cada archivo puede usar lo que definieron los anteriores.
@@ -306,7 +306,7 @@ const VERSION_ARCHIVOS = '12';
         'semana.js', 'ano.js', 'casa.js', 'respaldo.js', 'agua.js', 'temporizador.js',
         'bienestar.js', 'scrapbook.js', 'billetera.js', 'despensa.js', 'dia-cozy.js',
         'arranque.js',
-        'billetera-extra.js', 'cuadernos.js', 'cuadernos-hoy.js', 'clima.js', 'extras.js', 'mi-espacio.js', 'rincon.js', 'ciclo.js', 'rutinas.js', 'rachas.js', 'mascota.js', 'buscar.js', 'nube.js'
+        'billetera-extra.js', 'cuadernos.js', 'cuadernos-hoy.js', 'clima.js', 'extras.js', 'mi-espacio.js', 'rincon.js', 'ciclo.js', 'rutinas.js', 'rachas.js', 'mascota.js', 'buscar.js', 'nube.js', 'guia.js'
     ].map(nombre => `js/${nombre}?v=${VERSION_ARCHIVOS}`);
 
     function cargarEnOrden(indice) {

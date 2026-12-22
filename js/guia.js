@@ -1,0 +1,198 @@
+// Agendarium · Guía: una mini sección que explica todo lo que se puede hacer (y cómo instalar la app).
+// Se abre desde "💡 Guía" en el menú. La primera vez que alguien entra sin datos, se abre sola.
+(function () {
+    const CLAVE_VISTA = 'pref_guia_vista';
+
+    // "ir": pestaña a la que lleva el botón. "abrir": id de un botón que se presiona (Mi espacio, Buscar…).
+    const SECCIONES = [
+        {
+            icono: '📲', titulo: 'Instálala como app', abierta: true, items: [
+                '<b>Android (Chrome):</b> toca <b>⋮</b> arriba a la derecha → <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>. Si en el menú de Agendarium aparece <b>📲 Instalar app</b>, también sirve.',
+                '<b>iPhone:</b> ábrela en <b>Safari</b> → botón <b>Compartir</b> (el cuadrado con la flecha ↑) → <b>Agregar a pantalla de inicio</b>.',
+                '<b>Computador (Chrome o Edge):</b> en la barra de direcciones aparece un ícono para instalarla.',
+                'Instalada, funciona sin internet y se actualiza sola.'
+            ]
+        },
+        {
+            icono: '☀️', titulo: 'Tu día en Hoy', ir: 'inicio', items: [
+                'Toca una <b>carita</b> cada vez que quieras: puedes registrar varios ánimos en el día (porque a veces parte bien y termina mal, o al revés).',
+                'Suma <b>vasos de agua</b> o marca té, café, jugo…: cada bebida cuenta lo que vale en agua.',
+                'Escribe tu <b>diario</b>, tus comidas y agrega fotos. Con <b>📸 Guardar Scrapbook</b> descargas tu día como una imagen bonita.',
+                'Desde las 18:00 aparece el <b>🌙 Cierre del día</b>: qué agradeces y qué quieres para mañana.',
+                '<b>Personalizar</b> (arriba) elige qué tarjetas ver y en qué orden. <b>Avisos</b> te recuerda eventos y tareas con hora.'
+            ]
+        },
+        {
+            icono: '✨', titulo: 'Stickers', ir: 'inicio', items: [
+                'En Hoy, en la tarjeta <b>📖 Diario</b>, toca <b>＋ Pegar un sticker</b> y elige uno. Puedes pegar hasta 4 por día.',
+                'Para despegar uno, solo tócalo.',
+                'También puedes decorar otros días: en <b>Mes</b> toca un día y busca <b>✨ Stickers del día</b>.',
+                'Tus stickers se ven pegaditos en el calendario del mes 🗓️.'
+            ]
+        },
+        {
+            icono: '🫶', titulo: 'Día suave', ir: 'inicio', items: [
+                'Para los días difíciles: toca <b>🫶 Día suave</b> arriba en Hoy y la app te muestra solo lo esencial.',
+                'Ese día, descansar también cuenta como cuidarte 🤍. Vuelve a tocarlo para ver todo de nuevo.'
+            ]
+        },
+        {
+            icono: '🌱', titulo: 'Tu brote', abrir: 'btn-mi-espacio', items: [
+                'Cada día sumas hasta 4 cuidados: 💧 tu meta de agua, 🐢 un hábito o rutina, ☑️ una tarea y 💭 tu ánimo o diario.',
+                'Con suficientes cuidados tu brote crece hasta florecer. Nunca se marchita: solo vuelve a brotar al empezar la semana (o el mes).',
+                'En <b>Mi espacio</b> eliges si brota cada semana o cada mes, y qué flor o cactus te sale al final 🌵🌸.'
+            ]
+        },
+        {
+            icono: '☑️', titulo: 'Tareas (y tareas que se repiten)', ir: 'tareas', items: [
+                'Escribe la tarea, elige cuándo y qué tan importante es.',
+                '🔁 En <b>¿Se repite?</b> eliges cada día, de lunes a viernes, cada semana, cada mes, cada año o días específicos. Al marcarla como hecha, vuelve sola en su próxima fecha.',
+                'Con <b>➡ Mover</b> la cambias de día o le cambias (o quitas) la repetición.'
+            ]
+        },
+        {
+            icono: '🐢', titulo: 'Hábitos y rutinas', ir: 'habitos', items: [
+                'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨.',
+                'Las <b>rutinas</b> son listas cortas (de mañana, de noche…) que se desmarcan solas cada día. Créalas con <b>🌅 Mis rutinas</b>.'
+            ]
+        },
+        {
+            icono: '📓', titulo: 'Notas y cuadernos', ir: 'cuadernos', items: [
+                '<b>Notas:</b> un muro de post-its para cosas rápidas.',
+                '<b>Cuadernos:</b> notas largas con títulos, listas y casillas, ordenadas en cuadernos. Puedes exportarlas a PDF, Word o texto.',
+                'Desde Hoy también puedes leer tus cuadernos sin cambiar de pestaña.'
+            ]
+        },
+        {
+            icono: '👛', titulo: 'Billetera y despensa', ir: 'billetera', items: [
+                'Registra ingresos y gastos por categoría, define presupuestos y movimientos fijos (sueldo, arriendo, suscripciones…).',
+                'En <b>Despensa</b> anotas lo que tienes en casa y armas tu lista de compras 🛒.'
+            ]
+        },
+        {
+            icono: '🫙', titulo: 'Mi rincón', ir: 'rincon', items: [
+                '<b>Frasco de momentos lindos:</b> guarda algo bonito que pasó y, cuando lo necesites, saca un recuerdo al azar.',
+                '<b>Cartas para tu yo del futuro:</b> se abren en una semana, un mes, tu cumpleaños o la fecha que elijas.',
+                'También hay cartas para cuando estés con rabia 😡, con bajón 😔 o necesites ánimo: la app te las ofrece cuando marcas esa carita.'
+            ]
+        },
+        {
+            icono: '📅', titulo: 'Semana, mes y año', ir: 'semanal', items: [
+                '<b>Semana:</b> tu enfoque y el <b>✨ Resumen de la semana</b>.',
+                '<b>Mes:</b> toca un día para ver o editar todo lo que pasó ese día.',
+                '<b>Año:</b> tus metas y tu año en píxeles de colores según tu ánimo.',
+                '🕰️ <b>Un día como hoy</b> (en Hoy) te muestra lo que viviste hace un mes o un año.'
+            ]
+        },
+        {
+            icono: '🔍', titulo: 'Buscar', abrir: 'btn-buscar', items: [
+                'Busca en todo: tareas, notas, diario, cartas, gastos… Da lo mismo si escribes con o sin tildes.',
+                'Atajo en el computador: <b>Ctrl + K</b> o la tecla <b>/</b>.'
+            ]
+        },
+        {
+            icono: '⚙️', titulo: 'Mi espacio', abrir: 'btn-mi-espacio', items: [
+                'Tu nombre, tu cumpleaños, tu color favorito, el fondo según la estación y los sonidos.',
+                'Elige una <b>mascota</b> 🐾 que te acompañe, mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.'
+            ]
+        },
+        {
+            icono: '💾', titulo: 'Tus datos', abrir: 'btn-modal-backup', items: [
+                'Todo se guarda en tu propio dispositivo: nadie más lo ve.',
+                'En <b>Copia de Seguridad</b> puedes descargar una copia o conectar tu Google Drive para tener respaldo automático y el celular igual que el computador.',
+                'Si Drive te pide <b>Volver a conectar</b>, es normal: un toque y listo.'
+            ]
+        }
+    ];
+
+    const sinTildes = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    // ---------- Ventana ----------
+    const modal = document.createElement('div');
+    modal.id = 'modal-guia';
+    modal.className = 'modal oculto';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'titulo-modal-guia');
+    modal.innerHTML = `
+        <div class="contenido-modal papel-organico modal-guia">
+            <span class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+            <h3 id="titulo-modal-guia">💡 Todo lo que puedes hacer</h3>
+            <p class="texto-ayuda">Agendarium es tu agenda cozy: tu día, tus tareas, tus hábitos y tus cositas lindas en un solo lugar. Toca un tema para ver cómo funciona.</p>
+            <input type="search" id="buscar-guia" class="input-estetico" placeholder="🔍 ¿Qué quieres aprender? (ej: stickers)" aria-label="Buscar en la guía">
+            <div id="secciones-guia" class="secciones-guia"></div>
+            <p id="sin-resultados-guia" class="texto-ayuda oculto">No encontré ese tema 🤔. Prueba con otra palabra.</p>
+        </div>`;
+    document.body.appendChild(modal);
+
+    const contenedor = modal.querySelector('#secciones-guia');
+    const buscador = modal.querySelector('#buscar-guia');
+    const sinResultados = modal.querySelector('#sin-resultados-guia');
+
+    SECCIONES.forEach(sec => {
+        const det = document.createElement('details');
+        det.className = 'seccion-guia';
+        if (sec.abierta) det.open = true;
+        det.dataset.abiertaInicial = sec.abierta ? '1' : '';
+        const lista = sec.items.map(i => `<li>${i}</li>`).join('');
+        const accion = (sec.ir || sec.abrir)
+            ? `<button type="button" class="btn-ir-guia">Ir a ${sec.titulo.split(' (')[0]} →</button>` : '';
+        det.innerHTML = `<summary><span class="icono-guia" aria-hidden="true">${sec.icono}</span>${sec.titulo}</summary>
+            <ul>${lista}</ul>${accion}`;
+        det.dataset.texto = sinTildes(sec.titulo + ' ' + sec.items.join(' ').replace(/<[^>]+>/g, ''));
+        const btn = det.querySelector('.btn-ir-guia');
+        if (btn) btn.addEventListener('click', () => {
+            cerrar();
+            if (sec.ir && typeof mostrarPestana === 'function') mostrarPestana(sec.ir);
+            if (sec.abrir) setTimeout(() => document.getElementById(sec.abrir)?.click(), 50);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        contenedor.appendChild(det);
+    });
+
+    buscador.addEventListener('input', () => {
+        const q = sinTildes(buscador.value.trim());
+        let visibles = 0;
+        contenedor.querySelectorAll('.seccion-guia').forEach(det => {
+            const coincide = !q || det.dataset.texto.includes(q);
+            det.classList.toggle('oculto', !coincide);
+            det.open = q ? coincide : !!det.dataset.abiertaInicial;
+            if (coincide) visibles++;
+        });
+        sinResultados.classList.toggle('oculto', visibles > 0);
+    });
+
+    function abrir() {
+        buscador.value = '';
+        buscador.dispatchEvent(new Event('input'));
+        modal.classList.remove('oculto');
+        modal.querySelector('.contenido-modal').scrollTop = 0;
+        try { localStorage.setItem(CLAVE_VISTA, '1'); } catch (e) { /* sin preferencia guardada */ }
+    }
+    function cerrar() { modal.classList.add('oculto'); }
+
+    modal.querySelector('.cerrar').addEventListener('click', cerrar);
+    modal.querySelector('.cerrar').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cerrar(); } });
+    modal.addEventListener('click', (e) => { if (e.target === modal) cerrar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('oculto')) cerrar(); });
+
+    const btnGuia = document.getElementById('btn-guia');
+    if (btnGuia) btnGuia.addEventListener('click', abrir);
+
+    // ---------- Primera vez ----------
+    // Alguien nuevo (sin datos propios) ve la guía sola; quien ya usaba la app recibe solo un aviso.
+    let vista = false;
+    try { vista = localStorage.getItem(CLAVE_VISTA) === '1'; } catch (e) { /* sin preferencia guardada */ }
+    if (!vista) {
+        const propias = Almacen.claves().filter(c => !c.startsWith('__') && c !== 'mis_cuadernos_agenda');
+        setTimeout(() => {
+            if (propias.length === 0) abrir();
+            else {
+                try { localStorage.setItem(CLAVE_VISTA, '1'); } catch (e) { /* sin preferencia guardada */ }
+                if (typeof mostrarToast === 'function') mostrarToast('💡 Nuevo: en el menú tienes una Guía con todo lo que puedes hacer.', 6000);
+            }
+        }, 1200);
+    }
+
+    window.Guia = { abrir };
+})();

@@ -2449,7 +2449,7 @@ body.modo-oscuro .pill-tag-nota { background: rgba(255, 255, 255, 0.8); color: #
     body { padding-top: 55px; }
 
     .app-layout {
-        flex-direction: column; width: 100vw; max-width: 100vw;
+        flex-direction: column; width: 100%; max-width: 100%;
         margin: 10px 0 0 0; border-radius: 20px 20px 0 0;
         box-shadow: none; border: none;
     }
@@ -3873,3 +3873,33 @@ body.modo-oscuro .dias-repetir button.activo { color: #1f1f1f; }
 @media (prefers-reduced-motion: reduce) {
     .emoji-mascota, .extra-mascota, .cuerpo-mascota .emoji-mascota { animation: none !important; }
 }
+
+/* =========================================================
+   --- GUÍA: todo lo que puedes hacer ---
+   ========================================================= */
+.modal-guia { width: 620px; max-width: 94vw; }
+.modal-guia > .texto-ayuda { margin: 6px 0 12px; }
+.modal-guia #buscar-guia { width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+.secciones-guia { display: flex; flex-direction: column; gap: 8px; }
+.seccion-guia {
+    background: var(--superficie-2); border: 1px solid var(--borde-suave);
+    border-radius: 14px; padding: 0 14px; transition: background .2s;
+}
+.seccion-guia[open] { background: var(--acento-suave); padding-bottom: 12px; }
+.seccion-guia summary {
+    list-style: none; cursor: pointer; padding: 11px 0; font-weight: 700;
+    color: var(--texto-oscuro); display: flex; align-items: center; gap: 10px;
+}
+.seccion-guia summary::-webkit-details-marker { display: none; }
+.seccion-guia summary::after { content: '›'; margin-left: auto; font-size: 20px; color: var(--texto-suave); transition: transform .2s; }
+.seccion-guia[open] summary::after { transform: rotate(90deg); }
+.icono-guia { font-size: 20px; width: 26px; text-align: center; }
+.seccion-guia ul { margin: 0 0 4px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.seccion-guia li { font-size: 14px; line-height: 1.5; color: var(--texto-oscuro); }
+.seccion-guia li b { color: var(--acento-texto); }
+.btn-ir-guia {
+    margin-top: 8px; margin-left: 20px; border: none; border-radius: 999px; cursor: pointer;
+    padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700;
+    background: var(--acento); color: #fff;
+}
+.btn-ir-guia:hover { filter: brightness(1.05); }
