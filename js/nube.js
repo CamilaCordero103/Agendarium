@@ -6,7 +6,7 @@
 
 (function iniciarNube() {
     // Se obtiene una sola vez al registrar Agendarium en Google Cloud Console (no es secreto).
-    const GOOGLE_CLIENT_ID = '';
+    const GOOGLE_CLIENT_ID = '276832495802-l3he1orddcfr3jro7105ku0qr95m895s.apps.googleusercontent.com';
 
     const ALCANCE = 'https://www.googleapis.com/auth/drive.file';
     const NOMBRE_ARCHIVO = 'Agendarium - respaldo.json';
