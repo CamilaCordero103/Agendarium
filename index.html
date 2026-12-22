@@ -2,13 +2,26 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Favicon con Emoji de Nube ☁️ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Agendarium: tu agenda, diario, hábitos, finanzas y despensa en un solo lugar.">
+    <!-- Favicon con emoji de brote 🌱 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
     <title>Agendarium</title>
+
+    <!-- App instalable (PWA) -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#5798D7">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Agendarium">
+
     <link rel="stylesheet" href="style.css">
-    <!-- Librería html2canvas para generar la imagen Scrapbook -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
+    <script src="js/tema.js"></script>
+    <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
 
@@ -16,25 +29,37 @@
 
     <!-- CONTENEDOR PRINCIPAL DASHBOARD -->
     <div class="app-layout">
+        <script>
+            // La barra minimizada es una preferencia de cada dispositivo.
+            try { if (localStorage.getItem('pref_sidebar_mini') === '1') document.currentScript.parentElement.classList.add('sidebar-mini'); } catch (e) {}
+        </script>
         
         <!-- PANEL LATERAL IZQUIERDO -->
         <aside class="sidebar">
             <div class="sidebar-brand">
-                <span class="brand-icon">☁️</span>
-                <h3>¡Hola tú!</h3>
+                <button type="button" id="btn-brote" class="brand-icon btn-brote" aria-label="Tu brote y Mi espacio" data-tooltip="">🌱</button>
+                <button type="button" id="btn-saludo" class="btn-saludo" aria-label="Abrir Mi espacio"><h3 id="saludo-sidebar">¡Hola tú!</h3></button>
+                <button type="button" id="btn-colapsar-sidebar" class="btn-colapsar-sidebar" aria-label="Minimizar menú" aria-expanded="true" title="Minimizar menú">
+                    <span aria-hidden="true">«</span>
+                </button>
             </div>
 
             <nav class="pestanas">
-                <button class="btn-pestana activa" data-destino="inicio">☀️ Hoy</button>
-                <button class="btn-pestana" data-destino="semanal">📅 Semana</button>
-                <button class="btn-pestana" data-destino="calendario">🗓️ Mes</button>
-                <button class="btn-pestana" data-destino="anual">🎯 Año</button>
-                <button class="btn-pestana" data-destino="tareas">☑️ Tareas</button>
-                <button class="btn-pestana" data-destino="habitos">🐸 Hábitos</button>
-                <button class="btn-pestana" data-destino="notas">📌 Notas</button>
-                <button class="btn-pestana" data-destino="billetera">👛 Billetera</button>
-                <button class="btn-pestana" data-destino="despensa">🛒 Despensa</button>
-                <button type="button" id="btn-modal-backup" class="btn-pestana" style="margin-top: 15px; color: var(--iced-denim); font-weight: 800;">💾 Copia de Seguridad</button>
+                <button class="btn-pestana activa" data-destino="inicio" aria-label="Hoy"><span class="icono-pestana" aria-hidden="true">☀️</span><span class="texto-pestana">Hoy</span></button>
+                <button class="btn-pestana" data-destino="semanal" aria-label="Semana"><span class="icono-pestana" aria-hidden="true">📅</span><span class="texto-pestana">Semana</span></button>
+                <button class="btn-pestana" data-destino="calendario" aria-label="Mes"><span class="icono-pestana" aria-hidden="true">🗓️</span><span class="texto-pestana">Mes</span></button>
+                <button class="btn-pestana" data-destino="anual" aria-label="Año"><span class="icono-pestana" aria-hidden="true">🎯</span><span class="texto-pestana">Año</span></button>
+                <button class="btn-pestana" data-destino="tareas" aria-label="Tareas"><span class="icono-pestana" aria-hidden="true">☑️</span><span class="texto-pestana">Tareas</span></button>
+                <button class="btn-pestana" data-destino="habitos" aria-label="Hábitos"><span class="icono-pestana" aria-hidden="true">🐢</span><span class="texto-pestana">Hábitos</span></button>
+                <button class="btn-pestana" data-destino="notas" aria-label="Notas"><span class="icono-pestana" aria-hidden="true">📌</span><span class="texto-pestana">Notas</span></button>
+                <button class="btn-pestana" data-destino="cuadernos" aria-label="Cuadernos"><span class="icono-pestana" aria-hidden="true">📓</span><span class="texto-pestana">Cuadernos</span></button>
+                <button class="btn-pestana" data-destino="billetera" aria-label="Billetera"><span class="icono-pestana" aria-hidden="true">👛</span><span class="texto-pestana">Billetera</span></button>
+                <button class="btn-pestana" data-destino="despensa" aria-label="Despensa"><span class="icono-pestana" aria-hidden="true">🛒</span><span class="texto-pestana">Despensa</span></button>
+                <button class="btn-pestana" data-destino="rincon" aria-label="Mi rincón"><span class="icono-pestana" aria-hidden="true">🫙</span><span class="texto-pestana">Mi rincón</span></button>
+                <button type="button" id="btn-buscar" class="btn-pestana btn-pestana-especial" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)"><span class="icono-pestana" aria-hidden="true">🔍</span><span class="texto-pestana">Buscar</span></button>
+                <button type="button" id="btn-mi-espacio" class="btn-pestana btn-pestana-especial" aria-label="Mi espacio"><span class="icono-pestana" aria-hidden="true">⚙️</span><span class="texto-pestana">Mi espacio</span></button>
+                <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de Seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de Seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
+                <button type="button" id="btn-instalar-app" class="btn-pestana btn-pestana-especial oculto" aria-label="Instalar app"><span class="icono-pestana" aria-hidden="true">📲</span><span class="texto-pestana">Instalar app</span></button>
             </nav>
         </aside>
 
@@ -45,11 +70,72 @@
             <section id="inicio" class="pagina activa">
                 <div class="encabezado-hoy">
                     <div class="cabecera-hoy-flex">
-                        <h2>☀️ Hoy</h2>
-                        <span id="hoy-fase-lunar" class="badge-fase-lunar">🌕 Cargar Luna...</span>
+                        <h2 class="titulo-con-fecha">☀️ Hoy<span id="fecha-titulo-hoy" class="fecha-titulo"></span></h2>
+                        <div class="badges-hoy-flex">
+                            <div class="clima-wrapper">
+                                <button type="button" id="btn-avisos" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Avisos de eventos y tareas con hora">🔕 Avisos</button>
+                                <div id="panel-avisos" class="panel-clima panel-personalizar oculto" role="dialog" aria-label="Avisos">
+                                    <div class="detalle-clima-titulo">🔔 Avisos con hora</div>
+                                    <label class="fila-aviso-config">
+                                        <input type="checkbox" id="check-avisos-activos">
+                                        <span>Avisarme de eventos y tareas que tengan hora</span>
+                                    </label>
+                                    <label class="fila-aviso-config">
+                                        <span>Avisar</span>
+                                        <select id="select-minutos-aviso" class="select-estetico select-mini">
+                                            <option value="0">a la hora exacta</option>
+                                            <option value="5">5 min antes</option>
+                                            <option value="10" selected>10 min antes</option>
+                                            <option value="15">15 min antes</option>
+                                            <option value="30">30 min antes</option>
+                                            <option value="60">1 hora antes</option>
+                                        </select>
+                                    </label>
+                                    <div id="proximos-avisos" class="proximos-avisos"></div>
+                                    <button type="button" id="btn-probar-aviso" class="btn-estetico-secundario btn-ancho">🔔 Probar un aviso</button>
+                                    <p class="nota-mini">Los avisos llegan mientras Agendarium esté abierta (aunque sea en otra pestaña o minimizada). Se configuran en cada dispositivo.</p>
+                                </div>
+                            </div>
+                            <button type="button" id="badge-ciclo" class="badge-fase-lunar badge-clima badge-ciclo oculto" title="Tu ciclo: toca para registrar hoy"></button>
+                            <button type="button" id="btn-dia-suave" class="badge-fase-lunar badge-clima" aria-pressed="false" title="Para días difíciles: solo lo esencial">🫶 Día suave</button>
+                            <div class="clima-wrapper">
+                                <button type="button" id="btn-personalizar-hoy" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Elegir qué tarjetas ver y en qué orden">⚙️ Personalizar</button>
+                                <div id="panel-personalizar-hoy" class="panel-clima panel-personalizar oculto" role="dialog" aria-label="Personalizar Hoy">
+                                    <div class="detalle-clima-titulo">⚙️ Tu vista de Hoy</div>
+                                    <p class="nota-mini u-mt-0">Marca lo que quieres ver y ordénalo con las flechas. Se guarda en este dispositivo.</p>
+                                    <ul id="lista-personalizar-hoy" class="lista-personalizar-hoy"></ul>
+                                    <button type="button" id="btn-restablecer-hoy" class="btn-estetico-secundario btn-ancho">↺ Restablecer</button>
+                                </div>
+                            </div>
+                            <span id="hoy-fase-lunar" class="badge-fase-lunar">🌕 Cargar Luna...</span>
+                            <div class="clima-wrapper">
+                                <button type="button" id="badge-clima" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false">🌤️ Ver clima</button>
+                                <div id="panel-clima" class="panel-clima oculto" role="dialog" aria-label="Configurar clima">
+                                    <div id="detalle-clima" class="detalle-clima"></div>
+                                    <label for="input-ciudad-clima" class="label-mini">Ciudad:</label>
+                                    <div class="mini-form-inline">
+                                        <input type="text" id="input-ciudad-clima" class="input-estetico" placeholder="Ej: Santiago, Valparaíso...">
+                                        <button type="button" id="btn-buscar-ciudad-clima" class="btn-pill-mini">Buscar</button>
+                                    </div>
+                                    <button type="button" id="btn-ubicacion-clima" class="btn-estetico-secundario btn-ancho">📍 Usar mi ubicación</button>
+                                    <p class="nota-mini">El pronóstico viene de Open-Meteo (gratuito, sin cuenta). Solo se envía la ciudad o las coordenadas.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="caja-frase">
                         <p id="frase-motivacional" class="frase-motivacional"></p>
+                    </div>
+                    <p id="nota-de-ayer" class="nota-de-ayer oculto"></p>
+                    <button type="button" id="aviso-carta" class="aviso-carta oculto"></button>
+                    <button type="button" id="aviso-resumen-semana" class="aviso-carta aviso-resumen-semana oculto">✨ Tu semana terminó. ¿Vemos tu resumen?</button>
+                    <div id="banner-dia-suave" class="banner-dia-suave oculto" role="status">
+                        <p class="titulo-dia-suave">🫶 Hoy es un día suave</p>
+                        <p>Basta con lo justo. Toma agua, come algo rico, descansa sin culpa y sé amable contigo. Lo demás puede esperar.</p>
+                        <div class="acciones-dia-suave">
+                            <button type="button" id="btn-suave-recuerdo" class="btn-estetico-secundario btn-compacto">🫙 Un recuerdo lindo</button>
+                            <button type="button" id="btn-suave-carta" class="btn-estetico-secundario btn-compacto oculto">💛 Leer una carta para mí</button>
+                        </div>
                     </div>
                 </div>
 
@@ -57,15 +143,17 @@
                     <!-- Fila Superior -->
                     <div class="fila-cuadros-superiores">
                         <!-- Card Ánimo -->
-                        <div class="tarjeta-hoy">
+                        <div class="tarjeta-hoy" data-tarjeta="animo" data-nombre="💭 Ánimo" data-tamano="chica">
                             <h3>💭 Ánimo de Hoy</h3>
+                            <p class="texto-ayuda u-mb-8">¿Cómo te sientes ahora? Puedes sumar más de uno.</p>
                             <div class="selector-animo hoy-animo">
-                                <button type="button" class="btn-animo-hoy" data-animo="😄">😄</button>
-                                <button type="button" class="btn-animo-hoy" data-animo="🙂">🙂</button>
-                                <button type="button" class="btn-animo-hoy" data-animo="😐">😐</button>
-                                <button type="button" class="btn-animo-hoy" data-animo="😔">😔</button>
-                                <button type="button" class="btn-animo-hoy" data-animo="😡">😡</button>
+                                <button type="button" class="btn-animo-hoy" data-animo="😄" aria-label="Ánimo: Muy bien" title="Muy bien">😄</button>
+                                <button type="button" class="btn-animo-hoy" data-animo="🙂" aria-label="Ánimo: Bien" title="Bien">🙂</button>
+                                <button type="button" class="btn-animo-hoy" data-animo="😐" aria-label="Ánimo: Normal" title="Normal">😐</button>
+                                <button type="button" class="btn-animo-hoy" data-animo="😔" aria-label="Ánimo: Con bajón" title="Con bajón">😔</button>
+                                <button type="button" class="btn-animo-hoy" data-animo="😡" aria-label="Ánimo: Con rabia" title="Con rabia">😡</button>
                             </div>
+                            <div id="recorrido-animo-hoy" class="recorrido-animos" aria-live="polite"></div>
                             
                             <div class="caja-medidor-animo">
                                 <label>📊 Medidor del Mes:</label>
@@ -81,30 +169,31 @@
                         </div>
 
                         <!-- Card Eventos Hoy -->
-                        <div class="tarjeta-hoy">
+                        <div class="tarjeta-hoy" data-tarjeta="eventos" data-nombre="🎉 Eventos" data-tamano="chica">
                             <h3>🎉 Eventos de Hoy</h3>
                             <div class="input-evento-wrapper">
                                 <select id="select-tipo-evento-hoy" class="select-estetico"></select>
                                 <input type="text" id="input-evento-hoy" class="input-estetico" placeholder="Nuevo evento...">
-                                <button type="button" id="btn-add-evento-hoy" class="btn-accion-icono">+</button>
+                                <input type="time" id="hora-evento-hoy" class="input-estetico input-hora" aria-label="Hora del evento (opcional)" title="Hora (opcional, para recibir aviso)">
+                                <button type="button" id="btn-add-evento-hoy" aria-label="Agregar evento" class="btn-accion-icono">+</button>
                             </div>
                             <ul id="mini-eventos-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
 
                         <!-- Card Tareas Hoy -->
-                        <div class="tarjeta-hoy">
+                        <div class="tarjeta-hoy" data-tarjeta="tareas" data-nombre="☑️ Tareas" data-tamano="chica">
                             <h3>☑️ Tareas de Hoy</h3>
                             <div class="mini-form-inline">
                                 <input type="text" id="input-tarea-hoy" placeholder="Nueva tarea para hoy...">
-                                <button type="button" id="btn-add-tarea-hoy" class="btn-accion-icono">+</button>
+                                <button type="button" id="btn-add-tarea-hoy" aria-label="Agregar tarea" class="btn-accion-icono">+</button>
                             </div>
                             <ul id="mini-tareas-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
                     </div>
 
                     <!-- Card Control de Hidratación -->
-                    <div class="tarjeta-hoy tarjeta-hidratacion">
-                        <div class="cabecera-card-flex" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="tarjeta-hoy tarjeta-hidratacion" data-tarjeta="agua" data-nombre="💧 Hidratación">
+                        <div class="cabecera-card-flex fila-entre">
                             <h3>💧 Control de Hidratación</h3>
                             <span id="badge-agua-hoy" class="badge-progreso">0/8 vasos (0ml)</span>
                         </div>
@@ -118,16 +207,21 @@
                             <div class="col-controles-agua">
                                 <div id="fila-iconos-vasos" class="fila-iconos-vasos"></div>
                                 <div class="botones-agua-flex">
-                                    <button type="button" id="btn-restar-agua" class="btn-estetico-secundario" style="padding: 4px 10px; font-size: 11px;">-1 Vaso</button>
-                                    <button type="button" id="btn-sumar-agua" class="btn-estetico-principal" style="padding: 4px 12px; font-size: 11px;">+1 Vaso (250ml)</button>
+                                    <button type="button" id="btn-restar-agua" class="btn-estetico-secundario btn-compacto">-1 Vaso</button>
+                                    <button type="button" id="btn-sumar-agua" class="btn-estetico-principal btn-compacto">+1 Vaso (250ml)</button>
                                 </div>
+                                <div class="bebidas-agua" role="group" aria-label="Sumar otra bebida">
+                                    <span class="etiqueta-bebidas">¿Otra cosa?</span>
+                                    <div id="botones-bebidas" class="botones-bebidas"></div>
+                                </div>
+                                <div id="bebidas-de-hoy" class="bebidas-de-hoy" aria-live="polite"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- CARD TEMPORIZADOR COZY -->
-                    <div class="tarjeta-hoy tarjeta-pomodoro">
-                        <div class="cabecera-card-flex" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div class="tarjeta-hoy tarjeta-pomodoro" data-tarjeta="temporizador" data-nombre="⏱️ Temporizador">
+                        <div class="cabecera-card-flex fila-entre u-envolver u-gap-8">
                             <h3>⏱️ Temporizador</h3>
                             <div class="pills-filtros-semana">
                                 <button type="button" id="btn-pomo-pomodoro" class="btn-filtro-semana activo">🍅 Pomodoro</button>
@@ -147,7 +241,7 @@
                                         <input type="number" id="input-pomo-horas" min="0" max="23" value="0" placeholder="0">
                                         <label>hs</label>
                                     </div>
-                                    <span style="font-weight: 800; color: var(--iced-denim);">:</span>
+                                    <span class="texto-acento">:</span>
                                     <div class="grupo-input-tiempo">
                                         <input type="number" id="input-pomo-minutos" min="0" max="59" value="45" placeholder="45">
                                         <label>min</label>
@@ -164,9 +258,9 @@
                     </div>
 
                     <!-- Fila Hábitos Hoy -->
-                    <div class="tarjeta-hoy tarjeta-rectangulo-medio">
+                    <div class="tarjeta-hoy tarjeta-rectangulo-medio" data-tarjeta="habitos" data-nombre="🐢 Hábitos del día">
                         <div class="cabecera-habitos-hoy">
-                            <h3>🐸 Rastreador de Hábitos del Día</h3>
+                            <h3>🐢 Rastreador de Hábitos del Día</h3>
                             <span id="progreso-habitos-texto" class="badge-progreso">0/0 completados</span>
                         </div>
                         
@@ -186,7 +280,7 @@
                                     <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="6" checked> S</label>
                                     <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="0" checked> D</label>
                                 </div>
-                                <div id="contenedor-habitos-hoy" class="grid-habitos-hoy" style="margin-top: 10px;"></div>
+                                <div id="contenedor-habitos-hoy" class="grid-habitos-hoy u-mt-10"></div>
                             </div>
 
                             <div class="col-habitos-hoy-pixel">
@@ -198,14 +292,63 @@
                     </div>
 
                     <!-- Fila Diario y Comidas -->
-                    <div class="tarjeta-hoy tarjeta-rectangulo-grande">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <!-- Rutinas -->
+                    <div class="tarjeta-hoy tarjeta-rutinas" data-tarjeta="rutinas" data-nombre="🌅 Rutinas">
+                        <div class="fila-entre u-gap-8">
+                            <h3>🌅 Rutinas</h3>
+                            <button type="button" id="btn-editar-rutinas" class="btn-pill-mini">✏️ Editar</button>
+                        </div>
+                        <div id="rutinas-hoy" class="rutinas-hoy"></div>
+                    </div>
+
+                    <!-- Un día como hoy (solo aparece si hay recuerdos) -->
+                    <div class="tarjeta-hoy tarjeta-recuerdo sin-recuerdos" data-tarjeta="recuerdo" data-nombre="🕰️ Un día como hoy">
+                        <h3>🕰️ Un día como hoy</h3>
+                        <div id="lista-dia-como-hoy" class="lista-dia-como-hoy"></div>
+                    </div>
+
+                    <!-- Mini visor de Cuadernos -->
+                    <div class="tarjeta-hoy tarjeta-cuadernos-hoy" data-tarjeta="cuadernos" data-nombre="📓 Cuadernos">
+                        <div class="fila-entre u-envolver u-gap-8">
+                            <h3>📓 Mis Cuadernos</h3>
+                            <div class="acciones-cuadernos-hoy">
+                                <select id="select-nueva-nota-hoy" class="select-estetico select-compacto" aria-label="Crear una nota ligada a hoy">
+                                    <option value="">＋ Nueva nota de hoy…</option>
+                                    <option value="blanco">📝 En blanco</option>
+                                    <option value="diario">☀️ Diario</option>
+                                    <option value="compras">🛒 Lista de compras</option>
+                                    <option value="reunion">👥 Reunión</option>
+                                    <option value="receta">🍲 Receta</option>
+                                    <option value="libro">📚 Libro o película</option>
+                                    <option value="viaje">🧳 Viaje</option>
+                                    <option value="semana">🗓️ Plan de la semana</option>
+                                </select>
+                                <button type="button" id="btn-ir-cuadernos-hoy" class="btn-estetico-secundario btn-compacto">Ver todo →</button>
+                            </div>
+                        </div>
+                        <div class="barra-cuadernos-hoy">
+                            <div class="pills-cuadernos-hoy" role="group" aria-label="Qué notas mostrar">
+                                <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="hoy">📅 De hoy</button>
+                                <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="fijadas">📌 Fijadas</button>
+                                <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="recientes">🕐 Recientes</button>
+                            </div>
+                            <input type="search" id="buscar-cuadernos-hoy" class="input-estetico input-buscar-cuadernos-hoy" placeholder="🔍 Buscar en tus notas…" aria-label="Buscar en tus notas">
+                        </div>
+                        <div class="cuerpo-cuadernos-hoy">
+                            <ul id="lista-cuadernos-hoy" class="lista-cuadernos-hoy" aria-label="Notas"></ul>
+                            <div id="visor-cuadernos-hoy" class="visor-cuadernos-hoy" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario, comidas y fotos">
+                        <div class="fila-entre">
                             <h3>📖 Resumen y Diario Personal</h3>
                             <button type="button" id="btn-scrapbook-hoy" class="btn-estetico-secundario">📸 Guardar Scrapbook</button>
                         </div>
+                        <div id="stickers-hoy" class="stickers-dia stickers-hoy"></div>
                         <textarea id="hoy-resumen" class="auto-expand textarea-grande-hoy" placeholder="Escribe aquí tu diario o resumen del día..."></textarea>
 
-                        <h3 style="margin-top: 14px;">🍽️ Registro de Comidas</h3>
+                        <h3 class="u-mt-14">🍽️ Registro de Comidas</h3>
                         <div class="grid-comidas-cuatro">
                             <input type="text" id="hoy-desayuno" class="input-estetico" placeholder="☕ Desayuno...">
                             <input type="text" id="hoy-almuerzo" class="input-estetico" placeholder="🥗 Almuerzo...">
@@ -213,14 +356,14 @@
                             <input type="text" id="hoy-snacks" class="input-estetico" placeholder="🍎 Snacks...">
                         </div>
                         
-                        <div class="sub-campos-resumen" style="margin-top: 12px;">
+                        <div class="sub-campos-resumen u-mt-12">
                             <div class="campo-mitad">
                                 <label>🧹 Tareas de la Casa de Hoy:</label>
                                 <div class="mini-form-inline">
                                     <input type="text" id="input-tarea-casa-hoy" class="input-estetico" placeholder="Agregar tarea de casa (Enter)...">
-                                    <button type="button" id="btn-add-tarea-casa-hoy" class="btn-accion-icono">+</button>
+                                    <button type="button" id="btn-add-tarea-casa-hoy" aria-label="Agregar tarea de la casa" class="btn-accion-icono">+</button>
                                 </div>
-                                <ul id="lista-tareas-casa-hoy" class="mini-lista-hoy interactiva" style="margin-top: 6px;"></ul>
+                                <ul id="lista-tareas-casa-hoy" class="mini-lista-hoy interactiva u-mt-6"></ul>
                             </div>
                             <div class="campo-mitad">
                                 <label>🎨 Hobbies / Pasatiempos:</label>
@@ -228,11 +371,38 @@
                             </div>
                         </div>
 
-                        <div class="campo-fotos-hoy" style="margin-top: 12px;">
+                        <div class="campo-fotos-hoy u-mt-12">
                             <label>📸 Capturas / Recuerdos de Hoy:</label>
-                            <input type="file" id="hoy-input-imagen" accept="image/*" multiple style="display: none;">
+                            <input class="u-escondido" type="file" id="hoy-input-imagen" accept="image/*" multiple>
                             <button type="button" id="hoy-btn-subir-imagen" class="btn-estetico-secundario">📁 Adjuntar fotos</button>
                             <div id="hoy-contenedor-galeria" class="contenedor-galeria"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cierre del día (aparece desde las 18:00) -->
+                    <div class="tarjeta-hoy tarjeta-cierre-dia" data-tarjeta="cierre" data-nombre="🌙 Cierre del día (desde las 18:00)">
+                        <h3>🌙 Cierre del día</h3>
+                        <p id="resumen-cierre" class="resumen-cierre"></p>
+                        <div class="campo">
+                            <label>¿Cómo terminas el día?</label>
+                            <div class="selector-animo selector-animo-cierre">
+                                <button type="button" class="btn-animo-cierre" data-animo="😄" aria-label="Termino el día: Muy bien" title="Muy bien">😄</button>
+                                <button type="button" class="btn-animo-cierre" data-animo="🙂" aria-label="Termino el día: Bien" title="Bien">🙂</button>
+                                <button type="button" class="btn-animo-cierre" data-animo="😐" aria-label="Termino el día: Normal" title="Normal">😐</button>
+                                <button type="button" class="btn-animo-cierre" data-animo="😔" aria-label="Termino el día: Con bajón" title="Con bajón">😔</button>
+                                <button type="button" class="btn-animo-cierre" data-animo="😡" aria-label="Termino el día: Con rabia" title="Con rabia">😡</button>
+                            </div>
+                        </div>
+                        <div class="fila-cierre">
+                            <div class="campo">
+                                <label for="cierre-agradezco">🤍 Hoy agradezco…</label>
+                                <textarea id="cierre-agradezco" class="auto-expand input-estetico" rows="2" placeholder="Algo chiquito también cuenta"></textarea>
+                                <button type="button" id="btn-cierre-al-frasco" class="btn-pill-mini btn-al-frasco">🫙 Guardar en mi frasco</button>
+                            </div>
+                            <div class="campo">
+                                <label for="cierre-manana">🌱 Mañana quiero…</label>
+                                <input type="text" id="cierre-manana" class="input-estetico" placeholder="Te lo recuerdo mañana temprano">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -241,15 +411,16 @@
             <!-- Vista 2: Semana -->
             <section id="semanal" class="pagina">
                 <div class="encabezado-semana">
-                    <h2>📅 Semana</h2>
+                    <h2 class="titulo-con-fecha">📅 Semana<span id="numero-semana" class="fecha-titulo"></span></h2>
                     <div class="navegacion-semana">
-                        <button id="btn-semana-ant" class="btn-estetico-secundario">&lt;</button>
+                        <button id="btn-semana-ant" aria-label="Semana anterior" class="btn-estetico-secundario">&lt;</button>
                         <span id="label-rango-semana" class="badge-semana">Cargando semana...</span>
-                        <button id="btn-semana-sig" class="btn-estetico-secundario">&gt;</button>
+                        <button id="btn-semana-sig" aria-label="Semana siguiente" class="btn-estetico-secundario">&gt;</button>
+                        <button type="button" id="btn-resumen-semana" class="btn-estetico-secundario btn-resumen-mes">✨ Resumen de la semana</button>
                     </div>
                 </div>
 
-                <div class="fila-superiores-semana">
+                <div class="fila-superiores-semana una-columna">
                     <!-- Enfoque -->
                     <div class="tarjeta-hoy tarjeta-enfoque-semana">
                         <div class="cabecera-tarjeta-semana">
@@ -262,32 +433,6 @@
                             </div>
                             <div id="vista-edicion-enfoque" class="contenido-edicion-semana oculto">
                                 <textarea id="texto-enfoque-semana" class="auto-expand" placeholder="¿Cuál es tu enfoque principal para esta semana?"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Prioridades -->
-                    <div class="tarjeta-hoy tarjeta-prioridades-semana">
-                        <div class="cabecera-tarjeta-semana">
-                            <h3>⭐ Prioridades principales</h3>
-                            <button type="button" id="btn-editar-prioridades-semana" class="btn-editar-semana">✏️ Editar</button>
-                        </div>
-                        <div class="contenedor-reemplazo-organico">
-                            <div id="vista-lectura-prioridades" class="contenido-lectura-semana">
-                                <ol id="lista-display-prioridades" class="lista-prioridades-display">
-                                    <li>1. <span class="vacio">...</span></li>
-                                    <li>2. <span class="vacio">...</span></li>
-                                    <li>3. <span class="vacio">...</span></li>
-                                    <li>4. <span class="vacio">...</span></li>
-                                </ol>
-                            </div>
-                            <div id="vista-edicion-prioridades" class="contenido-edicion-semana oculto">
-                                <div class="grid-inputs-prioridades">
-                                    <input type="text" id="prio-semana-1" class="input-estetico" placeholder="1. Prioridad...">
-                                    <input type="text" id="prio-semana-2" class="input-estetico" placeholder="2. Prioridad...">
-                                    <input type="text" id="prio-semana-3" class="input-estetico" placeholder="3. Prioridad...">
-                                    <input type="text" id="prio-semana-4" class="input-estetico" placeholder="4. Prioridad...">
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -304,7 +449,7 @@
                 </div>
 
                 <!-- HEATMAP SEMANAL -->
-                <div class="caja-heatmap-wrapper" style="margin-bottom: 14px;">
+                <div class="caja-heatmap-wrapper u-mb-14">
                     <div class="cabecera-heatmap-flex">
                         <span class="titulo-heatmap">📊 Balance de Bienestar de la Semana</span>
                         <div class="leyenda-heatmap-mini">
@@ -322,10 +467,11 @@
             <section id="calendario" class="pagina">
                 <div class="encabezado-mes-modulo">
                     <div class="cabecera-calendario">
-                        <button id="mes-anterior" class="btn-nav-mes">&lt;</button>
+                        <button id="mes-anterior" aria-label="Mes anterior" class="btn-nav-mes">&lt;</button>
                         <h2 id="titulo-mes">Cargando...</h2>
-                        <button id="mes-siguiente" class="btn-nav-mes">&gt;</button>
+                        <button id="mes-siguiente" aria-label="Mes siguiente" class="btn-nav-mes">&gt;</button>
                     </div>
+                    <button type="button" id="btn-resumen-mes" class="btn-estetico-secundario btn-resumen-mes">✨ Resumen del mes</button>
                 </div>
 
                 <div class="dias-semana">
@@ -334,6 +480,22 @@
                 </div>
 
                 <div id="grilla-calendario" class="grilla-calendario"></div>
+
+                <!-- Medidor de ánimo del mes mostrado -->
+                <div class="tarjeta-hoy tarjeta-animo-mes">
+                    <h3>📊 Ánimo del Mes</h3>
+                    <div class="caja-medidor-animo">
+                        <div class="pista-medidor">
+                            <div id="marcador-animo-vista-mes" class="marcador-animo" style="left: 50%;">📍</div>
+                        </div>
+                        <div class="leyenda-medidor">
+                            <span>😔 Bajas</span>
+                            <span id="texto-porcentaje-animo-vista-mes">Sin registros</span>
+                            <span>😄 Altas</span>
+                        </div>
+                    </div>
+                    <div id="detalle-animo-vista-mes" class="detalle-animo-mes"></div>
+                </div>
             </section>
 
             <!-- Vista 4: Año -->
@@ -341,29 +503,13 @@
                 <div class="encabezado-semana">
                     <h2>🎯 Año</h2>
                     <div class="navegacion-semana">
-                        <button id="btn-ano-ant" class="btn-estetico-secundario">&lt;</button>
+                        <button id="btn-ano-ant" aria-label="Año anterior" class="btn-estetico-secundario">&lt;</button>
                         <span id="label-ano-actual" class="badge-semana">2026</span>
-                        <button id="btn-ano-sig" class="btn-estetico-secundario">&gt;</button>
+                        <button id="btn-ano-sig" aria-label="Año siguiente" class="btn-estetico-secundario">&gt;</button>
                     </div>
                 </div>
 
-                <div class="fila-superiores-semana">
-                    <!-- Enfoque -->
-                    <div class="tarjeta-hoy">
-                        <div class="cabecera-tarjeta-semana">
-                            <h3>🎯 Enfoque del Año</h3>
-                            <button type="button" id="btn-editar-enfoque-ano" class="btn-editar-semana">✏️ Editar</button>
-                        </div>
-                        <div class="contenedor-reemplazo-organico">
-                            <div id="vista-lectura-enfoque-ano" class="contenido-lectura-semana">
-                                <p id="texto-display-enfoque-ano" class="texto-placeholder-semana">Ninguno</p>
-                            </div>
-                            <div id="vista-edicion-enfoque-ano" class="contenido-edicion-semana oculto">
-                                <textarea id="texto-enfoque-ano" class="auto-expand" placeholder="¿Cuál es tu gran propósito o frase guía para este año?"></textarea>
-                            </div>
-                        </div>
-                    </div>
-
+                <div class="fila-superiores-semana una-columna">
                     <!-- Metas -->
                     <div class="tarjeta-hoy">
                         <div class="cabecera-tarjeta-semana">
@@ -394,20 +540,29 @@
                 </div>
 
                 <!-- HEATMAP ANUAL COMPLETO -->
-                <div class="caja-heatmap-wrapper" style="margin-top: 20px;">
+                <div class="caja-heatmap-wrapper u-mt-20">
                     <div class="cabecera-heatmap-flex">
-                        <span class="titulo-heatmap">📊 Bienestar Anual</span>
-                        <div class="leyenda-heatmap-mini">
+                        <span class="titulo-heatmap">📊 Tu año</span>
+                        <div class="selector-vista-ano" role="tablist" aria-label="Qué mostrar">
+                            <button type="button" class="btn-filtro-semana activo" data-vista-ano="bienestar" role="tab" aria-selected="true">Bienestar</button>
+                            <button type="button" class="btn-filtro-semana" data-vista-ano="animo" role="tab" aria-selected="false">Ánimo en píxeles</button>
+                        </div>
+                        <div class="leyenda-heatmap-mini leyenda-bienestar">
                             <span>0%</span>
                             <span class="leyenda-dot nivel-0"></span><span class="leyenda-dot nivel-1"></span><span class="leyenda-dot nivel-2"></span><span class="leyenda-dot nivel-3"></span><span class="leyenda-dot nivel-4"></span>
                             <span>100%</span>
                         </div>
                     </div>
                     <div id="heatmap-ano" class="grid-heatmap-ano"></div>
+                    <div id="pixeles-ano" class="zona-pixeles-ano oculto">
+                        <div class="leyenda-pixeles" id="leyenda-pixeles"></div>
+                        <div id="grilla-pixeles-ano" class="grilla-pixeles-ano"></div>
+                        <p class="texto-ayuda u-mt-8">Cada cuadrito es un día. Si tuviste más de un ánimo, se divide en diagonal entre el primero y el último.</p>
+                    </div>
                 </div>
 
                 <!-- 12 Meses -->
-                <h3 style="margin: 25px 0 12px 0; color: var(--iced-denim); font-size: 14px; font-weight: 800;">🗓️ Vista Previa de los 12 Meses</h3>
+                <h3 class="subtitulo-acento">🗓️ Vista Previa de los 12 Meses</h3>
                 <div id="grid-12-meses" class="grid-12-meses"></div>
             </section>
 
@@ -419,6 +574,7 @@
                     <input type="text" id="input-nueva-tarea" class="input-estetico" placeholder="¿Qué tienes que hacer?">
                     
                     <div class="opciones-nueva-tarea">
+                        <input type="time" id="hora-nueva-tarea" class="input-estetico input-hora" aria-label="Hora de la tarea (opcional)" title="Hora (opcional, para recibir aviso el día de la tarea)">
                         <select id="select-importancia" class="select-estetico">
                             <option value="alta">🔴 Alta prioridad</option>
                             <option value="media" selected>🟡 Media prioridad</option>
@@ -435,8 +591,22 @@
                             <option value="sin_fecha">📌 Sin fecha</option>
                         </select>
 
+                        <select id="select-repetir" class="select-estetico" aria-label="¿Se repite?" title="Si se repite, al completarla aparece sola de nuevo en la próxima fecha">
+                            <option value="">↪️ No se repite</option>
+                            <option value="diaria">🔁 Cada día</option>
+                            <option value="laboral">🔁 De lunes a viernes</option>
+                            <option value="semanal">🔁 Cada semana</option>
+                            <option value="quincenal">🔁 Cada 2 semanas</option>
+                            <option value="mensual">🔁 Cada mes</option>
+                            <option value="anual">🔁 Cada año</option>
+                            <option value="dias">🔁 Días que elija…</option>
+                        </select>
+
                         <button id="btn-agregar-tarea" class="btn-estetico-principal">+ Agregar Tarea</button>
                     </div>
+                    <div id="dias-repetir-nueva" class="dias-repetir oculto" role="group" aria-label="Días en que se repite">
+                            <button type="button" data-dia="1">L</button><button type="button" data-dia="2">M</button><button type="button" data-dia="3">X</button><button type="button" data-dia="4">J</button><button type="button" data-dia="5">V</button><button type="button" data-dia="6">S</button><button type="button" data-dia="0">D</button>
+                        </div>
                 </div>
 
                 <div id="contenedor-lista-tareas" class="contenedor-lista-tareas"></div>
@@ -451,8 +621,9 @@
 
             <!-- Vista 6: Hábitos -->
             <section id="habitos" class="pagina">
-                <div class="cabecera-habitos-modulo">
-                    <h2>🐸 Rastreador de Hábitos Mensual</h2>
+                <div class="cabecera-habitos-modulo fila-entre u-envolver u-gap-8">
+                    <h2>🐢 Rastreador de Hábitos Mensual</h2>
+                    <button type="button" id="btn-rutinas-habitos" class="btn-estetico-secundario">🌅 Mis rutinas</button>
                 </div>
 
                 <div class="layout-habitos-vertical">
@@ -476,6 +647,12 @@
                         <div class="mini-form-inline">
                             <input type="text" id="input-habito-modulo" class="input-estetico" placeholder="Nuevo hábito (ej: Meditar, Beber Agua)...">
                             <button type="button" id="btn-add-habito-modulo" class="btn-estetico-principal">+ Crear Hábito</button>
+                        </div>
+                        <div class="fila-meta-habito">
+                            <span class="label-dias-habito">Meta diaria (opcional):</span>
+                            <input type="number" id="input-meta-habito-modulo" class="input-estetico input-meta-habito" min="2" placeholder="Ej: 20" inputmode="numeric">
+                            <input type="text" id="input-unidad-habito-modulo" class="input-estetico input-unidad-habito" placeholder="páginas, minutos, km...">
+                            <span class="nota-mini">Vacío = hábito de sí/no.</span>
                         </div>
                         <div class="selector-dias-habito" id="dias-habito-modulo-checkboxes">
                             <span class="label-dias-habito">Frecuencia:</span>
@@ -503,9 +680,9 @@
                     <button id="btn-nueva-nota" class="btn-estetico-principal">+ Nueva Nota</button>
                 </div>
                 
-                <div class="barra-filtros-semana" style="margin-bottom: 16px;">
+                <div class="barra-filtros-semana u-mb-16">
                     <span class="titulo-filtros-semana">Filtrar por etiqueta:</span>
-                    <div id="pills-filtros-notas" class="pills-filtros-semana" style="flex-wrap: wrap;">
+                    <div id="pills-filtros-notas" class="pills-filtros-semana u-envolver">
                         <button type="button" class="btn-filtro-semana activo" data-tag="todas">🎛️ Todas</button>
                     </div>
                 </div>
@@ -513,14 +690,125 @@
                 <div id="contenedor-notas" class="contenedor-notas"></div>
             </section>
 
+            <!-- Vista: Cuadernos (estilo UpNote) -->
+            <section id="cuadernos" class="pagina">
+                <div class="encabezado-cuadernos">
+                    <h2 class="titulo-con-fecha">📓 Cuadernos<span id="conteo-notas-titulo" class="detalle-titulo"></span></h2>
+                </div>
+                <div class="cuadernos-app" id="cuadernos-app" data-vista="lista">
+                    <!-- Columna 1: cuadernos -->
+                    <aside class="cuadernos-col-cuadernos">
+                        <nav id="cuadernos-lista-filtros" class="cuadernos-filtros-fijos"></nav>
+                        <div class="cuadernos-subtitulo">
+                            <span>Mis cuadernos</span>
+                            <button type="button" id="btn-nuevo-cuaderno" class="btn-pill-mini" title="Nuevo cuaderno">+ Nuevo</button>
+                        </div>
+                        <ul id="cuadernos-lista" class="cuadernos-lista"></ul>
+                    </aside>
+
+                    <!-- Columna 2: lista de notas -->
+                    <div class="cuadernos-col-notas">
+                        <div class="cuadernos-col-cabecera">
+                            <button type="button" class="btn-volver-cuadernos solo-movil" data-ir="cuadernos" aria-label="Volver a cuadernos">‹</button>
+                            <h3 id="cuadernos-titulo-lista">Todas las notas</h3>
+                            <div class="grupo-nueva-nota">
+                                <button type="button" id="btn-nueva-pagina" class="btn-estetico-principal btn-mini">+ Nota</button>
+                                <select id="select-plantilla-cuaderno" class="select-estetico select-mini" aria-label="Crear desde una plantilla">
+                                    <option value="">📋 Plantilla…</option>
+                                    <option value="diario">📔 Diario</option>
+                                    <option value="compras">🛒 Lista de compras</option>
+                                    <option value="receta">🍲 Receta</option>
+                                    <option value="reunion">🗣️ Reunión o clase</option>
+                                    <option value="libro">📚 Libro o película</option>
+                                    <option value="viaje">🧳 Viaje</option>
+                                    <option value="semana">🗓️ Plan de la semana</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="cuadernos-buscador">
+                            <input type="search" id="cuadernos-buscar" class="input-estetico" placeholder="🔍 Buscar en las notas...">
+                            <select id="cuadernos-orden" class="select-estetico" aria-label="Ordenar notas">
+                                <option value="editado">Última edición</option>
+                                <option value="creado">Fecha de creación</option>
+                                <option value="titulo">Título (A-Z)</option>
+                            </select>
+                        </div>
+                        <ul id="cuadernos-lista-paginas" class="cuadernos-lista-paginas"></ul>
+                    </div>
+
+                    <!-- Columna 3: editor -->
+                    <div class="cuadernos-col-editor">
+                        <div id="cuadernos-editor-vacio" class="cuadernos-editor-vacio">
+                            <span class="icono-grande">📝</span>
+                            <p>Elige una nota o crea una nueva.</p>
+                        </div>
+                        <div id="cuadernos-editor" class="cuadernos-editor oculto">
+                            <div class="cuadernos-editor-barra-superior">
+                                <button type="button" class="btn-volver-cuadernos solo-movil" data-ir="lista" aria-label="Volver a la lista">‹</button>
+                                <select id="cuadernos-mover-a" class="select-estetico select-mini" aria-label="Cuaderno de esta nota"></select>
+                                <label class="dia-ligado-nota" title="Liga esta nota a un día: aparecerá en el calendario y en la ventana de ese día">
+                                    📅 <input type="date" id="cuadernos-dia-ligado" class="input-dia-ligado" aria-label="Día ligado a esta nota">
+                                </label>
+                                <span id="cuadernos-fecha-edicion" class="cuadernos-fecha-edicion"></span>
+                                <div class="cuadernos-acciones-nota">
+                                    <button type="button" id="btn-fijar-pagina" class="btn-icono-cuaderno" title="Fijar arriba" aria-label="Fijar arriba">📌</button>
+                                    <button type="button" id="btn-favorita-pagina" class="btn-icono-cuaderno" title="Favorita" aria-label="Marcar como favorita">☆</button>
+                                    <select id="select-exportar-nota" class="select-exportar-nota" aria-label="Exportar" title="Exportar">
+                                        <option value="">⬇️</option>
+                                        <option value="pdf">📄 Esta nota en PDF</option>
+                                        <option value="word">📝 Esta nota en Word</option>
+                                        <option value="texto">🔤 Esta nota en texto</option>
+                                        <option value="pdf-cuaderno">📚 Todo el cuaderno en PDF</option>
+                                        <option value="word-cuaderno">📚 Todo el cuaderno en Word</option>
+                                    </select>
+                                    <button type="button" id="btn-borrar-pagina" class="btn-icono-cuaderno" title="Mover a la papelera" aria-label="Mover a la papelera">🗑️</button>
+                                </div>
+                            </div>
+
+                            <input type="text" id="cuadernos-titulo-pagina" class="cuadernos-titulo-pagina" placeholder="Título" aria-label="Título de la nota">
+
+                            <div class="cuadernos-toolbar" id="cuadernos-toolbar" role="toolbar" aria-label="Formato de texto">
+                                <button type="button" data-cmd="formatBlock" data-valor="H1" title="Título grande" aria-label="Título grande">H1</button>
+                                <button type="button" data-cmd="formatBlock" data-valor="H2" title="Subtítulo" aria-label="Subtítulo">H2</button>
+                                <button type="button" data-cmd="formatBlock" data-valor="P" title="Texto normal" aria-label="Texto normal">¶</button>
+                                <span class="separador-toolbar"></span>
+                                <button type="button" data-cmd="bold" title="Negrita (Ctrl+B)" aria-label="Negrita (Ctrl+B)"><b>B</b></button>
+                                <button type="button" data-cmd="italic" title="Cursiva (Ctrl+I)" aria-label="Cursiva (Ctrl+I)"><i>I</i></button>
+                                <button type="button" data-cmd="underline" title="Subrayado (Ctrl+U)" aria-label="Subrayado (Ctrl+U)"><u>U</u></button>
+                                <button type="button" data-cmd="strikeThrough" title="Tachado" aria-label="Tachado"><s>S</s></button>
+                                <button type="button" data-cmd="resaltar" title="Resaltar" aria-label="Resaltar">🖍️</button>
+                                <span class="separador-toolbar"></span>
+                                <button type="button" data-cmd="insertUnorderedList" title="Lista con viñetas" aria-label="Lista con viñetas">• Lista</button>
+                                <button type="button" data-cmd="insertOrderedList" title="Lista numerada" aria-label="Lista numerada">1. Lista</button>
+                                <button type="button" data-cmd="checklist" title="Lista de tareas" aria-label="Lista de tareas">☑ Tareas</button>
+                                <span class="separador-toolbar"></span>
+                                <button type="button" data-cmd="formatBlock" data-valor="BLOCKQUOTE" title="Cita" aria-label="Cita">❝</button>
+                                <button type="button" data-cmd="formatBlock" data-valor="PRE" title="Código" aria-label="Código">&lt;/&gt;</button>
+                                <button type="button" data-cmd="insertHorizontalRule" title="Línea divisoria" aria-label="Línea divisoria">―</button>
+                                <button type="button" data-cmd="enlace" title="Enlace" aria-label="Enlace">🔗</button>
+                                <button type="button" data-cmd="removeFormat" title="Quitar formato" aria-label="Quitar formato">⌫</button>
+                            </div>
+
+                            <div id="cuadernos-contenido" class="cuadernos-contenido" contenteditable="true" spellcheck="true" aria-label="Contenido de la nota"></div>
+
+                            <div class="cuadernos-pie-editor">
+                                <span id="cuadernos-contador" class="cuadernos-contador"></span>
+                                <span id="cuadernos-estado-guardado" class="cuadernos-estado-guardado"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Vista 8: Billetera & Gastos (NUEVO) -->
             <section id="billetera" class="pagina">
                 <div class="cabecera-billetera">
                     <h2>👛 Billetera & Control de Gastos</h2>
                     <div class="navegacion-semana">
-                        <button type="button" id="btn-billetera-mes-ant" class="btn-estetico-secundario">&lt;</button>
+                        <button type="button" id="btn-billetera-mes-ant" aria-label="Mes anterior" class="btn-estetico-secundario">&lt;</button>
                         <span class="badge-progreso" id="label-mes-billetera">Octubre 2026</span>
-                        <button type="button" id="btn-billetera-mes-sig" class="btn-estetico-secundario">&gt;</button>
+                        <button type="button" id="btn-billetera-mes-sig" aria-label="Mes siguiente" class="btn-estetico-secundario">&gt;</button>
+                        <button type="button" id="btn-revisar-repetidos" class="btn-pill-mini" title="Busca movimientos anotados dos veces">🔍 Buscar repetidos</button>
                     </div>
                 </div>
 
@@ -548,7 +836,8 @@
                             <option value="gasto" selected>Gasto 📉</option>
                             <option value="ingreso">Ingreso 📈</option>
                         </select>
-                        <input type="number" id="input-monto-gasto" class="input-estetico" placeholder="Monto ($)..." min="0">
+                        <input type="number" id="input-monto-gasto" class="input-estetico" placeholder="Monto ($)..." min="0" inputmode="decimal">
+                        <input type="date" id="input-fecha-gasto" class="input-estetico" aria-label="Fecha del movimiento" title="Fecha (vacío = hoy)">
                         <input type="text" id="input-desc-gasto" class="input-estetico" placeholder="Descripción (ej: Almuerzo, sueldo, Uber)...">
                         
                         <select id="select-categoria-gasto" class="select-estetico">
@@ -571,14 +860,37 @@
                             <option value="📲 Transferencia">📲 Transferencia</option>
                         </select>
 
+                        <label class="check-recurrente" title="Se anotará solo cada mes, el mismo día">
+                            <input type="checkbox" id="check-recurrente-gasto"> 🔁 Repetir cada mes
+                        </label>
                         <button type="button" id="btn-agregar-gasto" class="btn-estetico-principal">+ Registrar</button>
+                        <button type="button" id="btn-cancelar-edicion-gasto" class="btn-estetico-secundario oculto">Cancelar</button>
+                    </div>
+                </div>
+
+                <!-- Gastos por categoría (con presupuestos) y movimientos fijos -->
+                <div class="fila-extras-billetera">
+                    <div class="tarjeta-hoy tarjeta-categorias-billetera">
+                        <div class="cabecera-tarjeta-semana">
+                            <h3>📊 Gastos por categoría</h3>
+                            <button type="button" id="btn-editar-presupuestos" class="btn-editar-semana">🎯 Presupuestos</button>
+                        </div>
+                        <p id="resumen-categorias-billetera" class="nota-mini"></p>
+                        <div id="grafico-categorias-billetera" class="grafico-categorias-billetera"></div>
+                    </div>
+                    <div class="tarjeta-hoy tarjeta-recurrentes-billetera">
+                        <div class="cabecera-tarjeta-semana">
+                            <h3>🔁 Movimientos fijos</h3>
+                        </div>
+                        <p class="nota-mini">Sueldo, arriendo, suscripciones… Se anotan solos cada mes. Para crear uno, marca "🔁 Repetir cada mes" al registrar.</p>
+                        <ul id="lista-recurrentes-billetera" class="lista-recurrentes-billetera"></ul>
                     </div>
                 </div>
 
                 <!-- Filtros por Categoría de Gastos -->
-                <div class="barra-filtros-semana" style="margin-bottom: 14px;">
+                <div class="barra-filtros-semana u-mb-14">
                     <span class="titulo-filtros-semana">Filtrar por:</span>
-                    <div id="pills-filtros-gastos" class="pills-filtros-semana" style="flex-wrap: wrap;">
+                    <div id="pills-filtros-gastos" class="pills-filtros-semana u-envolver">
                         <button type="button" class="btn-filtro-semana activo" data-cat-gasto="todas">🎛️ Todos</button>
                         <button type="button" class="btn-filtro-semana" data-cat-gasto="🛒 Supermercado">🛒 Super</button>
                         <button type="button" class="btn-filtro-semana" data-cat-gasto="☕ Comida & Antojos">☕ Comida</button>
@@ -596,48 +908,19 @@
             <section id="despensa" class="pagina">
                 <div class="cabecera-despensa">
                     <h2>🛒 Despensa Viva</h2>
-                    <button type="button" id="btn-limpiar-comprados" class="btn-estetico-secundario" style="font-size: 11px;">🧹 Limpiar Comprados</button>
+                    <button type="button" id="btn-limpiar-comprados" class="btn-estetico-secundario u-letra-11">🧹 Limpiar Comprados</button>
                 </div>
 
                 <div class="layout-despensa-split">
-                    <!-- Columna 1: Lista de Compras Dinámica -->
-                    <div class="col-compras-panel">
-                        <div class="cabecera-panel-despensa">
-                            <h3>📝 Lista de Compras</h3>
-                            <span id="badge-total-compras" class="badge-progreso">0 pendientes</span>
-                        </div>
-
-                        <div class="form-add-compra">
-                            <div class="input-evento-wrapper">
-                                <select id="select-pasillo-compra" class="select-estetico" style="max-width: 140px;">
-                                    <option value="🥬 Verdulería">🥬 Verdulería</option>
-                                    <option value="🥫 Almacén">🥫 Almacén</option>
-                                    <option value="🥛 Lácteos">🥛 Lácteos</option>
-                                    <option value="🥩 Carnicería">🥩 Carnicería</option>
-                                    <option value="🧼 Limpieza">🧼 Limpieza</option>
-                                    <option value="💊 Farmacia">💊 Farmacia</option>
-                                    <option value="🍞 Panadería">🍞 Panadería</option>
-                                    <option value="🐾 Mascotas">🐾 Mascotas</option>
-                                    <option value="❄️ Congelados">❄️ Congelados</option>
-                                    <option value="📌 Varios">📌 Varios</option>
-                                </select>
-                                <input type="text" id="input-item-compra" class="input-estetico" placeholder="Agregar a la lista (ej: Avena, Manzanas)...">
-                                <button type="button" id="btn-add-compra" class="btn-accion-icono">+</button>
-                            </div>
-                        </div>
-
-                        <div id="contenedor-lista-compras" class="lista-compras-agrupada"></div>
-                    </div>
-
-                    <!-- Columna 2: Despensa Viva (Stock de Casa) -->
+                    <!-- Columna 1: Despensa Viva (Stock de Casa) -->
                     <div class="col-stock-panel">
                         <div class="cabecera-panel-despensa">
                             <h3>🏠 Despensa Viva (Stock en Casa)</h3>
                         </div>
 
-                        <p class="texto-placeholder-semana" style="margin-bottom: 8px;">Controla tus insumos esenciales. Marca con un clic su estado para no olvidar reponerlos.</p>
+                        <p class="texto-placeholder-semana u-mb-8">Controla tus insumos esenciales. Marca con un clic su estado para no olvidar reponerlos.</p>
 
-                        <div class="mini-form-inline" style="margin-bottom: 10px;">
+                        <div class="mini-form-inline u-mb-10">
                             <select id="select-pasillo-stock" class="select-estetico" aria-label="Pasillo del insumo">
                                 <option value="🥬 Verdulería">🥬 Verdulería</option>
                                 <option value="🥫 Almacén">🥫 Almacén</option>
@@ -654,34 +937,311 @@
                             <button type="button" id="btn-add-item-despensa" class="btn-estetico-principal">+ Guardar</button>
                         </div>
 
+                        <div id="filtros-pasillo-stock" class="pills-filtros-semana filtros-pasillo oculto"></div>
                         <div id="contenedor-stock-despensa" class="grid-stock-despensa"></div>
+                    </div>
+
+                    <!-- Columna 2: Lista de Compras Dinámica -->
+                    <div class="col-compras-panel">
+                        <div class="cabecera-panel-despensa">
+                            <h3>📝 Lista de Compras</h3>
+                            <span id="badge-total-compras" class="badge-progreso">0 pendientes</span>
+                        </div>
+
+                        <div class="form-add-compra">
+                            <div class="input-evento-wrapper">
+                                <select id="select-pasillo-compra" class="select-estetico u-max-140">
+                                    <option value="🥬 Verdulería">🥬 Verdulería</option>
+                                    <option value="🥫 Almacén">🥫 Almacén</option>
+                                    <option value="🥛 Lácteos">🥛 Lácteos</option>
+                                    <option value="🥩 Carnicería">🥩 Carnicería</option>
+                                    <option value="🧼 Limpieza">🧼 Limpieza</option>
+                                    <option value="💊 Farmacia">💊 Farmacia</option>
+                                    <option value="🍞 Panadería">🍞 Panadería</option>
+                                    <option value="🐾 Mascotas">🐾 Mascotas</option>
+                                    <option value="❄️ Congelados">❄️ Congelados</option>
+                                    <option value="📌 Varios">📌 Varios</option>
+                                </select>
+                                <input type="text" id="input-item-compra" class="input-estetico" placeholder="Agregar a la lista (ej: Avena, Manzanas)...">
+                                <button type="button" id="btn-add-compra" aria-label="Agregar a la lista de compras" class="btn-accion-icono">+</button>
+                            </div>
+                        </div>
+
+                        <div id="filtros-pasillo-compras" class="pills-filtros-semana filtros-pasillo oculto"></div>
+                        <div id="contenedor-lista-compras" class="lista-compras-agrupada"></div>
                     </div>
                 </div>
             </section>
 
+            <!-- Vista: Mi rincón (frasco de momentos lindos y cartas al futuro) -->
+            <section id="rincon" class="pagina">
+                <div class="encabezado-cuadernos">
+                    <h2>🫙 Mi rincón</h2>
+                </div>
+                <p class="texto-ayuda u-mb-12">Un lugar para guardar lo bonito y dejarte palabras para más adelante.</p>
+                <div class="grilla-rincon">
+                    <!-- Frasco -->
+                    <div class="tarjeta-hoy tarjeta-frasco">
+                        <h3>🫙 Frasco de momentos lindos</h3>
+                        <div class="zona-frasco">
+                            <div class="frasco" aria-hidden="true">
+                                <div class="tapa-frasco"></div>
+                                <div class="cuerpo-frasco"><div id="papelitos-frasco" class="papelitos-frasco"></div></div>
+                            </div>
+                            <div class="acciones-frasco">
+                                <p id="cuenta-frasco" class="cuenta-frasco"></p>
+                                <button type="button" id="btn-sacar-recuerdo" class="btn-estetico-principal">✨ Sacar un recuerdo</button>
+                                <button type="button" id="btn-ver-frasco" class="btn-estetico-secundario btn-compacto">Ver todos</button>
+                            </div>
+                        </div>
+                        <div class="fila-agregar-frasco">
+                            <input type="text" id="input-momento" class="input-estetico" maxlength="280" placeholder="Algo lindo que pasó hoy…" aria-label="Momento lindo">
+                            <button type="button" id="btn-guardar-momento" class="btn-estetico-principal">🫙 Guardar</button>
+                        </div>
+                        <ul id="lista-frasco" class="lista-frasco oculto"></ul>
+                    </div>
+
+                    <!-- Cartas -->
+                    <div class="tarjeta-hoy tarjeta-cartas">
+                        <div class="fila-entre u-envolver u-gap-8">
+                            <h3>💌 Cartas a mi yo del futuro</h3>
+                            <button type="button" id="btn-escribir-carta" class="btn-estetico-principal btn-compacto">✍️ Escribir una carta</button>
+                        </div>
+                        <form id="form-carta" class="form-carta oculto">
+                            <span class="etiqueta-color">¿Cuándo la vas a leer?</span>
+                            <div id="tipos-carta" class="tipos-carta" role="radiogroup" aria-label="Cuándo se abre"></div>
+                            <div id="campo-fecha-carta" class="campo oculto">
+                                <label for="fecha-carta">Se abre el</label>
+                                <input type="date" id="fecha-carta" class="input-estetico">
+                            </div>
+                            <div id="campo-cumple-carta" class="campo oculto">
+                                <label for="cumple-carta">🎂 ¿Cuándo es tu cumpleaños?</label>
+                                <input type="date" id="cumple-carta" class="input-estetico">
+                                <span class="texto-ayuda">Solo importan el día y el mes. Se guarda en 🌱 Mi espacio.</span>
+                            </div>
+                            <input type="text" id="titulo-carta" class="input-estetico" maxlength="80" placeholder="Título (opcional): Para mí, en enero…">
+                            <textarea id="texto-carta" class="input-estetico auto-expand texto-carta" rows="6" placeholder="Querida yo del futuro…"></textarea>
+                            <div class="fila-entre u-gap-8">
+                                <button type="button" id="btn-cancelar-carta" class="btn-estetico-secundario">Cancelar</button>
+                                <button type="submit" class="btn-estetico-principal">💌 Sellar la carta</button>
+                            </div>
+                        </form>
+                        <div id="lista-cartas" class="lista-cartas"></div>
+                    </div>
+                </div>
+            </section>
         </main>
+
+        <!-- Búsqueda global -->
+        <div id="modal-buscar" class="modal modal-buscar oculto" role="dialog" aria-modal="true" aria-label="Buscar en Agendarium">
+            <div class="contenido-modal papel-organico contenido-buscar">
+                <div class="caja-input-buscar">
+                    <span aria-hidden="true">🔍</span>
+                    <input type="search" id="input-buscar" class="input-buscar" placeholder="Buscar en todo Agendarium…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="resultados-buscar">
+                    <kbd class="kbd-esc">Esc</kbd>
+                </div>
+                <ul id="resultados-buscar" class="resultados-buscar" role="listbox" aria-label="Resultados"></ul>
+            </div>
+        </div>
+
+        <!-- Editor de rutinas -->
+        <div id="modal-rutinas" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-rutinas">
+            <div class="contenido-modal papel-organico modal-ancho-480">
+                <span class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+                <h3 id="titulo-modal-rutinas">🌅 Mis rutinas</h3>
+                <p class="texto-ayuda u-mb-12">Una rutina es una lista corta de pasos que repites (al despertar, antes de dormir…). Se desmarca sola cada día y, cuando la completas, tu brote lo cuenta como hábito cumplido.</p>
+                <div id="lista-editar-rutinas" class="lista-editar-rutinas"></div>
+                <div class="plantillas-rutina">
+                    <span class="etiqueta-color">Nueva rutina:</span>
+                    <button type="button" class="btn-filtro-semana" data-plantilla="manana">☀️ De mañana</button>
+                    <button type="button" class="btn-filtro-semana" data-plantilla="noche">🌙 De noche</button>
+                    <button type="button" class="btn-filtro-semana" data-plantilla="vacia">➕ En blanco</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumen mensual -->
+    <div id="modal-resumen-mes" class="modal oculto">
+        <div class="contenido-modal papel-organico contenido-resumen-mes">
+            <span id="cerrar-modal-resumen" class="cerrar" role="button" aria-label="Cerrar">&times;</span>
+            <div id="tarjeta-resumen-mes" class="tarjeta-resumen-mes"></div>
+            <div class="acciones-resumen-mes">
+                <button type="button" id="btn-guardar-resumen-imagen" class="btn-estetico-principal">📸 Guardar como imagen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aviso suave para recordar el respaldo -->
+    <div id="aviso-respaldo" class="aviso-flotante oculto" role="status">
+        <span id="texto-aviso-respaldo" class="texto-aviso-flotante"></span>
+        <div class="acciones-aviso-flotante">
+            <button type="button" id="btn-aviso-respaldo-descargar" class="btn-estetico-principal btn-mini">⬇️ Descargar copia</button>
+            <button type="button" id="btn-aviso-respaldo-luego" class="btn-estetico-secundario btn-mini">Mañana</button>
+        </div>
     </div>
 
     <div id="toast-notificacion" class="toast-notificacion" role="status" aria-live="polite"></div>
 
     <!-- Modal Emergente del Día -->
+    <!-- Ventana: Mi espacio -->
+    <div id="modal-mi-espacio" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-mi-espacio">
+        <div class="contenido-modal papel-organico contenido-mi-espacio">
+            <span class="cerrar" id="cerrar-mi-espacio" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+            <h3 id="titulo-mi-espacio">🌱 Mi espacio</h3>
+            <p class="texto-ayuda u-mb-12">Haz que Agendarium se sienta tuyo. Todo se guarda al tiro.</p>
+
+            <section class="seccion-mi-espacio">
+                <h4>👋 ¿Cómo te llamo?</h4>
+                <input type="text" id="input-nombre-mi-espacio" class="input-estetico" maxlength="24" placeholder="Tu nombre o apodo" autocomplete="off">
+                <p class="texto-ayuda">Aparece en el saludo del menú: <b id="vista-previa-saludo">¡Hola!</b></p>
+                <div class="fila-entre u-gap-8">
+                    <label for="input-cumple-mi-espacio" class="etiqueta-color">🎂 Tu cumpleaños <small>(para cartas y sorpresas)</small></label>
+                    <input type="date" id="input-cumple-mi-espacio" class="input-estetico input-cumple">
+                </div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🎨 Colores</h4>
+                <div class="grupo-color" data-color="fondo">
+                    <span class="etiqueta-color">☀️ Fondo en modo color</span>
+                    <div class="muestras-color"></div>
+                </div>
+                <div class="grupo-color" data-color="acento">
+                    <span class="etiqueta-color">✨ Énfasis en modo color <small>(títulos, botones, bordes)</small></span>
+                    <div class="muestras-color"></div>
+                </div>
+                <div class="grupo-color" data-color="acentoGris">
+                    <span class="etiqueta-color">🌙 Énfasis en modo gris</span>
+                    <div class="muestras-color"></div>
+                </div>
+                <button type="button" id="btn-colores-originales" class="btn-estetico-secundario btn-compacto">↺ Volver a los colores originales</button>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🍂 Fondo vivo</h4>
+                <label class="fila-interruptor"><input type="checkbox" id="chk-estaciones"> Decoración según la estación</label>
+                <label class="fila-interruptor"><input type="checkbox" id="chk-clima-fondo"> 🌧️ Lluvia suave cuando llueve donde estás</label>
+                <div class="fila-entre u-gap-8 u-mt-8">
+                    <label for="select-estacion" class="texto-ayuda">Estación</label>
+                    <select id="select-estacion" class="select-estetico select-compacto">
+                        <option value="auto">Automática</option>
+                        <option value="verano">☀️ Verano</option>
+                        <option value="otono">🍂 Otoño</option>
+                        <option value="invierno">❄️ Invierno</option>
+                        <option value="primavera">🌸 Primavera</option>
+                        <option value="navidad">🎄 Navidad</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🌱 Tu brote</h4>
+                <div class="estado-brote">
+                    <span id="brote-grande" class="brote-grande" aria-hidden="true">🌱</span>
+                    <div class="u-ancho-total">
+                        <p id="texto-brote" class="texto-brote"></p>
+                        <div class="pista-brote"><div id="barra-brote" class="barra-brote"></div></div>
+                    </div>
+                </div>
+                <p class="texto-ayuda">Cada día suma hasta 4 cuidados: 💧 meta de agua, 🐢 un hábito, ☑️ una tarea y 💭 tu ánimo o diario. Nunca se marchita: solo vuelve a brotar al empezar el ciclo.</p>
+                <div class="fila-entre u-gap-8 u-mt-8">
+                    <span class="texto-ayuda">Vuelve a brotar cada</span>
+                    <div class="pills-ciclo" role="group" aria-label="Ciclo del brote">
+                        <button type="button" class="btn-filtro-semana" data-ciclo="semana">Semana</button>
+                        <button type="button" class="btn-filtro-semana" data-ciclo="mes">Mes</button>
+                    </div>
+                </div>
+                <span class="etiqueta-color u-mt-8">Tu flor final</span>
+                <div id="opciones-flor" class="opciones-flor" role="group" aria-label="Flor final"></div>
+                <span class="etiqueta-color u-mt-8">Tu jardín</span>
+                <div id="jardin-brote" class="jardin-brote"></div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🐾 Tu mascota</h4>
+                <p class="texto-ayuda">Te acompaña en una esquina: celebra cuando completas algo, toma agua contigo, duerme de noche y te extraña si llevas días sin cuidarte. Tócala para que te diga algo.</p>
+                <div id="opciones-mascota" class="opciones-mascota" role="group" aria-label="Elige tu mascota"></div>
+                <div class="fila-entre u-gap-8 u-mt-8">
+                    <label for="input-nombre-mascota" class="etiqueta-color">¿Cómo se llama?</label>
+                    <input type="text" id="input-nombre-mascota" class="input-estetico input-nombre-mascota" maxlength="20" autocomplete="off">
+                </div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🔥 Rachas</h4>
+                <p class="texto-ayuda">Un día cuenta para tu racha si juntas <b>3 de los 4 cuidados</b> del brote (agua, un hábito o rutina, una tarea, y tu ánimo o diario). Un día suave a la semana no la corta.</p>
+                <div id="caja-rachas" class="caja-rachas"></div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🌙 Ciclo menstrual <small class="texto-ayuda">(opcional)</small></h4>
+                <label class="fila-interruptor"><input type="checkbox" id="chk-ciclo"> Activar el seguimiento del ciclo</label>
+                <p class="texto-ayuda">Registras tu período y síntomas en la ventana de cada día, y Agendarium estima cuándo viene el próximo. Solo lo ves tú: queda en tu dispositivo y en tu respaldo.</p>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🔊 Sonidos</h4>
+                <div class="fila-entre u-gap-8">
+                    <label class="fila-interruptor"><input type="checkbox" id="chk-sonidos"> Un "pop" suave al completar algo</label>
+                    <button type="button" id="btn-probar-pop" class="btn-estetico-secundario btn-compacto">Probar</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
     <div id="modal-dia" class="modal oculto">
         <div class="contenido-modal papel-organico">
-            <span id="cerrar-modal" class="cerrar">&times;</span>
-            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span id="cerrar-modal" class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+            <div class="fila-entre u-alinear-base">
                 <h3 id="fecha-modal">Detalle del Día</h3>
-                <button type="button" id="btn-scrapbook-modal" class="btn-estetico-secundario" style="font-size: 10px; padding: 4px 8px;">📸 Guardar Scrapbook</button>
+                <button type="button" id="btn-scrapbook-modal" class="btn-estetico-secundario btn-compacto">📸 Guardar Scrapbook</button>
             </div>
-            <span id="modal-fase-lunar" class="badge-fase-lunar" style="margin-bottom: 12px; display: inline-flex; margin-top: 4px;"></span>
-            
+            <span id="modal-fase-lunar" class="badge-fase-lunar u-inline-flex u-mb-8 u-mt-4"></span>
+            <div id="modal-bienestar" class="modal-bienestar"></div>
+
             <div class="campo">
                 <label>💭 Ánimo del día:</label>
                 <div class="selector-animo">
-                    <button type="button" class="btn-animo" data-animo="😄">😄</button>
-                    <button type="button" class="btn-animo" data-animo="🙂">🙂</button>
-                    <button type="button" class="btn-animo" data-animo="😐">😐</button>
-                    <button type="button" class="btn-animo" data-animo="😔">😔</button>
-                    <button type="button" class="btn-animo" data-animo="😡">😡</button>
+                    <button type="button" class="btn-animo" data-animo="😄" aria-label="Ánimo: Muy bien" title="Muy bien">😄</button>
+                    <button type="button" class="btn-animo" data-animo="🙂" aria-label="Ánimo: Bien" title="Bien">🙂</button>
+                    <button type="button" class="btn-animo" data-animo="😐" aria-label="Ánimo: Normal" title="Normal">😐</button>
+                    <button type="button" class="btn-animo" data-animo="😔" aria-label="Ánimo: Con bajón" title="Con bajón">😔</button>
+                    <button type="button" class="btn-animo" data-animo="😡" aria-label="Ánimo: Con rabia" title="Con rabia">😡</button>
+                </div>
+                <div id="recorrido-animo-modal" class="recorrido-animos" aria-live="polite"></div>
+            </div>
+
+            <div class="campo">
+                <label>✨ Stickers del día:</label>
+                <div id="stickers-modal" class="stickers-dia"></div>
+            </div>
+
+            <div id="campo-ciclo-modal" class="campo campo-ciclo oculto">
+                <label>🌙 Ciclo:</label>
+                <div id="flujos-ciclo" class="flujos-ciclo" role="group" aria-label="Flujo"></div>
+                <div id="sintomas-ciclo" class="sintomas-ciclo" role="group" aria-label="Síntomas"></div>
+            </div>
+
+            <div id="modal-cierre" class="campo modal-cierre oculto">
+                <label>🌙 Cierre del día:</label>
+                <p id="modal-texto-cierre" class="texto-cierre-modal"></p>
+            </div>
+
+            <div id="modal-notas-cuaderno" class="campo modal-notas-cuaderno oculto">
+                <label>📓 Notas de Cuadernos de este día:</label>
+                <ul id="modal-lista-notas-cuaderno" class="modal-lista-notas-cuaderno"></ul>
+            </div>
+
+            <div class="campo">
+                <div class="cabecera-campo-flex">
+                    <label>💧 Agua del día:</label>
+                    <span id="modal-texto-agua" class="badge-progreso">0/8 vasos</span>
+                </div>
+                <div class="fila-agua-modal">
+                    <button type="button" id="modal-btn-agua-menos" class="btn-estetico-secundario btn-mini" aria-label="Quitar un vaso">-1</button>
+                    <div id="modal-fila-vasos" class="fila-iconos-vasos"></div>
+                    <button type="button" id="modal-btn-agua-mas" class="btn-estetico-principal btn-mini" aria-label="Sumar un vaso">+1</button>
                 </div>
             </div>
 
@@ -695,18 +1255,19 @@
                     <span class="subtitulo-cat">Categorías actuales (haz clic en × para borrar):</span>
                     <div id="lista-pills-categorias" class="pills-categorias-gestion"></div>
 
-                    <span class="subtitulo-cat" style="margin-top: 6px;">Crear nueva:</span>
+                    <span class="subtitulo-cat u-mt-6">Crear nueva:</span>
                     <div class="fila-input-cat">
                         <input type="text" id="input-nombre-cat" class="input-estetico" placeholder="Ej: 🎓 Estudio, 🧘‍♀️ Yoga...">
                         <input type="color" id="input-color-cat" value="#bae6fd" title="Elige un color pastel">
-                        <button type="button" id="btn-guardar-cat" class="btn-estetico-principal" style="padding: 4px 10px; font-size: 11px;">+ Agregar</button>
+                        <button type="button" id="btn-guardar-cat" class="btn-estetico-principal btn-compacto">+ Agregar</button>
                     </div>
                 </div>
 
                 <div class="input-evento-wrapper">
                     <select id="tipo-evento" class="select-estetico"></select>
                     <input type="text" id="texto-evento" class="input-estetico" placeholder="Ej: Prueba de Química, Salida...">
-                    <button type="button" id="btn-agregar-evento" class="btn-accion-icono">+</button>
+                    <input type="time" id="hora-evento" class="input-estetico input-hora" aria-label="Hora del evento (opcional)" title="Hora (opcional, para recibir aviso)">
+                    <button type="button" id="btn-agregar-evento" aria-label="Agregar evento" class="btn-accion-icono">+</button>
                 </div>
                 <ul id="lista-eventos-dia" class="lista-eventos"></ul>
             </div>
@@ -730,9 +1291,9 @@
                 <label>🧹 Tareas de la Casa del Día:</label>
                 <div class="input-evento-wrapper">
                     <input type="text" id="input-tarea-casa-modal" class="input-estetico" placeholder="Agregar tarea de casa (Enter)...">
-                    <button type="button" id="btn-add-tarea-casa-modal" class="btn-accion-icono">+</button>
+                    <button type="button" id="btn-add-tarea-casa-modal" aria-label="Agregar tarea de la casa" class="btn-accion-icono">+</button>
                 </div>
-                <ul id="lista-tareas-casa-modal" class="mini-lista-hoy interactiva" style="margin-top: 6px;"></ul>
+                <ul id="lista-tareas-casa-modal" class="mini-lista-hoy interactiva u-mt-6"></ul>
             </div>
 
             <div class="campo">
@@ -742,25 +1303,25 @@
 
             <div class="campo">
                 <label>📸 Capturas / Fotos del día:</label>
-                <input type="file" id="input-imagen" accept="image/*" multiple style="display: none;">
+                <input class="u-escondido" type="file" id="input-imagen" accept="image/*" multiple>
                 <button type="button" id="btn-subir-imagen" class="btn-estetico-secundario">📁 Adjuntar fotos</button>
                 <div id="contenedor-galeria" class="contenedor-galeria"></div>
             </div>
 
-            <button id="btn-guardar-dia" class="btn-estetico-principal" style="margin-top: 18px; width: 100%;">✔ Listo</button>
+            <button id="btn-guardar-dia" class="btn-estetico-principal u-ancho-total u-mt-18">✔ Listo</button>
         </div>
     </div>
 
     <!-- MODAL REASIGNAR TAREA -->
     <div id="modal-aplazar-tarea" class="modal oculto">
-        <div class="contenido-modal papel-organico" style="width: 340px;">
-            <span id="cerrar-modal-aplazar" class="cerrar">&times;</span>
-            <h3>Mover Tarea</h3>
-            <p id="texto-tarea-a-mover" style="font-size: 12px; color: #64748b; margin: 8px 0 14px 0;"></p>
+        <div class="contenido-modal papel-organico modal-ancho-340">
+            <span id="cerrar-modal-aplazar" class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
+            <h3>Mover o repetir tarea</h3>
+            <p class="texto-ayuda u-mt-8 u-mb-14" id="texto-tarea-a-mover"></p>
             
             <div class="campo">
                 <label>Elige la nueva fecha / grupo:</label>
-                <select id="select-nueva-categoria-tarea" class="select-estetico" style="width: 100%; margin-top: 6px;">
+                <select id="select-nueva-categoria-tarea" class="select-estetico u-ancho-total u-mt-6">
                     <option value="hoy">☀️ Hoy</option>
                     <option value="manana">🌅 Mañana</option>
                     <option value="esta_semana">📅 Esta semana</option>
@@ -771,7 +1332,24 @@
                 </select>
             </div>
 
-            <button type="button" id="btn-confirmar-aplazar" class="btn-estetico-principal" style="width: 100%; margin-top: 16px;">Guardar Cambio</button>
+            <div class="campo u-mt-8">
+                <label for="select-repetir-mover">¿Se repite?</label>
+                <select id="select-repetir-mover" class="select-estetico u-ancho-total u-mt-6">
+                    <option value="">↪️ No se repite</option>
+                            <option value="diaria">🔁 Cada día</option>
+                            <option value="laboral">🔁 De lunes a viernes</option>
+                            <option value="semanal">🔁 Cada semana</option>
+                            <option value="quincenal">🔁 Cada 2 semanas</option>
+                            <option value="mensual">🔁 Cada mes</option>
+                            <option value="anual">🔁 Cada año</option>
+                            <option value="dias">🔁 Días que elija…</option>
+                </select>
+                <div id="dias-repetir-mover" class="dias-repetir oculto" role="group" aria-label="Días en que se repite">
+                            <button type="button" data-dia="1">L</button><button type="button" data-dia="2">M</button><button type="button" data-dia="3">X</button><button type="button" data-dia="4">J</button><button type="button" data-dia="5">V</button><button type="button" data-dia="6">S</button><button type="button" data-dia="0">D</button>
+                        </div>
+            </div>
+
+            <button type="button" id="btn-confirmar-aplazar" class="btn-estetico-principal u-ancho-total u-mt-16">Guardar Cambio</button>
         </div>
     </div>
 
@@ -783,43 +1361,66 @@
 
     <!-- MODAL COPIA DE SEGURIDAD (EXPORTAR / IMPORTAR) -->
     <div id="modal-backup" class="modal oculto">
-        <div class="contenido-modal papel-organico" style="width: 400px;">
-            <span id="cerrar-modal-backup" class="cerrar">&times;</span>
+        <div class="contenido-modal papel-organico modal-ancho-400">
+            <span id="cerrar-modal-backup" class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
             <h3>💾 Copia de Seguridad</h3>
-            <p style="font-size: 12px; color: #64748b; margin: 6px 0 16px 0;">Sincroniza y respalda todos los datos de tu Agendarium entre tu celular y tu notebook.</p>
+            <p class="texto-ayuda u-mt-6 u-mb-6">Sincroniza y respalda todos los datos de tu Agendarium entre tu celular y tu notebook.</p>
+            <p id="texto-uso-almacenamiento" class="nota-mini u-mb-14"></p>
+
+            <div class="caja-seccion-backup caja-nube">
+                <h4>☁️ Respaldo automático en Google Drive</h4>
+                <p id="estado-nube" class="texto-ayuda u-mb-8"></p>
+                <div class="botones-nube">
+                    <button type="button" id="btn-conectar-nube" class="btn-estetico-principal">☁️ Conectar con Google Drive</button>
+                    <button type="button" id="btn-sincronizar-nube" class="btn-estetico-secundario oculto">🔄 Sincronizar ahora</button>
+                    <button type="button" id="btn-desconectar-nube" class="btn-estetico-secundario btn-compacto oculto">Desconectar</button>
+                </div>
+                <p class="nota-mini u-mt-8">Se guarda en <b>tu</b> Drive. Agendarium solo puede ver el archivo de respaldo que crea, nada más.</p>
+            </div>
+
+            <hr class="separador-punteado">
 
             <div class="caja-seccion-backup">
                 <h4>📥 Exportar Respaldo</h4>
-                <p style="font-size: 11px; color: #777; margin-bottom: 8px;">Descarga una copia con todas tus tareas, hábitos, notas, gastos y fotos.</p>
-                <button type="button" id="btn-exportar-json" class="btn-estetico-principal" style="width: 100%;">⬇️ Descargar Copia (.json)</button>
+                <p class="texto-ayuda u-mb-8">Descarga una copia con todas tus tareas, hábitos, notas, gastos y fotos.</p>
+                <button type="button" id="btn-exportar-json" class="btn-estetico-principal u-ancho-total">⬇️ Descargar Copia (.json)</button>
+                <label class="fila-config-respaldo">
+                    <span>🔔 Recordarme hacer una copia:</span>
+                    <select id="select-frecuencia-respaldo" class="select-estetico select-mini">
+                        <option value="7">Cada semana</option>
+                        <option value="14">Cada 2 semanas</option>
+                        <option value="30">Cada mes</option>
+                        <option value="0">Nunca</option>
+                    </select>
+                </label>
             </div>
 
-            <hr style="border: 0; border-top: 1px dashed var(--borde-suave); margin: 16px 0;">
+            <hr class="separador-punteado">
 
             <div class="caja-seccion-backup">
                 <h4>📤 Importar o Mezclar Respaldo</h4>
-                <p style="font-size: 11px; color: #777; margin-bottom: 8px;">Selecciona el archivo `.json` que descargaste en tu otro dispositivo.</p>
+                <p class="texto-ayuda u-mb-8">Selecciona el archivo `.json` que descargaste en tu otro dispositivo.</p>
                 
-                <input type="file" id="input-archivo-backup" accept=".json,application/json,text/plain" style="font-size: 11px; margin-bottom: 10px; width: 100%;">
+                <input class="u-letra-11 u-mb-10 u-ancho-total" type="file" id="input-archivo-backup" accept=".json,application/json,text/plain">
 
-                <div class="opciones-modo-importar" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
-                    <label class="check-dia" style="font-size: 11px; padding: 6px 8px;">
+                <div class="opciones-modo-importar columna-gap-6 u-mb-12">
+                    <label class="check-dia select-compacto">
                         <input type="radio" name="modo-importacion" value="mezclar" checked>
-                        🔀 <b>Mezcla Inteligente</b> (Conserva lo nuevo de ambos)
+                        🔀 <b>Mezcla Inteligente</b> (gana lo editado más recientemente y lo borrado no reaparece)
                     </label>
-                    <label class="check-dia" style="font-size: 11px; padding: 6px 8px;">
+                    <label class="check-dia select-compacto">
                         <input type="radio" name="modo-importacion" value="reemplazar">
-                        ⚠️ <b>Reemplazar Todo</b> (Limpia y deja solo el respaldo)
+                        ⚠️ <b>Reemplazar Todo</b> (deja solo el respaldo; antes descarga una copia de lo actual)
                     </label>
                 </div>
 
-                <button type="button" id="btn-importar-json" class="btn-estetico-secundario" style="width: 100%;">🔄 Cargar en Agendarium</button>
+                <button type="button" id="btn-importar-json" class="btn-estetico-secundario u-ancho-total">🔄 Cargar en Agendarium</button>
             </div>
         </div>
     </div>
 
     <!-- ZONA OCULTA PARA RENDERIZAR SCRAPBOOK -->
-    <div id="zona-render-scrapbook" style="position: absolute; top: -9999px; left: -9999px; opacity: 0; pointer-events: none;">
+    <div class="zona-fuera-de-pantalla" id="zona-render-scrapbook">
         <div id="plantilla-scrapbook" class="scrapbook-canvas">
             <div class="scrapbook-header">
                 <h1 id="scrapbook-fecha">14 de Octubre de 2026</h1>
@@ -834,7 +1435,7 @@
                 
                 <div class="scrapbook-stats">
                     <div id="scrapbook-stat-agua" class="scrap-stat-item">💧 Meta de Agua: Completada</div>
-                    <div id="scrapbook-stat-habitos" class="scrap-stat-item">🐸 Hábitos: 3/3</div>
+                    <div id="scrapbook-stat-habitos" class="scrap-stat-item">🐢 Hábitos: 3/3</div>
                 </div>
 
                 <div id="scrapbook-galeria" class="scrapbook-polaroid-grid"></div>
@@ -846,6 +1447,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/storage.js"></script>
 </body>
 </html>
