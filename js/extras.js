@@ -276,6 +276,12 @@
                     });
                 }
             });
+            // 💊 Remedios con hora (solo los que aún no marcaste ese día).
+            const tomados = datos.remedios || {};
+            (Almacen.leerJSON('mis_remedios', []) || []).forEach(r => {
+                if (!r || !r.id || !/^\d{2}:\d{2}$/.test(r.hora || '') || tomados[r.id]) return;
+                lista.push({ id: `re|${r.id}|${clave}`, cuando: fechaConHora(clave, r.hora), titulo: `💊 ${r.nombre}`, hora: r.hora });
+            });
             (Array.isArray(listaTareas) ? listaTareas : []).forEach(t => {
                 if (!t || t.completada || !/^\d{2}:\d{2}$/.test(t.hora || '')) return;
                 const rango = typeof rangoFechaTarea === 'function' ? rangoFechaTarea(t) : null;
@@ -427,6 +433,13 @@
         };
 
         r.gratitud = [];
+        // Cada remedio cuenta desde el día en que lo agregaste (su id lleva la fecha).
+        const remediosActuales = (Almacen.leerJSON('mis_remedios', []) || []).filter(x => x && x.id).map(x => {
+            const ms = Number(String(x.id).replace(/^rem_/, ''));
+            return { id: x.id, desde: ms ? claveDeFecha(new Date(ms)) : '' };
+        });
+        r.remediosPosibles = 0;
+        r.remediosTomados = 0;
         fechas.forEach(fecha => {
             const d = fecha.getDate();
             const clave = claveDeFecha(fecha);
@@ -450,6 +463,15 @@
             if (vasos > 0) { r.sumaAgua += vasos; r.diasConAgua++; }
             if (vasos >= 8) r.diasMetaAgua++;
             if (Array.isArray(datos.eventos)) r.eventos += datos.eventos.length;
+            if (!futuro && datos.sueno && typeof Cuidados !== 'undefined') {
+                const h = Cuidados.horasDormidas(datos.sueno.acosto, datos.sueno.desperto);
+                if (h !== null) { r.sumaSueno = (r.sumaSueno || 0) + h; r.diasSueno = (r.diasSueno || 0) + 1; }
+            }
+            if (!futuro && remediosActuales.length) {
+                const vigentes = remediosActuales.filter(x => !x.desde || x.desde <= clave);
+                r.remediosPosibles += vigentes.length;
+                r.remediosTomados += vigentes.filter(x => datos.remedios && datos.remedios[x.id]).length;
+            }
             const gracias = datos.cierre && (datos.cierre.agradezco || '').trim();
             if (gracias) r.gratitud.push(gracias);
         });
@@ -582,6 +604,13 @@
             dato('📓', String(r.notasNuevas), 'notas nuevas')
         );
         if (esSemana) grilla.appendChild(dato('🌱', String(r.cuidados), 'cuidados para tu brote'));
+        if (r.diasSueno) {
+            const prom = r.sumaSueno / r.diasSueno;
+            grilla.appendChild(dato('😴', `${Math.floor(prom)} h ${String(Math.round((prom % 1) * 60)).padStart(2, '0')}`, 'de sueño promedio'));
+        }
+        if (r.remediosPosibles) {
+            grilla.appendChild(dato('💊', `${Math.round(r.remediosTomados / r.remediosPosibles * 100)}%`, 'de tus remedios tomados'));
+        }
         if (r.mejorDia) {
             const f = r.mejorDia.fecha;
             const nombreDia = f.toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric' }).replace(/\./g, '');

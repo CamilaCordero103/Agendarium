@@ -4048,3 +4048,49 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
 .tarjeta-tarea:has(> .pasos-tarea) { flex-wrap: wrap; }
 .tarjeta-tarea > .pasos-tarea { order: 10; flex-basis: 100%; padding-left: 28px; box-sizing: border-box; margin-top: 6px; }
 @media (max-width: 768px) { .tarjeta-tarea > .pasos-tarea { padding-left: 4px; } }
+
+/* 😴 Sueño */
+.fila-sueno { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+.campo-sueno { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--texto-suave); min-width: 0; }
+.campo-sueno input { width: 100%; box-sizing: border-box; min-width: 0; }
+.calidad-sueno { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-calidad-sueno {
+    flex: 1; min-width: 0; padding: 7px 6px; border-radius: 12px; border: 1px solid var(--borde-suave);
+    background: var(--superficie-2); color: var(--texto-oscuro); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.btn-calidad-sueno.activa { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-texto); }
+
+/* 💊 Remedios */
+.lista-remedios-hoy, .lista-remedios-config { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.remedio-hoy { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--superficie-2); }
+.remedio-hoy label { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; flex: 1; }
+.remedio-hoy input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; }
+.nombre-remedio { font-weight: 700; overflow-wrap: anywhere; }
+.remedio-hoy.tomado .nombre-remedio { text-decoration: line-through; color: var(--texto-suave); }
+.hora-remedio { font-size: 12px; font-weight: 700; color: var(--texto-suave); white-space: nowrap; }
+.remedio-hoy.tomado .hora-remedio { color: #2e9d5b; }
+.vacio-remedios { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.editor-remedios { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borde-suave); }
+.remedio-config { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.fila-nuevo-remedio { display: flex; gap: 6px; margin-top: 8px; }
+.fila-nuevo-remedio #input-remedio { flex: 1; min-width: 0; }
+.input-hora-remedio { width: 104px; flex-shrink: 0; }
+.tarjeta-remedios.remedios-completos h3::after { content: ' ✓'; color: #2e9d5b; }
+
+/* 🌬️ Un minuto de calma */
+.contenido-calma { text-align: center; width: 360px; max-width: 92vw; }
+.escena-calma { position: relative; height: 230px; display: flex; align-items: center; justify-content: center; margin: 10px 0; }
+.circulo-calma {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--acento-suave) 45%, var(--acento) 100%);
+    box-shadow: 0 0 0 14px rgba(var(--acento-rgb), .12), 0 0 40px rgba(var(--acento-rgb), .35);
+    transform: scale(1); transition-property: transform, box-shadow; transition-timing-function: ease-in-out; transition-duration: 1s;
+}
+.circulo-calma.inhalar, .circulo-calma.sostener { transform: scale(2.1); box-shadow: 0 0 0 22px rgba(var(--acento-rgb), .10), 0 0 60px rgba(var(--acento-rgb), .45); }
+.circulo-calma.exhalar { transform: scale(1); }
+.fase-calma { position: absolute; margin: 0; font-weight: 800; font-size: 18px; color: var(--texto-oscuro); text-shadow: 0 1px 6px var(--superficie); }
+.vueltas-calma { min-height: 1.2em; color: var(--texto-suave); font-size: 13px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+    .circulo-calma { transition-property: opacity; }
+    .circulo-calma.inhalar, .circulo-calma.sostener { transform: scale(1.4); }
+}

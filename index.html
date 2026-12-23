@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=18">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=16"></script>
+    <script src="js/tema.js?v=18"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -99,6 +99,7 @@
                             </div>
                             <button type="button" id="badge-ciclo" class="badge-fase-lunar badge-clima badge-ciclo oculto" title="Tu ciclo: toca para registrar hoy"></button>
                             <button type="button" id="btn-dia-suave" class="badge-fase-lunar badge-clima" aria-pressed="false" title="Para días difíciles: solo lo esencial">🫶 Día suave</button>
+                            <button type="button" id="btn-calma" class="badge-fase-lunar badge-clima" title="Un minuto para respirar">🌬️ Calma</button>
                             <div class="clima-wrapper">
                                 <button type="button" id="btn-personalizar-hoy" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Elegir qué tarjetas ver y en qué orden">⚙️ Personalizar</button>
                                 <div id="panel-personalizar-hoy" class="panel-clima panel-personalizar oculto" role="dialog" aria-label="Personalizar Hoy">
@@ -134,6 +135,7 @@
                         <p class="titulo-dia-suave">🫶 Hoy es un día suave</p>
                         <p>Basta con lo justo. Toma agua, come algo rico, descansa sin culpa y sé amable contigo. Lo demás puede esperar.</p>
                         <div class="acciones-dia-suave">
+                            <button type="button" id="btn-suave-calma" class="btn-estetico-secundario btn-compacto">🌬️ Un minuto de calma</button>
                             <button type="button" id="btn-suave-recuerdo" class="btn-estetico-secundario btn-compacto">🫙 Un recuerdo lindo</button>
                             <button type="button" id="btn-suave-carta" class="btn-estetico-secundario btn-compacto oculto">💛 Leer una carta para mí</button>
                         </div>
@@ -217,6 +219,37 @@
                                 </div>
                                 <div id="bebidas-de-hoy" class="bebidas-de-hoy" aria-live="polite"></div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD SUEÑO -->
+                    <div class="tarjeta-hoy tarjeta-sueno" data-tarjeta="sueno" data-nombre="😴 Sueño" data-tamano="chica">
+                        <div class="cabecera-card-flex fila-entre">
+                            <h3>😴 ¿Cómo dormiste?</h3>
+                            <span id="badge-sueno" class="badge-progreso oculto"></span>
+                        </div>
+                        <div class="fila-sueno">
+                            <label class="campo-sueno"><span>🛏️ Me dormí</span><input type="time" id="sueno-acosto" class="input-estetico"></label>
+                            <label class="campo-sueno"><span>☀️ Desperté</span><input type="time" id="sueno-desperto" class="input-estetico"></label>
+                        </div>
+                        <div id="calidad-sueno" class="calidad-sueno" role="group" aria-label="Cómo dormiste"></div>
+                    </div>
+
+                    <!-- CARD REMEDIOS -->
+                    <div class="tarjeta-hoy tarjeta-remedios" data-tarjeta="remedios" data-nombre="💊 Remedios y vitaminas" data-tamano="chica">
+                        <div class="cabecera-card-flex fila-entre">
+                            <h3>💊 Remedios y vitaminas</h3>
+                            <button type="button" id="btn-editar-remedios" class="btn-pill-mini" aria-expanded="false">✏️ Editar</button>
+                        </div>
+                        <ul id="lista-remedios-hoy" class="lista-remedios-hoy"></ul>
+                        <div id="editor-remedios" class="editor-remedios oculto">
+                            <ul id="lista-remedios-config" class="lista-remedios-config"></ul>
+                            <div class="fila-nuevo-remedio">
+                                <input type="text" id="input-remedio" class="input-estetico" placeholder="Ej: Vitamina D, anticonceptiva…" aria-label="Nombre del remedio">
+                                <input type="time" id="hora-remedio" class="input-estetico input-hora-remedio" aria-label="Hora (opcional)">
+                                <button type="button" id="btn-add-remedio" class="btn-accion-icono" aria-label="Agregar remedio">+</button>
+                            </div>
+                            <p class="nota-mini">La hora es opcional: si la pones, aparece en ⏰ Ahora y en los 🔔 Avisos.</p>
                         </div>
                     </div>
 
@@ -1456,6 +1489,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=16"></script>
+    <script src="js/storage.js?v=18"></script>
 </body>
 </html>

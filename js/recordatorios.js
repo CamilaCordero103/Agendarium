@@ -126,6 +126,11 @@
                 lista.push({ hora: t.hora, texto: `☑️ ${t.texto}` });
             });
         }
+        // 💊 Remedios con hora que aún no marcas hoy.
+        const tomados = datos.remedios || {};
+        (Almacen.leerJSON('mis_remedios', []) || []).forEach(r => {
+            if (r && r.id && /^\d{2}:\d{2}$/.test(r.hora || '') && !tomados[r.id]) lista.push({ hora: r.hora, texto: `💊 ${r.nombre}` });
+        });
         return lista.sort((a, b) => a.hora.localeCompare(b.hora));
     }
 
@@ -307,7 +312,7 @@
     const setItemAnterior = Almacen.setItem.bind(Almacen);
     Almacen.setItem = function (clave, ...resto) {
         const r = setItemAnterior(clave, ...resto);
-        if (clave === obtenerClaveHoy() || clave === 'mis_tareas_agenda' || clave === 'mis_eventos_anuales' || clave === CLAVE_CONFIG) redibujar();
+        if (clave === obtenerClaveHoy() || clave === 'mis_tareas_agenda' || clave === 'mis_eventos_anuales' || clave === 'mis_remedios' || clave === CLAVE_CONFIG) redibujar();
         return r;
     };
     document.addEventListener('visibilitychange', () => { if (!document.hidden) dibujar(); });

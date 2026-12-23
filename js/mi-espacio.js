@@ -87,7 +87,7 @@
         otono: { piezas: ['🍂', '🍁', '🍂', '🍃'], movimiento: 'caer' },
         invierno: { piezas: ['❄️', '☁️', '❄️', '✨'], movimiento: 'caer' },
         primavera: { piezas: ['🌸', '🌷', '🌸', '🦋'], movimiento: 'caer' },
-        navidad: { piezas: ['✨', '❄️', '⭐', '✨'], movimiento: 'caer', luces: true }
+        navidad: { piezas: ['❄️', '❄️', '✨', '❄️'], movimiento: 'caer', luces: true }
     };
 
     function codigoClimaActual() {
