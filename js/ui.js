@@ -178,6 +178,48 @@ const Dialogo = (function () {
 })();
 
 // ------------------------------------------
+// Botón "atrás" (celular y navegador)
+// ------------------------------------------
+// Cada ventana que se abre (o la pantalla completa del cuaderno) agrega un paso al historial.
+// Así, tirar "atrás" (botón o gesto) cierra lo de arriba en vez de salir de la app.
+// Si la cierras tú (✕, fuera de la ventana, Esc), ese paso se quita solo.
+const Atras = (() => {
+    const pila = []; // [{ token, cerrar }]
+    let ignorar = 0;
+
+    function abrir(token, cerrar) {
+        if (pila.some(e => e.token === token)) return;
+        pila.push({ token, cerrar });
+        try { history.pushState({ agendariumAtras: pila.length }, ''); } catch (e) { /* sin historial */ }
+    }
+
+    function cerrado(token) {
+        const i = pila.findIndex(e => e.token === token);
+        if (i === -1) return; // ya se quitó (se cerró con "atrás")
+        pila.splice(i, 1);
+        if (history.state && history.state.agendariumAtras) {
+            ignorar++;
+            try { history.back(); } catch (e) { ignorar--; }
+        }
+    }
+
+    window.addEventListener('popstate', () => {
+        if (ignorar > 0) { ignorar--; return; }
+        const arriba = pila.pop();
+        if (arriba) {
+            try { arriba.cerrar(); } catch (e) { console.warn(e); }
+            return;
+        }
+        // Un paso que quedó sobrando: se salta, para que "atrás" no parezca no hacer nada.
+        if (history.state && history.state.agendariumAtras) {
+            try { history.back(); } catch (e) { /* nada */ }
+        }
+    });
+
+    return { abrir, cerrado, abierto: token => pila.some(e => e.token === token) };
+})();
+
+// ------------------------------------------
 // Foco del teclado dentro de las ventanas
 // ------------------------------------------
 (function iniciarFocoVentanas() {
@@ -218,13 +260,27 @@ const Dialogo = (function () {
         }
     }
 
+    // Cierra una ventana igual que si tocaras su ✕ (así guarda lo que tenga que guardar).
+    function cerrarConAtras(modal) {
+        if (modal.classList.contains('oculto')) return;
+        if (modal.id === 'modal-dialogo') {
+            modal.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: false }));
+            return;
+        }
+        const cruz = modal.querySelector('.cerrar, .cerrar-lightbox, [data-cerrar]');
+        if (cruz) cruz.click();
+        if (modal.classList.contains('oculto')) return;
+        if (typeof cerrarCualquierModal === 'function') cerrarCualquierModal(modal);
+        else modal.classList.add('oculto');
+    }
+
     const observador = new MutationObserver(cambios => {
         cambios.forEach(c => {
             const modal = c.target;
             const estabaOculta = (c.oldValue || '').split(/\s+/).includes('oculto');
             const estaOculta = modal.classList.contains('oculto');
-            if (estabaOculta && !estaOculta) alAbrir(modal);
-            else if (!estabaOculta && estaOculta) alCerrar(modal);
+            if (estabaOculta && !estaOculta) { alAbrir(modal); Atras.abrir(modal, () => cerrarConAtras(modal)); }
+            else if (!estabaOculta && estaOculta) { alCerrar(modal); Atras.cerrado(modal); }
         });
     });
 
@@ -232,6 +288,11 @@ const Dialogo = (function () {
         if (modal.__vigilada) return;
         modal.__vigilada = true;
         observador.observe(modal, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+        // Una ventana creada y abierta de inmediato (como los diálogos) ya está visible al vigilarla.
+        if (!modal.classList.contains('oculto') && document.contains(modal)) {
+            alAbrir(modal);
+            Atras.abrir(modal, () => cerrarConAtras(modal));
+        }
     }
 
     function vigilarTodas() { document.querySelectorAll('.modal').forEach(vigilar); }
@@ -306,3 +367,61 @@ const Sonidos = (() => {
         activar(si) { try { localStorage.setItem(CLAVE, si ? '1' : '0'); } catch (e) { /* sin espacio */ } }
     };
 })();
+
+// ==========================================
+// SELECTOR DE CUMPLEAÑOS (día + mes)
+// ==========================================
+// El calendario del celular se salía de la pantalla y pedía un año que no hace falta.
+// Convierte un <input type="date"> en dos listas (día y mes). El input sigue existiendo
+// (oculto) y su .value sigue siendo "2000-MM-DD", así el resto del código no cambia.
+function convertirEnSelectorCumple(id) {
+    const input = document.getElementById(id);
+    if (!input || input.dataset.selectorCumple) return;
+    input.dataset.selectorCumple = '1';
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const DIAS_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+    const caja = document.createElement('div');
+    caja.className = 'selector-cumple';
+    const selDia = document.createElement('select');
+    const selMes = document.createElement('select');
+    selDia.className = selMes.className = 'select-estetico';
+    selDia.setAttribute('aria-label', 'Día de tu cumpleaños');
+    selMes.setAttribute('aria-label', 'Mes de tu cumpleaños');
+    selDia.innerHTML = '<option value="">Día</option>' + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    selMes.innerHTML = '<option value="">Mes</option>' + MESES.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+    caja.append(selDia, selMes);
+    input.type = 'hidden';
+    input.insertAdjacentElement('afterend', caja);
+    if (input.id) {
+        const etiqueta = document.querySelector(`label[for="${input.id}"]`);
+        if (etiqueta) etiqueta.htmlFor = '';
+    }
+
+    const dos = n => String(n).padStart(2, '0');
+    const ajustarDias = () => {
+        const max = selMes.value ? DIAS_MES[selMes.value - 1] : 31;
+        [...selDia.options].forEach(o => { if (o.value) o.disabled = Number(o.value) > max; });
+        if (Number(selDia.value) > max) selDia.value = String(max);
+    };
+
+    Object.defineProperty(input, 'value', {
+        configurable: true,
+        get() { return selDia.value && selMes.value ? `2000-${dos(selMes.value)}-${dos(selDia.value)}` : ''; },
+        set(v) {
+            const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(v || '');
+            selMes.value = m ? String(Number(m[1])) : '';
+            ajustarDias();
+            selDia.value = m ? String(Number(m[2])) : '';
+        }
+    });
+
+    const avisar = () => {
+        ajustarDias();
+        // Avisa con fecha completa, o cuando dejas día y mes vacíos (para borrar el cumpleaños).
+        if (input.value || (!selDia.value && !selMes.value)) input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    selDia.addEventListener('change', avisar);
+    selMes.addEventListener('change', avisar);
+}
+['input-cumple-mi-espacio', 'cumple-carta'].forEach(convertirEnSelectorCumple);

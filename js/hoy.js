@@ -314,6 +314,15 @@ function cargarVistaHoy() {
                     span.textContent = t.texto;
                 }
 
+                if (Array.isArray(t.subtareas) && t.subtareas.length) {
+                    const hechas = t.subtareas.filter(s => s.hecha).length;
+                    const chip = document.createElement('span');
+                    chip.className = 'chip-pasos-mini';
+                    chip.textContent = `${hechas}/${t.subtareas.length}`;
+                    chip.title = 'Pasos hechos';
+                    span.appendChild(chip);
+                }
+
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
                 checkbox.checked = t.completada;

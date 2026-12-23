@@ -204,8 +204,10 @@
         const hoy = new Date();
         hoy.setHours(0, 0, 0, 0);
         const [m, d] = mmdd.split('-').map(Number);
-        let fecha = new Date(hoy.getFullYear(), m - 1, d);
-        if (fecha <= hoy) fecha = new Date(hoy.getFullYear() + 1, m - 1, d);
+        // 29 de febrero: en años no bisiestos se celebra el 28 (igual que los eventos que se repiten).
+        const enAnio = a => new Date(a, m - 1, (m === 2 && d === 29 && new Date(a, 1, 29).getMonth() !== 1) ? 28 : d);
+        let fecha = enAnio(hoy.getFullYear());
+        if (fecha <= hoy) fecha = enAnio(hoy.getFullYear() + 1);
         return claveDeFecha(fecha);
     }
 

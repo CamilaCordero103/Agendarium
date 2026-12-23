@@ -25,10 +25,113 @@
         { id: 'dino', emoji: '🦖', nombre: 'Dinosaurio', sonido: 'Rawr (con cariño)' }
     ];
 
+    // Frases graciosas propias de cada mascota (además de las que dependen de tu día).
+    const FRASES = {
+        "gato": [
+                "Tiré algo de tu escritorio. No me arrepiento 😼",
+                "Si me ignoras, me siento en tu teclado. Te lo advierto 🐾",
+                "Ronroneo en modo turbo: prrrrrr 💤",
+                "Hoy decidí que te quiero. Mañana lo reevalúo 😽",
+                "Un gato nunca pide perdón, pero… ¿mimo? 🫶"
+        ],
+        "perro": [
+                "¿¿Vamos a pasear?? ¿¿Sí?? ¿¿Ahora?? 🦮",
+                "Eres mi persona favorita del universo entero 🐶💛",
+                "Encontré un calcetín. Ahora es mío 🧦",
+                "Moví la cola tan fuerte que casi me caigo 🌀",
+                "¿Quién es la mejor persona del mundo? ¡TÚ! 🎾"
+        ],
+        "conejo": [
+                "*salta en círculos de felicidad* 🐇",
+                "Me comí una hojita de tu planta. Fue sin querer… casi 🌿",
+                "Mis orejas detectaron que necesitas un descanso 👂",
+                "Binky de celebración por existir ✨"
+        ],
+        "hamster": [
+                "Guardé 47 semillas en mis cachetes. Por si acaso 🌻",
+                "Corrí 8 km en mi ruedita y no llegué a ningún lado. Igual que los lunes 🛞",
+                "Soy pequeñito pero mi cariño es gigante 🐹"
+        ],
+        "zorro": [
+                "Tengo un plan astuto: tomar agua y después siesta 🦊",
+                "¿Sabías que los zorros saltan de cabeza en la nieve? Yo lo hago en tus tareas ❄️",
+                "Astuto, adorable y con cola esponjosa. Ese soy yo ✨"
+        ],
+        "panda": [
+                "Mi rutina: comer, rodar, dormir. Te la recomiendo 🎋",
+                "Rodé por accidente. Fue a propósito 🐼",
+                "Soy blanco y negro, pero mis sentimientos por ti son a todo color 🌈"
+        ],
+        "osito": [
+                "Te mando un abrazo de oso. Apretadito 🐻🤍",
+                "Encontré miel. No te voy a compartir. Bueno, un poquito 🍯",
+                "Hibernaría contigo todo el invierno 💤"
+        ],
+        "koala": [
+                "Me dormí 20 horas y todavía tengo sueño 😴",
+                "Abrazo árboles, pero prefiero abrazarte a ti 🌿",
+                "Despertar es difícil. Te entiendo 🐨"
+        ],
+        "pinguino": [
+                "Te traje una piedrita bonita. En mi mundo eso es amor 🪨💙",
+                "Me resbalé con estilo ⛸️",
+                "Soy elegante 24/7: ando siempre de esmoquin 🐧"
+        ],
+        "pollito": [
+                "¡Pío! Eso significa ‘te quiero’ en pollito 🐤",
+                "Me caí, pero me levanté. Como tú 💛",
+                "Soy una bolita amarilla de puro amor ✨"
+        ],
+        "nutria": [
+                "Te tomo de la mano para que no nos separe la corriente 🦦🤝🦦",
+                "Guardo mi piedra favorita en el bolsillo de la axila. Es normal 🪨",
+                "Flotar es mi deporte olímpico 🏅"
+        ],
+        "erizo": [
+                "Por fuera pincho, por dentro soy puro algodón 🦔",
+                "Me hice bolita de la emoción 🟤",
+                "Cuidado al abrazarme… igual vale la pena 🫶"
+        ],
+        "lagartija": [
+                "Llevo 3 horas al sol cargando batería ☀️🔋",
+                "Hice push-ups para impresionarte 💪🦎",
+                "Si me miras fijo, me quedo quieta. Es mi superpoder 👀"
+        ],
+        "pulpo": [
+                "Tengo 8 brazos y los 8 quieren abrazarte 🐙",
+                "Hice 8 tareas a la vez. Mentira, ninguna. Pero te apoyo 💜",
+                "Me puse rosado de la vergüenza 🩷",
+                "Tengo 3 corazones y en los 3 estás tú 💕"
+        ],
+        "unicornio": [
+                "*brilla más fuerte* ✨✨✨",
+                "Mi cuerno detecta vibras lindas y hoy marca 100% 🦄",
+                "Dejé un arcoíris en tu escritorio. De nada 🌈",
+                "Soy un caballo, pero con autoestima ✨",
+                "Hoy brillo yo, mañana brillas tú. Turnos 💫"
+        ],
+        "dino": [
+                "RAWR significa ‘te quiero’ en dinosaurio 🦖💚",
+                "Mis bracitos son cortos, pero mi abrazo es infinito 🤏",
+                "Sobreviví a un meteorito. Tú sobrevives a este lunes ☄️",
+                "Intenté aplaudirte, pero no alcancé 👏🦖"
+        ]
+    };
+    const FRASES_TODAS = [
+        'Hice un ruidito raro. No sé por qué. Sigamos 🫢',
+        '¿Te dije hoy que eres genial? Bueno, ahora sí ✨',
+        'Si fueras una galleta, serías la con más chips 🍪',
+        'Bostecé tan fuerte que me asusté solito 😮‍💨',
+        'Hagamos como que todo está bajo control 😌',
+        '¿Tomamos un snack? Por la ciencia 🧪🍓',
+        'Pasa algo lindo cada día. Hoy me pasaste tú 🐾'
+    ];
+
     let config = leer();
     let estado = 'normal';
     let temporizadorBurbuja = null;
     let temporizadorAccion = null;
+    let ultimaFrase = '';
 
     function leer() {
         return { tipo: '', nombre: '', ...(Almacen.leerJSON(CLAVE, {}) || {}) };
@@ -86,6 +189,7 @@
     function actualizarEstado() {
         const m = actual();
         caja.classList.toggle('oculto', !m);
+        document.body.classList.toggle('con-mascota', !!m);
         if (!m) return;
         emoji.textContent = m.emoji;
         cuerpo.setAttribute('aria-label', `${nombre()}, tu mascota. Toca para que te diga algo`);
@@ -126,7 +230,13 @@
         if (hora >= 18 && !(datos.cierre && (datos.cierre.agradezco || '').trim())) opciones.push('¿Hacemos el cierre del día juntos? 🌙');
         if (hora < 11) opciones.push('¡Buenos días! Hoy va a ser un buen día ☀️');
         opciones.push(`${m.sonido} 🤍`, 'Me das mucho orgullo, aunque sea un día lento 🐾', 'Recuerda estirarte un poquito 🧘');
-        return opciones[Math.floor(Math.random() * opciones.length)];
+        // Una de cada dos veces dice algo gracioso propio de su especie (o de cualquier mascota).
+        const graciosas = [...(FRASES[m.id] || []), ...(FRASES[m.id] || []), ...FRASES_TODAS];
+        const lista = Math.random() < 0.5 ? graciosas : opciones;
+        let frase = lista[Math.floor(Math.random() * lista.length)];
+        if (frase === ultimaFrase) frase = lista[(lista.indexOf(frase) + 1) % lista.length];
+        ultimaFrase = frase;
+        return frase;
     }
 
     cuerpo.addEventListener('click', () => {
@@ -155,11 +265,11 @@
     };
     if (typeof window.guardarVasosAgua === 'function') {
         const aguaOriginal = window.guardarVasosAgua;
-        let vasosAntes = Number((Almacen.leerJSON(obtenerClaveHoy()) || {}).vasosAgua) || 0;
         window.guardarVasosAgua = function (cantidad, ...resto) {
+            // Se compara con lo guardado hoy (no con lo de ayer, si la app quedó abierta de noche).
+            const vasosAntes = Number((Almacen.leerJSON(obtenerClaveHoy()) || {}).vasosAgua) || 0;
             const r = aguaOriginal(cantidad, ...resto);
             if (cantidad > vasosAntes) setTimeout(() => reaccionar('tomar', '💧', 'Glup glup, ¡salud! 💧'), 60);
-            vasosAntes = cantidad;
             return r;
         };
     }

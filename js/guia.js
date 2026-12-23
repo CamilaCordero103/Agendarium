@@ -19,6 +19,8 @@
                 'Suma <b>vasos de agua</b> o marca té, café, jugo…: cada bebida cuenta lo que vale en agua.',
                 'Escribe tu <b>diario</b>, tus comidas y agrega fotos. Con <b>📸 Guardar Scrapbook</b> descargas tu día como una imagen bonita.',
                 'Desde las 18:00 aparece el <b>🌙 Cierre del día</b>: qué agradeces y qué quieres para mañana.',
+                '🎈 Los <b>cumpleaños</b> y ❤️ <b>aniversarios</b> que anotes como evento se repiten solos cada año, y Hoy te avisa cuando se acercan (eliges cuántos días antes en ⚙️ Mi espacio).',
+                '⏰ Si algo de hoy tiene hora, arriba verás qué viene <b>ahora</b> y qué es lo <b>próximo</b>.',
                 '<b>Personalizar</b> (arriba) elige qué tarjetas ver y en qué orden. <b>Avisos</b> te recuerda eventos y tareas con hora.'
             ]
         },
@@ -47,7 +49,8 @@
             icono: '☑️', titulo: 'Tareas (y tareas que se repiten)', ir: 'tareas', items: [
                 'Escribe la tarea, elige cuándo y qué tan importante es.',
                 '🔁 En <b>¿Se repite?</b> eliges cada día, de lunes a viernes, cada semana, cada mes, cada año o días específicos. Al marcarla como hecha, vuelve sola en su próxima fecha.',
-                'Con <b>➡ Mover</b> la cambias de día o le cambias (o quitas) la repetición.'
+                'Con <b>➡ Mover</b> la cambias de día o le cambias (o quitas) la repetición.',
+                '¿Una tarea muy grande? Toca <b>＋ Paso</b> y divídela en pasitos que vas marcando.'
             ]
         },
         {
@@ -66,7 +69,7 @@
         {
             icono: '👛', titulo: 'Billetera y despensa', ir: 'billetera', items: [
                 'Registra ingresos y gastos por categoría, define presupuestos y movimientos fijos (sueldo, arriendo, suscripciones…).',
-                'En <b>Despensa</b> anotas lo que tienes en casa y armas tu lista de compras 🛒.'
+                'En <b>Despensa</b> anotas lo que tienes en casa y armas tu lista de compras 🛒. Con <b>📤 Compartir</b> la mandas por WhatsApp a quien vaya a comprar.'
             ]
         },
         {
@@ -79,7 +82,7 @@
         {
             icono: '📅', titulo: 'Semana, mes y año', ir: 'semanal', items: [
                 '<b>Semana:</b> tu enfoque y el <b>✨ Resumen de la semana</b>.',
-                '<b>Mes:</b> toca un día para ver o editar todo lo que pasó ese día.',
+                '<b>Mes:</b> toca un día para ver o editar todo lo que pasó ese día. Con <b>Resumen del mes</b> ves tu mes completo (y los primeros días de cada mes, Hoy te lo ofrece).',
                 '<b>Año:</b> tus metas y tu año en píxeles de colores según tu ánimo.',
                 '🕰️ <b>Un día como hoy</b> (en Hoy) te muestra lo que viviste hace un mes o un año.'
             ]
@@ -92,7 +95,8 @@
         },
         {
             icono: '⚙️', titulo: 'Mi espacio', abrir: 'btn-mi-espacio', items: [
-                'Tu nombre, tu cumpleaños, tu color favorito, el fondo según la estación y los sonidos.',
+                '🧩 <b>¿Qué quieres usar?</b> Apaga las secciones que no necesites (billetera, cuadernos…) y desaparecen del menú. Tus datos no se borran.',
+                'Tu nombre, tu cumpleaños, tu color favorito, los sonidos y la <b>decoración de temporada</b> (🎄 en diciembre, 🍂 en otoño…), que puedes apagar.',
                 'Elige una <b>mascota</b> 🐾 que te acompañe, mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.'
             ]
         },
@@ -118,7 +122,7 @@
         <div class="contenido-modal papel-organico modal-guia">
             <span class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
             <h3 id="titulo-modal-guia">💡 Todo lo que puedes hacer</h3>
-            <p class="texto-ayuda">Agendarium es tu agenda cozy: tu día, tus tareas, tus hábitos y tus cositas lindas en un solo lugar. Toca un tema para ver cómo funciona.</p>
+            <p class="texto-ayuda">Agendarium es tu agenda cozy: tu día, tus tareas, tus hábitos y tus cositas lindas en un solo lugar. Toca un tema para ver cómo funciona. ¿Es mucho? En <b>⚙️ Mi espacio</b> puedes apagar lo que no uses.</p>
             <input type="search" id="buscar-guia" class="input-estetico" placeholder="🔍 ¿Qué quieres aprender? (ej: stickers)" aria-label="Buscar en la guía">
             <div id="secciones-guia" class="secciones-guia"></div>
             <p id="sin-resultados-guia" class="texto-ayuda oculto">No encontré ese tema 🤔. Prueba con otra palabra.</p>

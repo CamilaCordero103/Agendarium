@@ -314,6 +314,10 @@ function crearSiguienteRepeticion(tarea) {
         repetir: { ...tarea.repetir, diaMes: tarea.repetir.diaMes || base.getDate() }
     };
     if (tarea.hora) nueva.hora = tarea.hora;
+    // Los pasos vuelven a empezar sin marcar.
+    if (Array.isArray(tarea.subtareas) && tarea.subtareas.length) {
+        nueva.subtareas = tarea.subtareas.map((s, i) => ({ id: `${nueva.id}_${i}`, texto: s.texto, hecha: false }));
+    }
     const fecha = siguienteFechaRepeticion(nueva.repetir, base);
     ubicarTareaEnFecha(nueva, fecha);
     tarea.siguienteId = nueva.id;
@@ -465,6 +469,98 @@ function renderizarTareas() {
         });
 }
 
+// ---------- Pasos (subtareas) ----------
+// tarea.subtareas = [{ id, texto, hecha }]. Se muestran debajo del texto de la tarea.
+const tareasConPasosAbiertos = new Set();
+let enfocarNuevoPaso = null;
+
+function crearPasosTarea(tarea) {
+    const pasos = Array.isArray(tarea.subtareas) ? tarea.subtareas : [];
+    const abierta = tareasConPasosAbiertos.has(tarea.id);
+    if (!pasos.length && !abierta) return null;
+
+    const caja = document.createElement('div');
+    caja.className = 'pasos-tarea';
+    const hechas = pasos.filter(p => p.hecha).length;
+
+    if (pasos.length) {
+        const barra = document.createElement('div');
+        barra.className = 'progreso-pasos';
+        barra.innerHTML = `<span class="pista-pasos"><span class="relleno-pasos" style="width:${Math.round(hechas / pasos.length * 100)}%"></span></span><span class="cuenta-pasos">${hechas}/${pasos.length} pasos</span>`;
+        caja.appendChild(barra);
+    }
+
+    const ul = document.createElement('ul');
+    ul.className = 'lista-pasos';
+    pasos.forEach(paso => {
+        const li = document.createElement('li');
+        li.className = `paso-tarea${paso.hecha ? ' hecho' : ''}`;
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = !!paso.hecha;
+        check.disabled = !!tarea.completada;
+        check.setAttribute('aria-label', `Paso: ${paso.texto}`);
+        check.addEventListener('change', () => {
+            paso.hecha = check.checked;
+            if (check.checked) Sonidos.pop(1.2);
+            const todos = tarea.subtareas.every(p => p.hecha);
+            refrescarTareasEnTodo();
+            if (todos && check.checked) mostrarToast('✨ ¡Todos los pasos listos! Ya puedes marcar la tarea.', 4000);
+        });
+        const texto = document.createElement('span');
+        texto.className = 'texto-paso';
+        texto.textContent = paso.texto;
+        li.append(check, texto);
+        if (!tarea.completada) {
+            const quitar = document.createElement('button');
+            quitar.type = 'button';
+            quitar.className = 'quitar-paso';
+            quitar.textContent = '×';
+            quitar.setAttribute('aria-label', `Quitar el paso ${paso.texto}`);
+            quitar.addEventListener('click', () => {
+                tarea.subtareas = tarea.subtareas.filter(p => p !== paso);
+                if (!tarea.subtareas.length) delete tarea.subtareas;
+                refrescarTareasEnTodo();
+            });
+            li.appendChild(quitar);
+        }
+        ul.appendChild(li);
+    });
+    caja.appendChild(ul);
+
+    if (!tarea.completada && (abierta || pasos.length)) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'input-nuevo-paso';
+        input.placeholder = '＋ Agregar un paso (Enter)';
+        input.setAttribute('aria-label', 'Nuevo paso');
+        input.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            const t = input.value.trim();
+            if (!t) return;
+            if (!Array.isArray(tarea.subtareas)) tarea.subtareas = [];
+            tarea.subtareas.push({ id: `${tarea.id}_${Date.now()}`, texto: t, hecha: false });
+            tareasConPasosAbiertos.add(tarea.id);
+            enfocarNuevoPaso = tarea.id;
+            refrescarTareasEnTodo();
+        });
+        input.addEventListener('blur', () => {
+            // Si no agregaste nada, el campo vacío se va.
+            setTimeout(() => {
+                if (!input.isConnected || document.activeElement === input) return;
+                if (!(tarea.subtareas || []).length && tareasConPasosAbiertos.delete(tarea.id)) renderizarTareas();
+            }, 150);
+        });
+        caja.appendChild(input);
+        if (enfocarNuevoPaso === tarea.id) {
+            enfocarNuevoPaso = null;
+            setTimeout(() => input.focus(), 30);
+        }
+    }
+    return caja;
+}
+
 function crearElementoTarjetaTarea(tarea, esAtrasada) {
     const card = document.createElement('div');
     card.classList.add('tarjeta-tarea', `prioridad-${tarea.importancia}`);
@@ -533,6 +629,9 @@ function crearElementoTarjetaTarea(tarea, esAtrasada) {
     info.appendChild(checkbox);
     info.appendChild(columnaTexto);
     card.appendChild(info);
+    // Los pasos van en su propia fila, debajo de la tarea (ver .tarjeta-tarea > .pasos-tarea).
+    const pasos = crearPasosTarea(tarea);
+    if (pasos) card.appendChild(pasos);
 
     const crearBotonBorrar = () => {
         const btnBorrar = document.createElement('button');
@@ -557,6 +656,17 @@ function crearElementoTarjetaTarea(tarea, esAtrasada) {
             });
             acciones.appendChild(btnHoyNo);
         }
+
+        const btnPasos = document.createElement('button');
+        btnPasos.classList.add('btn-aplazar', 'btn-pasos');
+        btnPasos.textContent = '＋ Paso';
+        btnPasos.title = 'Dividir en pasos más chiquitos';
+        btnPasos.addEventListener('click', () => {
+            tareasConPasosAbiertos.add(tarea.id);
+            enfocarNuevoPaso = tarea.id;
+            renderizarTareas();
+        });
+        acciones.appendChild(btnPasos);
 
         const btnAplazar = document.createElement('button');
         btnAplazar.classList.add('btn-aplazar');

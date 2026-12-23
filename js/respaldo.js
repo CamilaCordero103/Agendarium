@@ -37,7 +37,7 @@ const LISTAS_SINCRONIZABLES = [
     'mis_tareas_agenda', 'mis_notas_agenda', 'mis_habitos_agenda', 'mis_categorias_eventos',
     'mis_gastos_agenda', 'mis_compras_agenda', 'mi_stock_agenda',
     'mis_cuadernos_agenda', 'mis_paginas_cuadernos', 'mis_recurrentes_billetera',
-    'mi_frasco_momentos', 'mis_cartas_futuro', 'mis_rutinas'
+    'mi_frasco_momentos', 'mis_cartas_futuro', 'mis_rutinas', 'mis_eventos_anuales'
 ];
 const CLAVES_NO_EXPORTABLES = ['__ultimo_respaldo', 'cache_clima'];
 const MARCA_RESPALDO = '__agendarium_respaldo';
@@ -121,15 +121,50 @@ function estaVacio(valor) {
     return false;
 }
 
+// ---------- Campos que vaciaste a propósito ----------
+// Si borras lo último de un día (el único evento, la única foto, el resumen…), queda anotado
+// en el registro de borrados como "__campos" → "clave|campo". Así, al mezclar con otro
+// dispositivo que aún lo tiene, no vuelve a aparecer.
+const LISTA_CAMPOS_VACIADOS = '__campos';
+const esClaveConCampos = clave => /^\d{4}-\d{2}-\d{2}$/.test(clave) || /^(semana_|ano_)/.test(clave);
+
+(function vigilarCamposVaciados() {
+    const setItemAnterior = Almacen.setItem.bind(Almacen);
+    Almacen.setItem = function (clave, valor, ...resto) {
+        // Las escrituras de una mezcla o un respaldo (traen {fecha}) no cuentan como algo que borraste tú.
+        if (!esClaveConCampos(clave) || typeof valor !== 'string' || (resto[0] && resto[0].fecha)) {
+            return setItemAnterior(clave, valor, ...resto);
+        }
+        const antes = Almacen.leerJSON(clave, null);
+        const resultado = setItemAnterior(clave, valor, ...resto);
+        let despues = null;
+        try { despues = JSON.parse(valor); } catch (e) { /* no es un objeto */ }
+        if (antes && typeof antes === 'object' && despues && typeof despues === 'object') {
+            const registro = Almacen.obtenerBorrados()[LISTA_CAMPOS_VACIADOS] || {};
+            new Set([...Object.keys(antes), ...Object.keys(despues)]).forEach(campo => {
+                const id = `${clave}|${campo}`;
+                if (!estaVacio(antes[campo]) && estaVacio(despues[campo])) Almacen.registrarBorrado(LISTA_CAMPOS_VACIADOS, id);
+                else if (!estaVacio(despues[campo]) && id in registro) Almacen.quitarBorrado(LISTA_CAMPOS_VACIADOS, id);
+            });
+        }
+        return resultado;
+    };
+})();
+
 // Mezcla dos objetos (un día, una semana, un año): gana la versión editada más recientemente,
-// y lo que esté vacío en la ganadora se completa con la otra.
-function mezclarObjetos(local, entrante, entranteEsMasNuevo, sinFechas) {
+// y lo que esté vacío en la ganadora se completa con la otra, salvo que lo hayas vaciado tú
+// después de la última edición de la otra versión.
+function mezclarObjetos(local, entrante, entranteEsMasNuevo, sinFechas, contexto = {}) {
     const ganador = entranteEsMasNuevo ? entrante : local;
     const perdedor = entranteEsMasNuevo ? local : entrante;
     const resultado = { ...perdedor, ...ganador };
+    const vaciados = (contexto.borrados && contexto.borrados[LISTA_CAMPOS_VACIADOS]) || {};
+    const fechaPerdedor = (entranteEsMasNuevo ? contexto.fechaLocal : contexto.fechaEntrante) || 0;
 
     Object.keys(resultado).forEach(campo => {
         if (estaVacio(ganador[campo]) && !estaVacio(perdedor[campo])) {
+            const vaciadoEn = Number(vaciados[`${contexto.clave}|${campo}`]) || 0;
+            if (!sinFechas && vaciadoEn && vaciadoEn >= fechaPerdedor) return;
             resultado[campo] = perdedor[campo];
         }
     });
@@ -264,7 +299,8 @@ function smartMergeAgendarium(dataIncoming) {
         } else if (valorLocal === null || valorLocal === undefined) {
             resultado = valorEntrante;
         } else if (typeof valorLocal === 'object' && valorLocal && typeof valorEntrante === 'object' && valorEntrante && !Array.isArray(valorLocal)) {
-            resultado = mezclarObjetos(valorLocal, valorEntrante, entranteEsMasNuevo, sinFechas);
+            resultado = mezclarObjetos(valorLocal, valorEntrante, entranteEsMasNuevo, sinFechas,
+                { clave, fechaLocal, fechaEntrante, borrados });
         } else {
             resultado = entranteEsMasNuevo ? valorEntrante : valorLocal;
         }
@@ -310,7 +346,25 @@ function recargarTodoDesdeAlmacen() {
     if (window.Rincon) Rincon.recargar();
     if (window.Rutinas) Rutinas.recargar();
     if (window.Mascota) Mascota.recargar();
+    if (window.EventosAnuales) EventosAnuales.recargar();
+    if (window.Modulos) Modulos.recargar();
+    if (window.Recordatorios) Recordatorios.recargar();
     if (window.Ciclo) Ciclo.actualizarBadge();
+    refrescarModalDiaAbierto();
+}
+
+// Si la ventana de un día está abierta cuando llegan cambios (Drive), se vuelve a leer,
+// para no guardar después la versión vieja encima. No se toca si estás escribiendo en ella.
+function refrescarModalDiaAbierto() {
+    const modal = document.getElementById('modal-dia');
+    if (!modal || modal.classList.contains('oculto') || typeof diaSeleccionadoClave === 'undefined' || !diaSeleccionadoClave) return;
+    if (modal.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (typeof guardarModalMientrasEscribes !== 'undefined' && guardarModalMientrasEscribes.pendiente()) return;
+    const f = fechaDeClave(diaSeleccionadoClave);
+    const scroll = modal.querySelector('.contenido-modal');
+    const arriba = scroll ? scroll.scrollTop : 0;
+    abrirModalDia(diaSeleccionadoClave, f.getDate(), NOMBRES_MESES[f.getMonth()]);
+    if (scroll) scroll.scrollTop = arriba;
 }
 
 const btnImportarJson = document.getElementById('btn-importar-json');

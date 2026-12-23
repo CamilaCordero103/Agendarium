@@ -361,3 +361,44 @@ function renderizarStock() {
         contenedor.appendChild(card);
     });
 }
+
+// ---------- 📤 Compartir la lista de compras ----------
+// Arma un texto con lo que falta comprar (agrupado por pasillo) y lo envía con el menú
+// "Compartir" del celular (WhatsApp, correo…). En el computador se copia al portapapeles.
+function textoListaCompras() {
+    const pendientes = listaCompras.filter(c => !c.comprado);
+    const grupos = {};
+    pendientes.forEach(c => {
+        const p = c.pasillo || '📌 Varios';
+        (grupos[p] = grupos[p] || []).push(c.item);
+    });
+    const hoy = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long' });
+    const partes = [`🛒 Lista de compras (${hoy})`];
+    Object.keys(grupos).forEach(p => {
+        partes.push('', p, ...grupos[p].map(i => `▫️ ${i}`));
+    });
+    partes.push('', '— Hecha con Agendarium 🌱');
+    return { texto: partes.join('\n'), cantidad: pendientes.length };
+}
+
+async function compartirListaCompras() {
+    const { texto, cantidad } = textoListaCompras();
+    if (!cantidad) { mostrarToast('Tu lista está vacía: no hay nada pendiente por comprar 🛒'); return; }
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: 'Lista de compras', text: texto });
+            return;
+        } catch (e) {
+            if (e && e.name === 'AbortError') return; // cerraste el menú
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(texto);
+        mostrarToast('📋 Lista copiada. Pégala en WhatsApp, un correo o donde quieras.', 4500);
+    } catch (e) {
+        Dialogo.avisar({ titulo: '🛒 Tu lista', mensaje: texto });
+    }
+}
+
+const btnCompartirCompras = document.getElementById('btn-compartir-compras');
+if (btnCompartirCompras) btnCompartirCompras.addEventListener('click', compartirListaCompras);

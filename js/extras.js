@@ -36,6 +36,14 @@
         const pospuesto = Almacen.getItem(CLAVE_POSPUESTO);
         if (pospuesto && Date.now() < Number(pospuesto)) return;
 
+        // Con Google Drive conectado, la copia se hace sola: no hace falta recordarla.
+        let nube = {};
+        try { nube = JSON.parse(localStorage.getItem('pref_nube') || '{}') || {}; } catch (e) { /* sin nube */ }
+        if (nube.conectada && nube.ultimaSync && Date.now() - nube.ultimaSync < cada * 24 * 60 * 60 * 1000) {
+            aviso.classList.add('oculto');
+            return;
+        }
+
         const ultimo = Almacen.getItem('__ultimo_respaldo');
         const dias = ultimo ? diasEntre(ultimo) : Infinity;
         if (dias < cada) { aviso.classList.add('oculto'); return; }
@@ -110,7 +118,9 @@
 
     function aplicar(pref) {
         // La grilla tiene 6 columnas: las tarjetas chicas que quedan juntas se reparten el ancho.
-        const visibles = pref.orden.filter(id => !pref.ocultas.includes(id));
+        // Las tarjetas de una sección apagada (🧩 Mi espacio) tampoco cuentan.
+        const apagada = id => { const t = tarjetas.find(x => x.dataset.tarjeta === id); return t && t.classList.contains('modulo-apagado'); };
+        const visibles = pref.orden.filter(id => !pref.ocultas.includes(id) && !apagada(id));
         tarjetas.forEach(t => {
             t.style.order = String(pref.orden.indexOf(t.dataset.tarjeta));
             t.classList.toggle('oculta-por-preferencia', pref.ocultas.includes(t.dataset.tarjeta));
@@ -138,7 +148,7 @@
         lista.innerHTML = '';
         pref.orden.forEach((id, i) => {
             const t = tarjetas.find(x => x.dataset.tarjeta === id);
-            if (!t) return;
+            if (!t || t.classList.contains('modulo-apagado')) return;
             const li = document.createElement('li');
             li.className = 'item-personalizar-hoy';
 
@@ -205,6 +215,7 @@
     });
 
     aplicar(leerPref());
+    window.PersonalizarHoy = { reaplicar: () => aplicar(leerPref()) };
 })();
 
 // ------------------------------------------
@@ -431,6 +442,9 @@
                 r.conteoAnimo[datos.animo] = (r.conteoAnimo[datos.animo] || 0) + 1;
             }
             if (bienestar.perfecto) r.diasPerfectos++;
+            if (!futuro && bienestar.porcentaje > 0 && (!r.mejorDia || bienestar.porcentaje > r.mejorDia.porcentaje)) {
+                r.mejorDia = { fecha: new Date(fecha), porcentaje: bienestar.porcentaje };
+            }
             if (bienestar.porcentaje > 0) { r.sumaBienestar += bienestar.porcentaje; r.diasConBienestar++; }
             const vasos = Number(datos.vasosAgua) || 0;
             if (vasos > 0) { r.sumaAgua += vasos; r.diasConAgua++; }
@@ -524,6 +538,24 @@
         const cabecera = crear('div', 'cabecera-resumen-mes');
         cabecera.append(crear('span', 'marca-resumen-mes', '🌱 Agendarium'), crear('h2', 'titulo-resumen-mes', titulo));
         cabecera.appendChild(crear('p', 'frase-resumen-mes', fraseCierre(r, esSemana)));
+        if (!esSemana) {
+            // Para mirar otros meses sin salir (no sale en la imagen guardada).
+            const nav = crear('div', 'nav-resumen-mes');
+            nav.setAttribute('data-html2canvas-ignore', 'true');
+            const flecha = (texto, delta, etiqueta) => {
+                const b = crear('button', 'btn-nav-resumen', texto);
+                b.type = 'button';
+                b.setAttribute('aria-label', etiqueta);
+                b.addEventListener('click', () => {
+                    moverMes(fechaActual, delta);
+                    if (typeof renderizarCalendario === 'function') renderizarCalendario();
+                    dibujar();
+                });
+                return b;
+            };
+            nav.append(flecha('‹', -1, 'Mes anterior'), flecha('›', 1, 'Mes siguiente'));
+            cabecera.prepend(nav);
+        }
         tarjeta.appendChild(cabecera);
 
         // Tira de días coloreada por bienestar
@@ -550,6 +582,11 @@
             dato('📓', String(r.notasNuevas), 'notas nuevas')
         );
         if (esSemana) grilla.appendChild(dato('🌱', String(r.cuidados), 'cuidados para tu brote'));
+        if (r.mejorDia) {
+            const f = r.mejorDia.fecha;
+            const nombreDia = f.toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric' }).replace(/\./g, '');
+            grilla.appendChild(dato('🏆', nombreDia, `tu mejor día (${r.mejorDia.porcentaje}%)`));
+        }
         tarjeta.appendChild(grilla);
 
         // Lo bonito: momentos del frasco y lo que agradeciste.

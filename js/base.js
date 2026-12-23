@@ -251,8 +251,18 @@ function sanitizarHTML(html) {
 }
 
 function mostrarPestana(destino) {
+    // Una sección apagada en 🧩 Mi espacio no se abre (ni desde la búsqueda ni desde la guía).
+    if (!seccionDisponible(destino)) return;
     const boton = document.querySelector(`.btn-pestana[data-destino="${destino}"]`);
     if (boton) boton.click();
+}
+
+function seccionDisponible(destino, avisar = true) {
+    if (!window.Modulos || Modulos.encendido(destino)) return true;
+    if (avisar && typeof mostrarToast === 'function') {
+        mostrarToast('🧩 Esa sección está apagada. Puedes encenderla en ⚙️ Mi espacio.', 4000);
+    }
+    return false;
 }
 
 // ==========================================

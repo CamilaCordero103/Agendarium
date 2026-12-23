@@ -83,7 +83,28 @@
     // ---------- Vista en celular (una columna a la vez) ----------
     function irA(vista) {
         app.setAttribute('data-vista', vista);
+        if (vista !== 'editor') alternarPantallaCompleta(false);
     }
+
+    // ---------- Pantalla completa para escribir ----------
+    // En el celular, abrir una nota la muestra a pantalla completa; en el computador, con el botón ⛶.
+    const esCelular = () => window.matchMedia('(max-width: 768px)').matches;
+    // El botón "atrás" del celular sale de la pantalla completa (en vez de cerrar la app).
+    function alternarPantallaCompleta(activar) {
+        if (typeof Atras !== 'undefined') {
+            if (activar) Atras.abrir('cuaderno-pantalla-completa', () => { guardarAhora(); irA('lista'); });
+            else Atras.cerrado('cuaderno-pantalla-completa');
+        }
+        app.classList.toggle('pantalla-completa', activar);
+        document.body.classList.toggle('escribiendo-cuaderno', activar);
+        const btn = $('btn-pantalla-completa');
+        if (btn) {
+            btn.textContent = activar ? '🗗' : '⛶';
+            btn.title = activar ? 'Salir de pantalla completa' : 'Pantalla completa';
+            btn.setAttribute('aria-label', btn.title);
+        }
+    }
+    function abrirEditorEnPantalla() { if (esCelular()) alternarPantallaCompleta(true); }
     app.querySelectorAll('.btn-volver-cuadernos').forEach(btn => {
         btn.addEventListener('click', () => {
             guardarAhora();
@@ -531,7 +552,7 @@
                 li.appendChild(acciones);
             }
 
-            const abrir = () => abrirPagina(p.id);
+            const abrir = () => { abrirPagina(p.id); abrirEditorEnPantalla(); };
             li.addEventListener('click', abrir);
             li.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(); });
             ul.appendChild(li);
@@ -603,6 +624,7 @@
         paginas.push(nueva);
         guardarPaginas();
         abrirPagina(nueva.id);
+        abrirEditorEnPantalla();
         refrescarCalendarioSiHayDia(nueva);
         return nueva;
     }
@@ -638,7 +660,7 @@
     });
 
     // ---------- Columna 3: editor ----------
-    function abrirPagina(id) {
+    function abrirPagina(id, { recargando = false } = {}) {
         guardarAhora();
         paginaActualId = id;
         const p = paginaActual();
@@ -646,8 +668,10 @@
         if (!p) { mostrarEditor(false); return; }
 
         mostrarEditor(true);
-        inputTitulo.value = p.titulo || '';
-        editor.innerHTML = sanitizarHTML(p.contenido || '');
+        // Al recargar (Drive), si la nota no cambió no se toca el editor: así el cursor no salta.
+        const contenidoNuevo = sanitizarHTML(p.contenido || '');
+        if (!recargando || inputTitulo.value !== (p.titulo || '')) inputTitulo.value = p.titulo || '';
+        if (!recargando || editor.innerHTML !== contenidoNuevo) editor.innerHTML = contenidoNuevo;
         aplicarPapelEditor();
         const soloLectura = !!p.papelera;
         editor.contentEditable = soloLectura ? 'false' : 'true';
@@ -656,10 +680,11 @@
         actualizarBarraNota();
         actualizarContador();
         estadoGuardado.textContent = soloLectura ? 'En la papelera (solo lectura)' : '';
-        irA('editor');
+        if (!recargando) irA('editor');
     }
 
     function mostrarEditor(visible) {
+        if (!visible) alternarPantallaCompleta(false);
         $('cuadernos-editor').classList.toggle('oculto', !visible);
         $('cuadernos-editor-vacio').classList.toggle('oculto', visible);
     }
@@ -811,15 +836,33 @@
         else document.execCommand('insertHTML', false, sanitizarHTML(`<a href="${url.replace(/"/g, '&quot;')}">${url.replace(/</g, '&lt;')}</a>`));
     }
 
-    $('cuadernos-toolbar').addEventListener('mousedown', (e) => {
-        // Evita que el clic en la barra quite la selección del texto.
-        if (e.target.closest('button')) e.preventDefault();
+    // En el celular, tocar un botón de la barra puede borrar la selección antes del clic
+    // (por eso la negrita "no hacía nada"). Se recuerda la última selección dentro de la nota
+    // y se devuelve justo antes de aplicar el formato.
+    let ultimaSeleccion = null;
+    document.addEventListener('selectionchange', () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) ultimaSeleccion = sel.getRangeAt(0).cloneRange();
     });
+    function devolverSeleccion() {
+        const sel = window.getSelection();
+        const dentro = sel && sel.rangeCount && editor.contains(sel.anchorNode);
+        editor.focus({ preventScroll: true });
+        if (!dentro && ultimaSeleccion && editor.contains(ultimaSeleccion.startContainer)) {
+            sel.removeAllRanges();
+            sel.addRange(ultimaSeleccion);
+        }
+    }
+
+    ['mousedown', 'pointerdown'].forEach(evento => $('cuadernos-toolbar').addEventListener(evento, (e) => {
+        // Evita que el toque en la barra quite la selección del texto.
+        if (e.target.closest('button')) e.preventDefault();
+    }));
 
     $('cuadernos-toolbar').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-cmd]');
         if (!btn || editor.contentEditable !== 'true') return;
-        editor.focus();
+        devolverSeleccion();
         const cmd = btn.getAttribute('data-cmd');
         const valor = btn.getAttribute('data-valor');
 
@@ -878,6 +921,17 @@
         renderizarTodo();
     });
 
+    $('btn-pantalla-completa').addEventListener('click', () => {
+        alternarPantallaCompleta(!app.classList.contains('pantalla-completa'));
+        if (app.classList.contains('pantalla-completa')) editor.focus({ preventScroll: true });
+    });
+    // Al cambiar de pestaña o con Escape, se sale de la pantalla completa.
+    document.querySelectorAll('.btn-pestana').forEach(b => b.addEventListener('click', () => alternarPantallaCompleta(false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && app.classList.contains('pantalla-completa') && !esCelular()
+            && !document.querySelector('.modal:not(.oculto)')) alternarPantallaCompleta(false);
+    });
+
     $('btn-borrar-pagina').addEventListener('click', () => {
         const p = paginaActual();
         if (!p) return;
@@ -928,6 +982,7 @@
         $('cuadernos-buscar').value = '';
         renderizarTodo();
         abrirPagina(id);
+        abrirEditorEnPantalla();
     };
 
     // Lo que la tarjeta de Hoy necesita de Cuadernos.
@@ -975,13 +1030,22 @@
     };
 
     // Se usa después de importar un respaldo.
+    // (y después de sincronizar con Drive: si estabas escribiendo, lo tuyo no se pierde).
     window.recargarCuadernos = function () {
+        const escribiendo = guardarMientrasEscribes.pendiente() && paginaActualId
+            ? { id: paginaActualId, titulo: inputTitulo.value, contenido: editor.innerHTML } : null;
         guardarMientrasEscribes.cancelar();
         cargarDatos();
         avisarCambio();
         if (!cuadernoPorId(filtroActual) && !['todas', 'favoritas', 'papelera'].includes(filtroActual)) filtroActual = 'todas';
         const p = paginaActual();
-        if (p) abrirPagina(p.id); else { paginaActualId = null; renderizarTodo(); }
+        if (p && escribiendo && p.id === escribiendo.id && !p.papelera) {
+            p.titulo = escribiendo.titulo;
+            p.contenido = escribiendo.contenido;
+            p.editado = Date.now();
+            guardarPaginas();
+        }
+        if (p) abrirPagina(p.id, { recargando: true }); else { paginaActualId = null; renderizarTodo(); }
         if (typeof renderizarCalendario === 'function') renderizarCalendario();
     };
 

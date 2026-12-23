@@ -23,20 +23,22 @@
     function indice() {
         const items = [];
         const agregar = (icono, tipo, titulo, texto, fecha, abrir) => items.push({ icono, tipo, titulo: titulo || '', texto: texto || '', fecha: fecha || '', abrir });
+        // Lo de una sección apagada (🧩 Mi espacio) no aparece en la búsqueda.
+        const on = id => !window.Modulos || Modulos.encendido(id);
 
-        (typeof listaTareas !== 'undefined' ? listaTareas : []).forEach(t => agregar(t.completada ? '✅' : '☑️', 'Tarea', t.texto, '', t.fechaCompletada || t.fecha || '', () => {
+        on('tareas') && (typeof listaTareas !== 'undefined' ? listaTareas : []).forEach(t => agregar(t.completada ? '✅' : '☑️', 'Tarea', t.texto, (t.subtareas || []).map(p => p.texto).join(' · '), t.fechaCompletada || t.fecha || '', () => {
             mostrarPestana('tareas');
             resaltar(`[data-id="${t.id}"]`);
         }));
-        (typeof listaHabitos !== 'undefined' ? listaHabitos : []).forEach(h => agregar('🐢', 'Hábito', h.nombre, '', '', () => mostrarPestana('habitos')));
-        (typeof listaNotas !== 'undefined' ? listaNotas : []).forEach(n => agregar('🗒️', 'Nota', n.titulo, textoDeHTML(n.contenido), '', () => mostrarPestana('notas')));
-        if (window.CuadernosAPI) CuadernosAPI.notas().forEach(n => agregar('📓', CuadernosAPI.nombreCuaderno(n.cuadernoId) || 'Cuaderno', n.titulo || 'Sin título', CuadernosAPI.textoPlano(n.contenido || ''), n.fecha || '', () => window.abrirNotaCuaderno(n.id)));
-        (typeof listaGastos !== 'undefined' ? listaGastos : []).forEach(g => agregar(g.tipo === 'ingreso' ? '💰' : '💸', 'Billetera', g.desc || g.descripcion, `${g.cat || ''} · $${Number(g.monto || 0).toLocaleString('es-CL')}`, g.fecha, () => mostrarPestana('billetera')));
-        (typeof listaCompras !== 'undefined' ? listaCompras : []).forEach(c => agregar('🛒', 'Lista de compras', c.item, c.comprado ? 'Comprado' : 'Por comprar', '', () => mostrarPestana('despensa')));
-        (typeof listaStock !== 'undefined' ? listaStock : []).forEach(s => agregar('🥫', 'Despensa', s.item, '', '', () => mostrarPestana('despensa')));
-        (Almacen.leerJSON('mi_frasco_momentos', []) || []).forEach(m => agregar('🫙', 'Frasco', m.texto, '', m.fecha, () => mostrarPestana('rincon')));
+        on('habitos') && (typeof listaHabitos !== 'undefined' ? listaHabitos : []).forEach(h => agregar('🐢', 'Hábito', h.nombre, '', '', () => mostrarPestana('habitos')));
+        on('notas') && (typeof listaNotas !== 'undefined' ? listaNotas : []).forEach(n => agregar('🗒️', 'Nota', n.titulo, textoDeHTML(n.contenido), '', () => mostrarPestana('notas')));
+        if (window.CuadernosAPI && on('cuadernos')) CuadernosAPI.notas().forEach(n => agregar('📓', CuadernosAPI.nombreCuaderno(n.cuadernoId) || 'Cuaderno', n.titulo || 'Sin título', CuadernosAPI.textoPlano(n.contenido || ''), n.fecha || '', () => window.abrirNotaCuaderno(n.id)));
+        on('billetera') && (typeof listaGastos !== 'undefined' ? listaGastos : []).forEach(g => agregar(g.tipo === 'ingreso' ? '💰' : '💸', 'Billetera', g.desc || g.descripcion, `${g.cat || ''} · $${Number(g.monto || 0).toLocaleString('es-CL')}`, g.fecha, () => mostrarPestana('billetera')));
+        on('despensa') && (typeof listaCompras !== 'undefined' ? listaCompras : []).forEach(c => agregar('🛒', 'Lista de compras', c.item, c.comprado ? 'Comprado' : 'Por comprar', '', () => mostrarPestana('despensa')));
+        on('despensa') && (typeof listaStock !== 'undefined' ? listaStock : []).forEach(s => agregar('🥫', 'Despensa', s.item, '', '', () => mostrarPestana('despensa')));
+        on('rincon') && (Almacen.leerJSON('mi_frasco_momentos', []) || []).forEach(m => agregar('🫙', 'Frasco', m.texto, '', m.fecha, () => mostrarPestana('rincon')));
         // De las cartas selladas solo se busca el título: el contenido es sorpresa.
-        (Almacen.leerJSON('mis_cartas_futuro', []) || []).forEach(c => {
+        on('rincon') && (Almacen.leerJSON('mis_cartas_futuro', []) || []).forEach(c => {
             const sellada = c.abreEl && c.abreEl > obtenerClaveHoy();
             agregar(sellada ? '✉️' : '💌', 'Carta', c.titulo || (sellada ? 'Carta sellada' : 'Carta a mi yo del futuro'), sellada ? '' : c.texto, c.creada, () => mostrarPestana('rincon'));
         });

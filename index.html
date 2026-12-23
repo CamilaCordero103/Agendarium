@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="description" content="Agendarium: tu agenda, diario, hábitos, finanzas y despensa en un solo lugar.">
     <!-- Favicon con emoji de brote 🌱 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=16">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=13"></script>
+    <script src="js/tema.js?v=16"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -762,6 +762,7 @@
                                         <option value="pdf-cuaderno">📚 Todo el cuaderno en PDF</option>
                                         <option value="word-cuaderno">📚 Todo el cuaderno en Word</option>
                                     </select>
+                                    <button type="button" id="btn-pantalla-completa" class="btn-icono-cuaderno solo-escritorio" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
                                     <button type="button" id="btn-borrar-pagina" class="btn-icono-cuaderno" title="Mover a la papelera" aria-label="Mover a la papelera">🗑️</button>
                                 </div>
                             </div>
@@ -947,6 +948,7 @@
                         <div class="cabecera-panel-despensa">
                             <h3>📝 Lista de Compras</h3>
                             <span id="badge-total-compras" class="badge-progreso">0 pendientes</span>
+                            <button type="button" id="btn-compartir-compras" class="btn-pill-mini btn-compartir-compras" title="Enviar la lista por WhatsApp, correo, etc.">📤 Compartir</button>
                         </div>
 
                         <div class="form-add-compra">
@@ -1096,10 +1098,16 @@
                 <h4>👋 ¿Cómo te llamo?</h4>
                 <input type="text" id="input-nombre-mi-espacio" class="input-estetico" maxlength="24" placeholder="Tu nombre o apodo" autocomplete="off">
                 <p class="texto-ayuda">Aparece en el saludo del menú: <b id="vista-previa-saludo">¡Hola!</b></p>
-                <div class="fila-entre u-gap-8">
+                <div class="campo-cumple-mi-espacio">
                     <label for="input-cumple-mi-espacio" class="etiqueta-color">🎂 Tu cumpleaños <small>(para cartas y sorpresas)</small></label>
                     <input type="date" id="input-cumple-mi-espacio" class="input-estetico input-cumple">
                 </div>
+            </section>
+
+            <section class="seccion-mi-espacio">
+                <h4>🧩 ¿Qué quieres usar?</h4>
+                <p class="texto-ayuda">Apaga lo que no uses y desaparece del menú. Tus datos no se borran: si lo vuelves a encender, todo sigue ahí.</p>
+                <div id="opciones-modulos" class="opciones-modulos" role="group" aria-label="Secciones de la app"></div>
             </section>
 
             <section class="seccion-mi-espacio">
@@ -1448,6 +1456,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=13"></script>
+    <script src="js/storage.js?v=16"></script>
 </body>
 </html>

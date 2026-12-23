@@ -129,6 +129,7 @@ function renderizarVistaAno() {
         card.appendChild(grilla);
 
         card.addEventListener('click', () => {
+            if (typeof seccionDisponible === 'function' && !seccionDisponible('calendario')) return;
             fechaActual = new Date(anoSeleccionado, m, 1);
             if (typeof renderizarCalendario === 'function') renderizarCalendario();
 
