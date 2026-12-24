@@ -9,7 +9,7 @@
 //   y la actualiza en segundo plano.
 // - El clima (Open-Meteo) nunca se guarda aquí: la app maneja su propio caché.
 
-const VERSION = 'agendarium-v18';
+const VERSION = 'agendarium-v19';
 const ARCHIVOS_APP = [
     './',
     './index.html',

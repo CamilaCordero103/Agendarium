@@ -295,6 +295,14 @@ const Atras = (() => {
         }
     }
 
+    // Los paneles de Hoy (Avisos, Personalizar, Clima) también se cierran con "atrás".
+    document.querySelectorAll('.panel-clima').forEach(panel => {
+        new MutationObserver(() => {
+            if (!panel.classList.contains('oculto')) Atras.abrir(panel, () => document.body.click());
+            else Atras.cerrado(panel);
+        }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    });
+
     function vigilarTodas() { document.querySelectorAll('.modal').forEach(vigilar); }
     vigilarTodas();
     // Las ventanas creadas después (como la de diálogos) también se vigilan.
