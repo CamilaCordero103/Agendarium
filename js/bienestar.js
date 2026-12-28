@@ -10,20 +10,14 @@ function calcularBienestarDia(claveFecha) {
     const tieneAnimo = VALORES_ANIMO[datos.animo] !== undefined;
     const vasos = Number(datos.vasosAgua) || 0;
 
-    const diaSem = fechaDeClave(claveFecha).getDay();
     let habsProgramados = 0;
     let habsHechos = 0;
 
     if (Array.isArray(listaHabitos)) {
         listaHabitos.forEach(h => {
-            const dias = Array.isArray(h.diasProgramados) ? h.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
-            const hecho = !!(h.historial && h.historial[claveFecha]);
-            // Un hábito no cuenta en los días anteriores a su creación (salvo que lo hayas marcado igual).
-            const existia = !h.fechaCreacion || claveFecha >= h.fechaCreacion || hecho;
-            if (dias.includes(diaSem) && existia && !estaLibreHabito(h, claveFecha)) {
-                habsProgramados++;
-                if (hecho) habsHechos++;
-            }
+            if (!cuentaHabito(h, claveFecha)) return;
+            habsProgramados++;
+            if (h.historial && h.historial[claveFecha]) habsHechos++;
         });
     }
 

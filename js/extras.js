@@ -478,14 +478,11 @@
 
         // Hábitos: % de días programados cumplidos en el mes (desde su creación hasta hoy).
         r.habitos = (Array.isArray(listaHabitos) ? listaHabitos : []).map(h => {
-            const dias = Array.isArray(h.diasProgramados) ? h.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
             let posibles = 0, hechos = 0;
             for (const fecha of fechas) {
                 if (fecha > hoy) break;
                 const clave = claveDeFecha(fecha);
-                if (!dias.includes(fecha.getDay())) continue;
-                if (h.fechaCreacion && clave < h.fechaCreacion && !(h.historial && h.historial[clave])) continue;
-                if (estaLibreHabito(h, clave)) continue;
+                if (!cuentaHabito(h, clave)) continue;
                 posibles++;
                 if (h.historial && h.historial[clave]) hechos++;
             }

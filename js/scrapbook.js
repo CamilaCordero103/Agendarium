@@ -46,17 +46,13 @@ function exportarScrapbook(claveFecha, fechaLegible) {
         elStatAgua.textContent = vasos >= 8 ? `💧 Meta de Agua Cumplida (${vasos}/8 vasos)` : `💧 Agua: ${vasos}/8 vasos`;
     }
 
-    const fechaObj = new Date(claveFecha + 'T00:00:00');
-    const diaSem = fechaObj.getDay();
     let habsProg = 0;
     let habsHechos = 0;
     if (Array.isArray(listaHabitos)) {
         listaHabitos.forEach(h => {
-            const dias = Array.isArray(h.diasProgramados) ? h.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
-            if (dias.includes(diaSem) && !estaLibreHabito(h, claveFecha)) {
-                habsProg++;
-                if (h.historial && h.historial[claveFecha]) habsHechos++;
-            }
+            if (!cuentaHabito(h, claveFecha)) return;
+            habsProg++;
+            if (h.historial && h.historial[claveFecha]) habsHechos++;
         });
     }
 

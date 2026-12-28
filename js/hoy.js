@@ -21,8 +21,6 @@ function renderizarHabitosHoy() {
 
     contenedor.innerHTML = "";
     const claveHoy = obtenerClaveHoy();
-    const hoyReal = new Date();
-    const diaSemanaHoy = hoyReal.getDay();
 
     if (listaHabitos.length === 0) {
         contenedor.innerHTML = "<span class='texto-vacio-mini'>No has creado hábitos aún. ¡Agrega el primero arriba!</span>";
@@ -35,8 +33,7 @@ function renderizarHabitosHoy() {
     let libresHoy = 0;
 
     listaHabitos.forEach(habito => {
-        const dias = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0,1,2,3,4,5,6];
-        const tocaHoy = dias.includes(diaSemanaHoy);
+        const tocaHoy = tocaHabito(habito, claveHoy);
         const estaHecho = habito.historial && habito.historial[claveHoy];
         const racha = calcularRachaHabito(habito);
         const libre = tocaHoy && estaLibreHabito(habito, claveHoy);
@@ -71,7 +68,7 @@ function renderizarHabitosHoy() {
             let nuevoNombre = spanNombre.textContent.trim();
             if (nuevoNombre !== "" && nuevoNombre !== habito.nombre) {
                 habito.nombre = nuevoNombre;
-                Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
+                guardarHabitos();
                 renderizarModuloHabitos();
             } else if (nuevoNombre === "") {
                 spanNombre.textContent = habito.nombre;

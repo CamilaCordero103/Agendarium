@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="stylesheet" href="style.css?v=23">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=22"></script>
+    <script src="js/tema.js?v=23"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -304,7 +304,7 @@
                                     <input type="text" id="input-nuevo-habito" placeholder="Crear nuevo hábito (ej: Beber 2L de agua a diario)...">
                                     <button type="button" id="btn-crear-habito" class="btn-estetico-principal">+ Crear</button>
                                 </div>
-                                <div class="selector-dias-habito" id="dias-habito-hoy-checkboxes">
+                                <div class="selector-dias-habito">
                                     <span class="label-dias-habito">Días:</span>
                                     <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="1" checked> L</label>
                                     <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="2" checked> M</label>
@@ -688,7 +688,7 @@
                             <input type="text" id="input-unidad-habito-modulo" class="input-estetico input-unidad-habito" placeholder="páginas, minutos, km...">
                             <span class="nota-mini">Vacío = hábito de sí/no.</span>
                         </div>
-                        <div class="selector-dias-habito" id="dias-habito-modulo-checkboxes">
+                        <div class="selector-dias-habito">
                             <span class="label-dias-habito">Frecuencia:</span>
                             <label class="check-dia"><input type="checkbox" class="chk-dia-modulo" value="1" checked> L</label>
                             <label class="check-dia"><input type="checkbox" class="chk-dia-modulo" value="2" checked> M</label>
@@ -1462,7 +1462,7 @@
     </div>
 
     <!-- ZONA OCULTA PARA RENDERIZAR SCRAPBOOK -->
-    <div class="zona-fuera-de-pantalla" id="zona-render-scrapbook">
+    <div class="zona-fuera-de-pantalla">
         <div id="plantilla-scrapbook" class="scrapbook-canvas">
             <div class="scrapbook-header">
                 <h1 id="scrapbook-fecha">14 de Octubre de 2026</h1>
@@ -1489,6 +1489,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=22"></script>
+    <script src="js/storage.js?v=23"></script>
 </body>
 </html>

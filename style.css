@@ -190,6 +190,7 @@ select:focus {
     position: sticky;
     top: 20px;
     align-self: flex-start;
+    transition: width 0.28s ease, min-width 0.28s ease, padding 0.28s ease;
 }
 
 .sidebar-brand {
@@ -197,6 +198,7 @@ select:focus {
     align-items: center;
     gap: 10px;
     padding-left: 6px;
+    position: relative;
 }
 
 .sidebar-brand h3 {
@@ -204,6 +206,9 @@ select:focus {
     font-weight: 900;
     color: var(--acento-texto);
     letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
 }
 
 .brand-icon { font-size: 20px; }
@@ -646,6 +651,7 @@ h2, h3 { letter-spacing: -0.2px; }
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 #label-rango-semana {
@@ -856,9 +862,12 @@ h2, h3 { letter-spacing: -0.2px; }
    --- CALENDARIO MES & BIENESTAR INTEGRADO ---
    ========================================================= */
 .encabezado-mes-modulo {
-    display: flex;
-    justify-content: center;
     margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .cabecera-calendario {
@@ -923,6 +932,7 @@ h2, h3 { letter-spacing: -0.2px; }
     transition: all 0.2s;
     min-width: 0;
     overflow: hidden;
+    position: relative;
 }
 
 .cuadro-dia:hover { background: var(--frost); }
@@ -1671,6 +1681,7 @@ h2, h3 { letter-spacing: -0.2px; }
     line-height: 1.4;
     min-height: 100px;
     word-break: break-word;
+    flex: 1;
 }
 
 .postit-tags-wrapper {
@@ -1728,20 +1739,25 @@ h2, h3 { letter-spacing: -0.2px; }
 
 .input-add-tag-nota::placeholder { color: rgba(0, 0, 0, 0.35); }
 
-.postit-pie { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    margin-top: 10px; 
+.postit-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding-top: 4px;
     border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-top: auto;
 }
 
-.postit-colores { display: flex; gap: 4px; }
-.dot-color { 
-    width: 12px; height: 12px; border-radius: 50%; 
-    cursor: pointer; border: 1px solid rgba(0,0,0,0.15); 
+.postit-colores { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+.dot-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.15);
     transition: transform 0.2s;
+    flex-shrink: 0;
+    display: inline-block;
 }
 .dot-color:hover { transform: scale(1.2); }
 
@@ -1767,7 +1783,7 @@ h2, h3 { letter-spacing: -0.2px; }
 
 .texto-vaso-centro { position: relative; z-index: 2; font-size: 11px; font-weight: 800; color: var(--texto-oscuro); text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8); }
 
-.col-controles-agua { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.col-controles-agua { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
 .fila-iconos-vasos { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
 .icono-vasito {
@@ -2088,11 +2104,11 @@ h2, h3 { letter-spacing: -0.2px; }
 .item-compra {
     display: flex;
     align-items: center;
-    gap: 8px;
     font-size: 13px;
     padding: 4px 8px;
     border-radius: 6px;
     transition: background 0.2s;
+    gap: 8px;
 }
 
 .item-compra:hover {
@@ -2106,10 +2122,10 @@ h2, h3 { letter-spacing: -0.2px; }
 
 .grid-stock-despensa {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
     gap: 8px;
     max-height: 450px;
     overflow-y: auto;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
 }
 
 .item-stock {
@@ -2128,23 +2144,29 @@ h2, h3 { letter-spacing: -0.2px; }
     font-weight: 800;
     color: var(--texto-oscuro);
     word-break: break-word;
+    outline: none;
+    border-radius: 6px;
+    padding: 1px 4px;
+    cursor: text;
 }
 
 .botones-estado-stock {
     display: flex;
     gap: 4px;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
 .btn-stock-estado {
     font-size: 11px;
-    padding: 4px 6px;
     border-radius: 6px;
     border: 1px solid transparent;
     cursor: pointer;
     flex: 1;
     font-weight: 700;
     transition: all 0.2s ease;
+    min-width: 0;
+    padding: 4px 4px;
 }
 
 .btn-stock-lleno { background: #dcfce7; color: #166534; }
@@ -2154,7 +2176,8 @@ h2, h3 { letter-spacing: -0.2px; }
 .btn-stock-estado.activo {
     outline: 2px solid currentColor;
     font-weight: 900;
-    transform: scale(1.05);
+    transform: none;
+    outline-offset: -2px;
 }
 
 /* =========================================================
@@ -2405,10 +2428,6 @@ body.modo-oscuro .celda-dia-habito.marcado { background: var(--pistachio); color
 body.modo-oscuro .celda-dia-habito.parcial { background: #4a3f12; color: #fde68a; }
 body.modo-oscuro .celda-dia-habito.header { background: transparent; color: var(--acento-texto); }
 
-body.modo-oscuro .titulo-grupo-tarea.titulo-atrasadas { color: #fb7185; border-bottom-color: #881337; }
-body.modo-oscuro .tarjeta-tarea.tarjeta-atrasada { background: #4c0519; border-color: #881337; border-left-color: #f43f5e; }
-body.modo-oscuro .tarjeta-tarea.tarjeta-atrasada .texto-tarea { color: #ffe4e6; }
-body.modo-oscuro .mini-item-hoy.atrasada-mini { background-color: #4c0519; border-color: #881337; color: #ffe4e6; }
 
 body.modo-oscuro .grid-pixel-art.grande, body.modo-oscuro .grid-pixel-art.mini { background: var(--superficie-3); }
 body.modo-oscuro .postit .postit-titulo, body.modo-oscuro .postit .postit-contenido, body.modo-oscuro .postit .btn-format-postit { color: #222222; }
@@ -2475,9 +2494,17 @@ body.modo-oscuro .pill-tag-nota { background: rgba(255, 255, 255, 0.8); color: #
     .btn-modo:hover { transform: translateX(-50%) scale(1.04); }
 
     .pestanas {
-        display: flex; flex-direction: row; flex-wrap: nowrap;
-        overflow-x: auto; overflow-y: hidden; width: 100%;
-        padding: 4px 0 8px 0; gap: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+        padding: 4px 0 8px 0;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        align-items: center;
     }
 
     .pestanas::-webkit-scrollbar { height: 4px; }
@@ -2487,7 +2514,7 @@ body.modo-oscuro .pill-tag-nota { background: rgba(255, 255, 255, 0.8); color: #
 
     .paginas { padding: 14px 12px; border-radius: 0; width: 100%; box-sizing: border-box; }
 
-    .cabecera-hoy-flex { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .cabecera-hoy-flex { flex-direction: column; align-items: flex-start; gap: 6px; position: relative; }
     .fila-cuadros-superiores { grid-template-columns: 1fr; gap: 12px; }
     .tarjeta-hoy { width: 100%; box-sizing: border-box; }
 
@@ -2658,14 +2685,10 @@ button.icono-vasito { background: none; border: none; padding: 0; cursor: pointe
 .mini-item-hoy.completada span { text-decoration: line-through; opacity: 0.6; }
 
 /* --- Muro de notas: los puntitos quedan siempre al fondo de cada nota --- */
-.postit-contenido { flex: 1; }
-.postit-pie { margin-top: auto; }
-.postit-colores { flex-shrink: 0; align-items: center; }
-.dot-color { flex-shrink: 0; display: inline-block; }
 .dot-color.activo { box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px rgba(0, 0, 0, 0.45); }
 
 /* --- Clima en Hoy --- */
-.badges-hoy-flex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badges-hoy-flex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .clima-wrapper { position: relative; }
 .badge-clima { cursor: pointer; border: none; font-family: inherit; }
 .badge-clima:hover { filter: brightness(0.97); }
@@ -2685,17 +2708,15 @@ button.icono-vasito { background: none; border: none; padding: 0; cursor: pointe
     font-size: 11.5px; padding: 2px 6px; border-radius: 8px;
     max-width: 120px; background: var(--frost); cursor: pointer;
 }
-.item-compra { gap: 8px; }
 .texto-item-compra { flex: 1; min-width: 0; outline: none; border-radius: 6px; padding: 1px 4px; }
 .texto-item-compra:focus, .nombre-stock:focus { background: var(--superficie); box-shadow: 0 0 0 2px rgba(var(--acento-rgb), 0.35); }
-.nombre-stock { outline: none; border-radius: 6px; padding: 1px 4px; cursor: text; }
 .cabecera-item-stock { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
 .item-stock .select-pasillo-mini { align-self: center; max-width: 100%; }
 .item-stock.estado-agotado { border-color: #fecaca; }
 .item-stock.estado-medio { border-color: #fde68a; }
 
 /* --- Barra de foco visible para navegar con teclado --- */
-:focus-visible { outline: 2px solid var(--iced-denim); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--iced-denim); outline-offset: 2px; border-radius: 6px; }
 
 /* =========================================================
    --- CUADERNOS (ESTILO UPNOTE) ---
@@ -2715,9 +2736,8 @@ button.icono-vasito { background: none; border: none; padding: 0; cursor: pointe
 .cuadernos-col-editor { display: flex; flex-direction: column; min-width: 0; }
 
 .cuadernos-col-cabecera { display: flex; align-items: center; gap: 8px; padding: 0 4px 8px; }
-.cuadernos-col-notas .cuadernos-col-cabecera { padding: 14px 12px 8px; justify-content: space-between; }
+.cuadernos-col-notas .cuadernos-col-cabecera { padding: 14px 12px 8px; justify-content: space-between; flex-wrap: wrap; }
 .cuadernos-col-cabecera h2 { font-size: 18px; }
-.cuadernos-col-notas .cuadernos-col-cabecera { flex-wrap: wrap; }
 .cuadernos-col-cabecera h3 { font-size: 15px; flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto-oscuro); }
 
 .cuadernos-filtros-fijos { display: flex; flex-direction: column; gap: 2px; }
@@ -2849,12 +2869,11 @@ button.icono-vasito { background: none; border: none; padding: 0; cursor: pointe
     .cuadernos-app[data-vista="editor"] .cuadernos-col-editor { display: flex; }
     .cuadernos-editor { padding: 12px 12px 8px; }
     .cuadernos-titulo-pagina { font-size: 20px !important; }
-    .cuadernos-toolbar { overflow-x: auto; flex-wrap: nowrap; }
-    .cuadernos-toolbar button { flex-shrink: 0; }
+    .cuadernos-toolbar { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    .cuadernos-toolbar button { flex-shrink: 0; min-width: 38px; height: 36px; font-size: 14px; }
     .acciones-cuaderno { display: inline-flex; }
     .item-filtro-cuaderno:hover .contador-filtro-cuaderno { display: inline; }
     /* Avisos, Personalizar y Clima: se anclan al encabezado (no a su botón) para no salirse de la pantalla */
-    .cabecera-hoy-flex { position: relative; }
     .cabecera-hoy-flex .clima-wrapper { position: static; }
     .cabecera-hoy-flex .panel-clima {
         left: 0; right: 0; width: auto; max-width: none; box-sizing: border-box;
@@ -2889,10 +2908,6 @@ body.modo-oscuro .btn-volver-cuadernos { background: #383838; border-color: var(
 body.modo-oscuro .btn-icono-cuaderno:hover { background: #3a3a3a; }
 
 /* Tarjetas de despensa: los 3 botones de estado caben siempre dentro de la tarjeta */
-.grid-stock-despensa { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
-.botones-estado-stock { flex-wrap: wrap; }
-.btn-stock-estado { min-width: 0; padding: 4px 4px; }
-.btn-stock-estado.activo { transform: none; outline-offset: -2px; }
 
 /* Semana y Año con una sola tarjeta arriba: ocupa todo el ancho */
 .fila-superiores-semana.una-columna { grid-template-columns: 1fr; }
@@ -2900,9 +2915,6 @@ body.modo-oscuro .btn-icono-cuaderno:hover { background: #3a3a3a; }
 /* =========================================================
    --- BARRA LATERAL MINIMIZABLE ---
    ========================================================= */
-.sidebar { transition: width 0.28s ease, min-width 0.28s ease, padding 0.28s ease; }
-.sidebar-brand { position: relative; }
-.sidebar-brand h3 { white-space: nowrap; overflow: hidden; transition: opacity 0.2s ease; }
 .icono-pestana { display: inline-flex; justify-content: center; width: 22px; flex-shrink: 0; font-size: 16px; }
 .texto-pestana { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 0.2s ease; }
 
@@ -2968,7 +2980,6 @@ body.modo-oscuro .btn-colapsar-sidebar:hover { background: #444444; }
         width: 1px;
         background: var(--borde-suave);
     }
-    .pestanas { align-items: center; }
     .btn-pestana-especial { font-weight: 700; }
 }
 
@@ -3137,19 +3148,17 @@ body.modo-oscuro .btn-nota-cuaderno-modal { background: #383838; border-color: v
 .proximos-avisos { font-size: 11.5px; color: var(--texto-suave); margin: 6px 0; display: flex; flex-direction: column; gap: 3px; }
 .item-proximo-aviso { padding: 4px 8px; background: var(--frost); border-radius: 8px; color: var(--texto-oscuro); font-weight: 700; }
 body.modo-oscuro .item-proximo-aviso { background: #383838; }
-.badges-hoy-flex { justify-content: flex-end; }
 
 /* =========================================================
    --- RESUMEN MENSUAL ---
    ========================================================= */
-.encabezado-mes-modulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .btn-resumen-mes { font-size: 12px; }
 .contenido-resumen-mes { width: 560px; max-width: 94vw; }
 .tarjeta-resumen-mes {
     background: linear-gradient(160deg, #fffdfa 0%, #eef6fd 100%);
     border-radius: 20px; padding: 22px; border: 1px solid var(--borde-suave);
 }
-.cabecera-resumen-mes { text-align: center; margin-bottom: 14px; }
+.cabecera-resumen-mes { text-align: center; margin-bottom: 14px; position: relative; }
 .marca-resumen-mes { font-size: 11px; font-weight: 800; color: var(--acento-texto); letter-spacing: 0.5px; }
 .titulo-resumen-mes { font-size: 26px; font-weight: 900; color: var(--texto-oscuro); margin: 2px 0 4px; }
 .frase-resumen-mes { font-size: 13px; color: var(--texto-suave); font-style: italic; }
@@ -3240,27 +3249,38 @@ body.modo-oscuro .pista-habito-resumen { background: #3a3a3a; }
 /* =========================================================
    --- TECLADO, DIÁLOGOS Y DESHACER ---
    ========================================================= */
-:focus-visible { outline: 2px solid var(--iced-denim); outline-offset: 2px; border-radius: 6px; }
 body.modo-oscuro :focus-visible { outline-color: var(--acento-texto); }
 .cerrar:focus-visible { border-radius: 50%; }
 
 .modal-dialogo { z-index: 400; }
 .contenido-dialogo { width: 380px; max-width: 92vw; display: flex; flex-direction: column; gap: 10px; }
 .titulo-dialogo { font-size: 16px; font-weight: 900; color: var(--texto-oscuro); padding-right: 10px; }
-.mensaje-dialogo { font-size: 13px; color: var(--texto-suave); line-height: 1.5; white-space: pre-line; max-height: 50vh; overflow-y: auto; }
-.acciones-dialogo { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.mensaje-dialogo { font-size: 13px; color: var(--texto-suave); line-height: 1.5; max-height: 50vh; overflow-y: auto; white-space: pre-line; }
+.acciones-dialogo { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
 .btn-peligro, body.modo-oscuro .btn-peligro { background-color: #e11d48; border-color: #e11d48; color: #ffffff; }
 .btn-peligro:hover, body.modo-oscuro .btn-peligro:hover { background-color: #be123c; }
 
 .aviso-deshacer {
-    position: fixed; left: 50%; bottom: 22px; z-index: 350;
-    display: flex; align-items: center; gap: 12px;
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 350;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     max-width: min(460px, calc(100vw - 28px));
-    padding: 10px 10px 10px 16px; border-radius: 999px;
-    background: #334155; color: #ffffff; font-size: 13px; font-weight: 700;
+    padding: 10px 10px 10px 16px;
+    border-radius: 999px;
+    background: #334155;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
-    opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
     transition: opacity 0.2s ease, transform 0.2s ease;
+    width: max-content;
 }
 .aviso-deshacer.visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 .texto-aviso-deshacer { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -3509,7 +3529,6 @@ body.modo-oscuro .gota-lluvia { background: linear-gradient(transparent, rgba(25
 }
 .opcion-sticker { font-size: 21px; background: transparent; border: none; border-radius: 10px; padding: 5px 0; cursor: pointer; transition: transform 0.12s ease, background-color 0.12s ease; }
 .opcion-sticker:hover { background: var(--superficie); transform: scale(1.2) rotate(-6deg); }
-.cuadro-dia { position: relative; }
 .stickers-cuadro { position: absolute; right: 4px; bottom: 3px; display: flex; gap: 1px; pointer-events: none; }
 .stickers-cuadro span { font-size: 14px; transform: rotate(var(--giro, 0deg)); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18)); }
 body.modo-oscuro .sticker-pegado { background: var(--superficie-2); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
@@ -3579,7 +3598,6 @@ body.modo-oscuro .btn-borrar-mini:hover { background: #4a2c2c; color: #fca5a5; }
 .caja-nube { border: 1.5px dashed rgba(var(--acento-rgb), 0.45); border-radius: 14px; padding: 12px 14px; background: var(--acento-suave); margin-bottom: 14px; }
 .botones-nube { display: flex; flex-wrap: wrap; gap: 8px; }
 .indicador-nube { margin-left: auto; font-size: 0.8rem; opacity: 0.85; }
-body.barra-minimizada .indicador-nube { display: none; }
 
 /* ⬇️ Exportar nota */
 .select-exportar-nota {
@@ -3729,10 +3747,16 @@ body.modo-oscuro .btn-flujo.activo:not(.flujo-nada) { background: #5a2f3d; color
 /* 🌅 Rutinas */
 /* Una junto a la otra, también en el celular; si hay una sola, ocupa todo el ancho */
 .rutinas-hoy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
-.rutina-hoy { min-width: 0; overflow-wrap: anywhere; }
+.rutina-hoy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--superficie-2);
+    transition: background 0.3s;
+}
 .rutina-hoy .badge-progreso { flex-shrink: 0; white-space: nowrap; }
 .rutinas-vacio { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.rutina-hoy { padding: 10px 12px; border-radius: 14px; background: var(--superficie-2); transition: background 0.3s; }
 .rutina-hoy.completa { background: var(--acento-suave); }
 .cabecera-rutina-hoy { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .nombre-rutina-hoy { font-weight: 700; }
@@ -3822,7 +3846,6 @@ kbd, .kbd-esc { font-family: inherit; font-size: 0.72rem; padding: 2px 6px; bord
 .lista-lindo-resumen li { background: var(--superficie-2); border-radius: 10px; padding: 7px 10px; font-size: 0.88rem; }
 .tarjeta-resumen-mes.resumen-semana .tira-dias-resumen { grid-template-columns: repeat(7, 1fr); }
 .tarjeta-resumen-mes.resumen-semana .punto-dia-resumen { font-size: 1.1rem; aspect-ratio: auto; min-height: 36px; }
-.navegacion-semana { flex-wrap: wrap; }
 .proxima-medalla .pista-brote { display: block; }
 .tarjeta-resumen-mes.resumen-semana .grilla-datos-resumen .dato-resumen:last-child:nth-child(4n + 1) { grid-column: 1 / -1; }
 .botones-nube button:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); }
@@ -3958,9 +3981,7 @@ body.escribiendo-cuaderno .btn-modo { display: none !important; }
 
 /* En el celular, los botones de formato son más fáciles de tocar */
 @media (max-width: 768px) {
-    .cuadernos-toolbar { scrollbar-width: none; }
     .cuadernos-toolbar::-webkit-scrollbar { display: none; }
-    .cuadernos-toolbar button { min-width: 38px; height: 36px; font-size: 14px; }
 }
 
 /* La mascota no tapa lo último de la página: se deja espacio abajo */
@@ -4035,7 +4056,6 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
     width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--borde-suave); background: var(--superficie);
     cursor: pointer; font-size: 14px; flex-shrink: 0; color: var(--texto-oscuro);
 }
-.cabecera-resumen-mes { position: relative; }
 .nav-resumen-mes { position: absolute; top: 0; right: 0; display: flex; gap: 6px; }
 .btn-nav-resumen {
     width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--borde-suave); background: var(--superficie);
@@ -4063,7 +4083,6 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
     margin-left: 6px; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 8px;
     background: var(--acento-suave); color: var(--acento-texto); vertical-align: middle;
 }
-.mensaje-dialogo { white-space: pre-line; }
 .tarjeta-tarea:has(> .pasos-tarea) { flex-wrap: wrap; }
 .tarjeta-tarea > .pasos-tarea { order: 10; flex-basis: 100%; padding-left: 28px; box-sizing: border-box; margin-top: 6px; }
 @media (max-width: 768px) { .tarjeta-tarea > .pasos-tarea { padding-left: 4px; } }
@@ -4074,8 +4093,18 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
 .campo-sueno input { width: 100%; box-sizing: border-box; min-width: 0; }
 .calidad-sueno { display: flex; gap: 6px; flex-wrap: wrap; }
 .btn-calidad-sueno {
-    flex: 1; min-width: 0; padding: 7px 6px; border-radius: 12px; border: 1px solid var(--borde-suave);
-    background: var(--superficie-2); color: var(--texto-oscuro); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    min-width: 0;
+    padding: 7px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--borde-suave);
+    background: var(--superficie-2);
+    color: var(--texto-oscuro);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 1 1 auto;
 }
 .btn-calidad-sueno.activa { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-texto); }
 
@@ -4126,7 +4155,6 @@ body.modo-oscuro .celda-dia-habito.libre { background: #4a4028; border-color: #6
 .btn-dia-libre:hover, .btn-dia-libre:focus-visible { opacity: 1; filter: none; }
 .btn-dia-libre.activo { opacity: 1; filter: none; background: #fff4d6; border-color: #f2d48a; }
 body.modo-oscuro .btn-dia-libre.activo { background: #4a4028; border-color: #6b5c35; }
-.acciones-dialogo { flex-wrap: wrap; }
 .btn-extra-dialogo { margin-right: auto; }
 .item-habito-hoy > .flex-centrado-gap-8 { flex: 1; min-width: 0; }
 .item-habito-hoy .badge-racha, .item-habito-hoy .badge-dias-resumen { white-space: nowrap; flex-shrink: 0; }
@@ -4136,10 +4164,7 @@ body.modo-oscuro .btn-dia-libre.activo { background: #4a4028; border-color: #6b5
 }
 
 /* 💧 Bebidas con nombre: en el celular van a todo el ancho, en dos filas */
-.col-controles-agua { min-width: 0; }
 .bebidas-agua .botones-bebidas { flex: 1 1 260px; }
 @media (max-width: 480px) {
     .bebidas-agua .botones-bebidas { flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-.aviso-deshacer { width: max-content; }
-.btn-calidad-sueno { flex: 1 1 auto; }

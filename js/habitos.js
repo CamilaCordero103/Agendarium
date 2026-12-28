@@ -5,6 +5,7 @@
 // 9. HÁBITOS & PIXEL ART (COLECCIONABLES)
 // ==========================================
 let listaHabitos = Almacen.leerJSON('mis_habitos_agenda') || [];
+const TODOS_LOS_DIAS = [0, 1, 2, 3, 4, 5, 6];
 let indiceDibujoActual = parseInt(Almacen.getItem('indice_pixel_art_agenda')) || 0;
 
 const ILUSTRACIONES_PIXEL = [
@@ -257,6 +258,34 @@ function renderizarPixelArtCanvas(porcentaje) {
     if (textoHoy) textoHoy.textContent = `${porcentaje}%`;
 }
 
+// --- Reglas compartidas: las usan Hoy, Hábitos, bienestar, resúmenes y el scrapbook ---
+function guardarHabitos() {
+    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
+}
+
+function guardarYPintarHabitos() {
+    guardarHabitos();
+    renderizarHabitosHoy();
+    renderizarModuloHabitos();
+}
+
+// Días de la semana en que toca (0 = domingo). Sin días guardados, toca siempre.
+function diasDeHabito(habito) {
+    return Array.isArray(habito.diasProgramados) ? habito.diasProgramados : TODOS_LOS_DIAS;
+}
+
+function tocaHabito(habito, clave) {
+    return diasDeHabito(habito).includes(fechaDeClave(clave).getDay());
+}
+
+// ¿Ese día suma en los porcentajes? Toca, no es día libre y el hábito ya existía
+// (o lo marcaste igual aunque fuera antes de crearlo).
+function cuentaHabito(habito, clave) {
+    const hecho = !!(habito.historial && habito.historial[clave]);
+    const existia = !habito.fechaCreacion || clave >= habito.fechaCreacion || hecho;
+    return existia && tocaHabito(habito, clave) && !estaLibreHabito(habito, clave);
+}
+
 // --- 🏖️ Día libre: "hoy no tocaba" (feriado, vacaciones, licencia…) ---
 // Se guarda en habito.descansos[fecha]. No suma ni corta la racha, ni baja los porcentajes.
 // Si ese día igual lo hiciste, manda el "hecho". Se guarda false (no se borra) para que se sincronice bien.
@@ -272,14 +301,12 @@ function marcarDiaHabito(habito, clave, estado) {
         habito.descansos = { ...(habito.descansos || {}), [clave]: estado === 'libre' };
     }
     if (estado !== 'vacio') Sonidos.pop();
-    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-    renderizarHabitosHoy();
-    renderizarModuloHabitos();
+    guardarYPintarHabitos();
     if (typeof refrescarCalendariosTrasAgua === 'function') refrescarCalendariosTrasAgua();
 }
 
 function calcularRachaHabito(habito) {
-    const diasProgramados = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
+    const diasProgramados = diasDeHabito(habito);
     if (diasProgramados.length === 0) return 0;
 
     let racha = 0;
@@ -311,7 +338,7 @@ function calcularRachaHabito(habito) {
 
 // Mejor racha histórica: la seguidilla más larga de días programados cumplidos.
 function calcularMejorRacha(habito) {
-    const dias = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
+    const dias = diasDeHabito(habito);
     if (dias.length === 0 || !habito.historial) return 0;
     const marcados = Object.keys(habito.historial).filter(k => habito.historial[k]).sort();
     if (marcados.length === 0) return 0;
@@ -361,9 +388,7 @@ function registrarCantidadHabito(habito, clave, cantidad) {
     if (valor >= Number(habito.meta) && !habito.historial[clave]) Sonidos.pop();
     habito.historial[clave] = valor >= Number(habito.meta);
     if (valor > 0 && habito.descansos && habito.descansos[clave]) habito.descansos[clave] = false;
-    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-    renderizarHabitosHoy();
-    renderizarModuloHabitos();
+    guardarYPintarHabitos();
     if (typeof refrescarCalendariosTrasAgua === 'function') refrescarCalendariosTrasAgua();
 }
 
@@ -371,15 +396,11 @@ function borrarHabito(habito) {
     const posicion = listaHabitos.findIndex(h => h.id === habito.id);
     listaHabitos = listaHabitos.filter(h => h.id !== habito.id);
     Almacen.registrarBorrado('mis_habitos_agenda', habito.id);
-    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-    renderizarHabitosHoy();
-    renderizarModuloHabitos();
+    guardarYPintarHabitos();
     ofrecerDeshacer(`🗑️ Borraste el hábito "${recortarTexto(habito.nombre)}"`, () => {
         quitarMarcaBorrado('mis_habitos_agenda', habito.id);
         listaHabitos.splice(Math.max(0, posicion), 0, habito);
-        Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-        renderizarHabitosHoy();
-        renderizarModuloHabitos();
+        guardarYPintarHabitos();
     });
 }
 
@@ -432,9 +453,7 @@ async function editarMetaHabito(habito) {
             habito.historial[k] = Number(habito.progreso[k]) >= habito.meta;
         });
     }
-    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-    renderizarModuloHabitos();
-    renderizarHabitosHoy();
+    guardarYPintarHabitos();
 }
 
 function obtenerResumenDias(dias) {
@@ -458,7 +477,7 @@ function crearHabitoDesdeFormulario({ input, selectorDias, inputMeta, inputUnida
         id: Date.now(),
         nombre: nombre,
         fechaCreacion: obtenerClaveHoy(),
-        diasProgramados: checks.length > 0 ? checks : [0, 1, 2, 3, 4, 5, 6],
+        diasProgramados: checks.length > 0 ? checks : [...TODOS_LOS_DIAS],
         historial: {}
     };
 
@@ -472,11 +491,8 @@ function crearHabitoDesdeFormulario({ input, selectorDias, inputMeta, inputUnida
     if (inputUnidad) inputUnidad.value = '';
 
     listaHabitos.push(nuevoHabito);
-    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
     input.value = "";
-
-    renderizarHabitosHoy();
-    renderizarModuloHabitos();
+    guardarYPintarHabitos();
 }
 
 function conectarFormularioHabito(idBoton, opciones) {
@@ -571,9 +587,7 @@ function renderizarModuloHabitos() {
             if (!isNaN(origenIdx) && origenIdx !== index) {
                 const [itemMovido] = listaHabitos.splice(origenIdx, 1);
                 listaHabitos.splice(index, 0, itemMovido);
-                Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-                renderizarModuloHabitos();
-                renderizarHabitosHoy();
+                guardarYPintarHabitos();
             }
         });
 
@@ -603,7 +617,7 @@ function renderizarModuloHabitos() {
             let nuevoNombre = spanTexto.textContent.trim();
             if (nuevoNombre !== "" && nuevoNombre !== habito.nombre) {
                 habito.nombre = nuevoNombre;
-                Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
+                guardarHabitos();
                 renderizarHabitosHoy();
             } else if (nuevoNombre === "") {
                 spanTexto.textContent = habito.nombre;
@@ -641,19 +655,14 @@ function renderizarModuloHabitos() {
             const btnD = document.createElement('button');
             btnD.type = 'button';
             btnD.classList.add('btn-dia-habito-toggle');
-            if (habito.diasProgramados.includes(dObj.id)) btnD.classList.add('activo');
+            if (diasDeHabito(habito).includes(dObj.id)) btnD.classList.add('activo');
             btnD.textContent = dObj.txt;
 
             btnD.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (habito.diasProgramados.includes(dObj.id)) {
-                    habito.diasProgramados = habito.diasProgramados.filter(x => x !== dObj.id);
-                } else {
-                    habito.diasProgramados.push(dObj.id);
-                }
-                Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-                renderizarModuloHabitos();
-                renderizarHabitosHoy();
+                const dias = diasDeHabito(habito);
+                habito.diasProgramados = dias.includes(dObj.id) ? dias.filter(x => x !== dObj.id) : [...dias, dObj.id];
+                guardarYPintarHabitos();
             });
 
             editorDiasContainer.appendChild(btnD);
@@ -709,13 +718,9 @@ function renderizarModuloHabitos() {
         const scrollDias = document.createElement('div');
         scrollDias.classList.add('dias-habito-scroll');
 
-        const diasProgramados = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
-
         for (let d = 1; d <= totalDiasMes; d++) {
-            const fechaDiaObj = new Date(año, mes, d);
-            const diaSemana = fechaDiaObj.getDay();
             const claveFecha = `${año}-${String(mes + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-            const aplica = diasProgramados.includes(diaSemana);
+            const aplica = tocaHabito(habito, claveFecha);
             const esPrevio = claveFecha < habito.fechaCreacion;
             const estaMarcado = habito.historial && !!habito.historial[claveFecha];
             const libre = estaLibreHabito(habito, claveFecha);
@@ -768,9 +773,7 @@ function renderizarModuloHabitos() {
                     if (!habito.historial) habito.historial = {};
                     habito.historial[claveFecha] = !estaMarcado;
                     if (!estaMarcado) Sonidos.pop();
-                    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-                    renderizarModuloHabitos();
-                    renderizarHabitosHoy();
+                    guardarYPintarHabitos();
                 });
             } else {
                 // Cada toque avanza: vacío → ✓ hecho → 🏖️ día libre → vacío.
