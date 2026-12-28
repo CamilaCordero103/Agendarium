@@ -54,7 +54,7 @@ function renderizarHidratacionHoy() {
 
             spanVaso.addEventListener('click', () => {
                 const nuevosVasos = (i === vasosAgua) ? i - 1 : i;
-                guardarVasosAgua(nuevosVasos);
+                guardarVasosAgua(nuevosVasos, { esAgua: true });
             });
 
             filaVasos.appendChild(spanVaso);
@@ -64,10 +64,36 @@ function renderizarHidratacionHoy() {
     if (typeof dibujarBebidasHoy === 'function') dibujarBebidasHoy();
 }
 
-function guardarVasosAgua(cantidad) {
+// Anota (o quita) agua en la lista de bebidas del día: { b: 'agua', h: 'HH:MM', v: vasos }.
+// Sin hora (otro día) no se anota nada nuevo, porque no sabemos cuándo fue.
+function anotarAgua(datos, cambio, hora) {
+    const redondear = n => Math.round(n * 100) / 100;
+    const lista = Array.isArray(datos.bebidas) ? datos.bebidas : [];
+    if (cambio > 0 && hora) {
+        const ultima = lista[lista.length - 1];
+        // Varios toques en el mismo minuto quedan juntos: "Agua ×3".
+        if (ultima && ultima.b === 'agua' && ultima.h === hora) ultima.v = redondear((ultima.v || 1) + cambio);
+        else lista.push({ b: 'agua', h: hora, v: redondear(cambio) });
+        datos.bebidas = lista;
+    }
+    // Al restar, se quita primero el agua más reciente.
+    let quedan = Math.max(0, -cambio);
+    for (let i = lista.length - 1; i >= 0 && quedan > 0; i--) {
+        if (lista[i].b !== 'agua') continue;
+        const vasos = lista[i].v || 1;
+        if (vasos > quedan) lista[i].v = redondear(vasos - quedan);
+        else lista.splice(i, 1);
+        quedan = redondear(Math.max(0, quedan - vasos));
+    }
+}
+
+// esAgua: true cuando el cambio es de agua (las otras bebidas se anotan solas en sumarBebida).
+function guardarVasosAgua(cantidad, { esAgua = false } = {}) {
     const claveHoy = obtenerClaveHoy();
     const datos = Almacen.leerJSON(claveHoy) || {};
+    const antes = Number(datos.vasosAgua) || 0;
     datos.vasosAgua = Math.max(0, Math.min(20, cantidad));
+    if (esAgua) anotarAgua(datos, datos.vasosAgua - antes, horaActualTexto());
     Almacen.setItem(claveHoy, JSON.stringify(datos));
     renderizarHidratacionHoy();
     refrescarCalendariosTrasAgua();
@@ -90,7 +116,7 @@ if (btnSumarAgua) {
         const datos = Almacen.leerJSON(claveHoy) || {};
         const actual = typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
         if (actual + 1 === META_VASOS_AGUA) Sonidos.celebrar(); else Sonidos.pop(0.9);
-        guardarVasosAgua(actual + 1);
+        guardarVasosAgua(actual + 1, { esAgua: true });
     });
 }
 
@@ -99,6 +125,6 @@ if (btnRestarAgua) {
         const claveHoy = obtenerClaveHoy();
         const datos = Almacen.leerJSON(claveHoy) || {};
         const actual = typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
-        guardarVasosAgua(actual - 1);
+        guardarVasosAgua(actual - 1, { esAgua: true });
     });
 }

@@ -3598,6 +3598,18 @@ body.modo-oscuro .btn-borrar-mini:hover { background: #4a2c2c; color: #fca5a5; }
 .caja-nube { border: 1.5px dashed rgba(var(--acento-rgb), 0.45); border-radius: 14px; padding: 12px 14px; background: var(--acento-suave); margin-bottom: 14px; }
 .botones-nube { display: flex; flex-wrap: wrap; gap: 8px; }
 .indicador-nube { margin-left: auto; font-size: 0.8rem; opacity: 0.85; }
+/* Menú minimizado: solo el disquete. Si Drive necesita algo, aparece un puntito con "!". */
+@media (min-width: 769px) {
+    .app-layout.sidebar-mini #btn-modal-backup { position: relative; }
+    .app-layout.sidebar-mini .indicador-nube { display: none; }
+    .app-layout.sidebar-mini .indicador-nube.alerta {
+        display: grid; place-items: center;
+        position: absolute; top: 2px; right: 2px;
+        width: 15px; height: 15px; margin: 0; border-radius: 50%;
+        background: #e11d48; color: #ffffff; font-size: 0; opacity: 1;
+    }
+    .app-layout.sidebar-mini .indicador-nube.alerta::after { content: '!'; font-size: 11px; font-weight: 900; line-height: 1; }
+}
 
 /* ⬇️ Exportar nota */
 .select-exportar-nota {

@@ -509,7 +509,9 @@ const BEBIDAS = [
     { id: 'sopa', emoji: '🍲', nombre: 'Sopa', vale: 0.5 },
     { id: 'mate', emoji: '🧉', nombre: 'Mate', vale: 1 }
 ];
-const bebidaPorId = id => BEBIDAS.find(b => b.id === id);
+// El agua se suma con su propio botón, así que no va entre los de arriba.
+const AGUA = { id: 'agua', emoji: '💧', nombre: 'Agua', vale: 1 };
+const bebidaPorId = id => id === 'agua' ? AGUA : BEBIDAS.find(b => b.id === id);
 
 function vasosDelDia(datos) {
     return typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
@@ -539,10 +541,15 @@ function quitarBebida(indice) {
     const clave = obtenerClaveHoy();
     const datos = Almacen.leerJSON(clave) || {};
     if (!Array.isArray(datos.bebidas) || !datos.bebidas[indice]) return;
-    const [quitada] = datos.bebidas.splice(indice, 1);
+    const tomada = datos.bebidas[indice];
+    const bebida = bebidaPorId(tomada.b);
+    const vasos = tomada.v || (bebida ? bebida.vale : 0);
+    // "Agua ×3" se quita de a un vaso por toque.
+    const quitar = tomada.b === 'agua' ? Math.min(1, vasos) : vasos;
+    if (vasos > quitar) tomada.v = Math.round((vasos - quitar) * 100) / 100;
+    else datos.bebidas.splice(indice, 1);
     Almacen.setItem(clave, JSON.stringify(datos));
-    const bebida = bebidaPorId(quitada.b);
-    guardarVasosAgua(vasosDelDia(datos) - (bebida ? bebida.vale : 0));
+    guardarVasosAgua(vasosDelDia(datos) - quitar);
 }
 
 function dibujarBebidasHoy() {
@@ -576,8 +583,10 @@ function dibujarBebidasHoy() {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'chip-animo chip-bebida';
-        chip.textContent = `${b.emoji} ${b.corto || b.nombre} ${t.h || ''}`.trim();
-        chip.title = `${b.nombre} (+${formatearVasos(b.vale)}) · clic para quitar`;
+        const vasos = t.v || b.vale;
+        const veces = t.b === 'agua' && vasos !== 1 ? ` ×${formatearVasos(vasos)}` : '';
+        chip.textContent = `${b.emoji} ${b.corto || b.nombre}${veces} ${t.h || ''}`.trim();
+        chip.title = `${b.nombre} (+${formatearVasos(vasos)}) · clic para quitar`;
         chip.setAttribute('aria-label', `Quitar ${b.nombre}${t.h ? ` de las ${t.h}` : ''}`);
         chip.addEventListener('click', () => quitarBebida(i));
         lista.appendChild(chip);

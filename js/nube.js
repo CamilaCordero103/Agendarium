@@ -207,12 +207,14 @@
         if (!conectada) {
             texto.textContent = 'Guarda un respaldo automático en tu propio Google Drive y mantén iguales tu celular y tu computador.';
             indicador.textContent = '';
+            indicador.classList.remove('alerta');
             return;
         }
         const [icono, mensaje] = mensajes[tipo] || mensajes.reposo;
         texto.textContent = mensaje;
         indicador.textContent = icono === '✓' ? '☁️' : `☁️${icono}`;
         indicador.title = mensaje;
+        indicador.classList.toggle('alerta', icono === '!');
     }
 
     // ---------- Botones ----------

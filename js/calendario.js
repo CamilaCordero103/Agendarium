@@ -226,7 +226,9 @@ function renderizarAguaModal() {
 function guardarVasosAguaDia(clave, cantidad) {
     if (!clave) return;
     const datos = Almacen.leerJSON(clave) || {};
+    const antes = Number(datos.vasosAgua) || 0;
     datos.vasosAgua = Math.max(0, Math.min(20, cantidad));
+    anotarAgua(datos, datos.vasosAgua - antes, clave === obtenerClaveHoy() ? horaActualTexto() : '');
     Almacen.setItem(clave, JSON.stringify(datos));
     if (clave === diaSeleccionadoClave) {
         renderizarAguaModal();
