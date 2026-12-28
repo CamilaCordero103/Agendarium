@@ -295,7 +295,7 @@ const Almacen = (() => {
 
 // Carga el resto de la app solo cuando los datos ya están en memoria.
 // Cambia este número (junto con sw.js e index.html) en cada publicación: así nadie mezcla archivos viejos y nuevos.
-const VERSION_ARCHIVOS = '19';
+const VERSION_ARCHIVOS = '22';
 
 (function arrancarAgendarium() {
     // El orden importa: cada archivo puede usar lo que definieron los anteriores.

@@ -53,7 +53,7 @@ function exportarScrapbook(claveFecha, fechaLegible) {
     if (Array.isArray(listaHabitos)) {
         listaHabitos.forEach(h => {
             const dias = Array.isArray(h.diasProgramados) ? h.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
-            if (dias.includes(diaSem)) {
+            if (dias.includes(diaSem) && !estaLibreHabito(h, claveFecha)) {
                 habsProg++;
                 if (h.historial && h.historial[claveFecha]) habsHechos++;
             }

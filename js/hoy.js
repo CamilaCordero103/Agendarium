@@ -32,14 +32,18 @@ function renderizarHabitosHoy() {
 
     let habitosProgramadosHoy = 0;
     let completadosHoy = 0;
+    let libresHoy = 0;
 
     listaHabitos.forEach(habito => {
         const dias = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0,1,2,3,4,5,6];
         const tocaHoy = dias.includes(diaSemanaHoy);
         const estaHecho = habito.historial && habito.historial[claveHoy];
         const racha = calcularRachaHabito(habito);
+        const libre = tocaHoy && estaLibreHabito(habito, claveHoy);
 
-        if (tocaHoy) {
+        if (libre) {
+            libresHoy++;
+        } else if (tocaHoy) {
             habitosProgramadosHoy++;
             if (estaHecho) completadosHoy++;
         }
@@ -47,7 +51,7 @@ function renderizarHabitosHoy() {
         const div = document.createElement('div');
         div.classList.add('item-habito-hoy');
         if (estaHecho) div.classList.add('hecho');
-        if (!tocaHoy) div.classList.add('descanso');
+        if (!tocaHoy || libre) div.classList.add('descanso');
 
         const divIzq = document.createElement('div');
         divIzq.classList.add('flex-centrado-gap-8');
@@ -56,13 +60,7 @@ function renderizarHabitosHoy() {
         checkbox.type = 'checkbox';
         checkbox.checked = !!estaHecho;
         checkbox.addEventListener('change', () => {
-            if (!habito.historial) habito.historial = {};
-            habito.historial[claveHoy] = checkbox.checked;
-            if (checkbox.checked) Sonidos.pop();
-            Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-            
-            renderizarHabitosHoy();
-            renderizarModuloHabitos();
+            marcarDiaHabito(habito, claveHoy, checkbox.checked ? 'hecho' : 'vacio');
         });
 
         const spanNombre = document.createElement('span');
@@ -139,6 +137,12 @@ function renderizarHabitosHoy() {
             tagDescanso.classList.add('badge-dias-resumen');
             tagDescanso.textContent = '⏸️ Descanso';
             divIzq.appendChild(tagDescanso);
+        } else if (libre) {
+            const tagLibre = document.createElement('span');
+            tagLibre.classList.add('badge-dias-resumen');
+            tagLibre.textContent = racha > 0 ? `Día libre · 🔥 ${racha}` : 'Día libre';
+            tagLibre.title = 'No suma ni corta tu racha';
+            divIzq.appendChild(tagLibre);
         } else if (racha > 0) {
             const tagRacha = document.createElement('span');
             tagRacha.classList.add('badge-racha');
@@ -155,8 +159,27 @@ function renderizarHabitosHoy() {
             borrarHabito(habito);
         });
 
+        const acciones = document.createElement('div');
+        acciones.classList.add('acciones-habito-hoy');
+        if (tocaHoy && !estaHecho) {
+            const btnLibre = document.createElement('button');
+            btnLibre.type = 'button';
+            btnLibre.classList.add('btn-dia-libre');
+            btnLibre.classList.toggle('activo', libre);
+            btnLibre.textContent = '🏖️';
+            btnLibre.title = libre ? 'Quitar el día libre' : 'Hoy no toca: día libre (no corta la racha)';
+            btnLibre.setAttribute('aria-label', `Día libre para ${habito.nombre}`);
+            btnLibre.setAttribute('aria-pressed', libre ? 'true' : 'false');
+            btnLibre.addEventListener('click', () => {
+                marcarDiaHabito(habito, claveHoy, libre ? 'vacio' : 'libre');
+                if (!libre) mostrarToast('🏖️ Día libre: tu racha sigue a salvo');
+            });
+            acciones.appendChild(btnLibre);
+        }
+        acciones.appendChild(btnBorrar);
+
         div.appendChild(divIzq);
-        div.appendChild(btnBorrar);
+        div.appendChild(acciones);
         contenedor.appendChild(div);
     });
 
@@ -171,7 +194,7 @@ function renderizarHabitosHoy() {
             badgeTexto.textContent = `🌟 ¡Día Perfecto! (${completadosHoy}/${habitosProgramadosHoy})`;
             badgeTexto.classList.add('perfecto');
         } else {
-            badgeTexto.textContent = `${completadosHoy}/${habitosProgramadosHoy} completados`;
+            badgeTexto.textContent = habitosProgramadosHoy === 0 && libresHoy > 0 ? '🏖️ Hoy se descansa' : `${completadosHoy}/${habitosProgramadosHoy} completados`;
             badgeTexto.classList.remove('perfecto');
             diaPerfectoCelebrado = null;
         }

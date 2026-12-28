@@ -59,6 +59,7 @@
         {
             icono: '🐢', titulo: 'Hábitos y rutinas', ir: 'habitos', items: [
                 'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨.',
+                '¿Feriado, vacaciones o licencia? Marca <b>🏖️ día libre</b> en los hábitos que no tocaban: no suma, pero <b>tampoco corta tu racha</b>. En Hoy está el botón 🏖️ junto a cada hábito, y en la tabla del mes cada toque cambia la casilla: ✓ → 🏖️ → vacía. También sirve para días que ya pasaron.',
                 'Las <b>rutinas</b> son listas cortas (de mañana, de noche…) que se desmarcan solas cada día. Créalas con <b>🌅 Mis rutinas</b>.'
             ]
         },

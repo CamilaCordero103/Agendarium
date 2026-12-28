@@ -257,6 +257,27 @@ function renderizarPixelArtCanvas(porcentaje) {
     if (textoHoy) textoHoy.textContent = `${porcentaje}%`;
 }
 
+// --- 🏖️ Día libre: "hoy no tocaba" (feriado, vacaciones, licencia…) ---
+// Se guarda en habito.descansos[fecha]. No suma ni corta la racha, ni baja los porcentajes.
+// Si ese día igual lo hiciste, manda el "hecho". Se guarda false (no se borra) para que se sincronice bien.
+function estaLibreHabito(habito, clave) {
+    return !!(habito.descansos && habito.descansos[clave]) && !(habito.historial && habito.historial[clave]);
+}
+
+// estado: 'hecho' | 'libre' | 'vacio'
+function marcarDiaHabito(habito, clave, estado) {
+    if (!habito.historial) habito.historial = {};
+    habito.historial[clave] = estado === 'hecho';
+    if (estado === 'libre' || (habito.descansos && habito.descansos[clave])) {
+        habito.descansos = { ...(habito.descansos || {}), [clave]: estado === 'libre' };
+    }
+    if (estado !== 'vacio') Sonidos.pop();
+    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
+    renderizarHabitosHoy();
+    renderizarModuloHabitos();
+    if (typeof refrescarCalendariosTrasAgua === 'function') refrescarCalendariosTrasAgua();
+}
+
 function calcularRachaHabito(habito) {
     const diasProgramados = Array.isArray(habito.diasProgramados) ? habito.diasProgramados : [0, 1, 2, 3, 4, 5, 6];
     if (diasProgramados.length === 0) return 0;
@@ -270,7 +291,7 @@ function calcularRachaHabito(habito) {
         const diaSem = curr.getDay();
         const clave = claveDeFecha(curr);
 
-        const esProgramado = diasProgramados.includes(diaSem);
+        const esProgramado = diasProgramados.includes(diaSem) && !estaLibreHabito(habito, clave);
 
         if (esProgramado) {
             const marcado = habito.historial && habito.historial[clave];
@@ -303,6 +324,7 @@ function calcularMejorRacha(habito) {
     for (let d = new Date(inicio); d <= hoy; d.setDate(d.getDate() + 1)) {
         if (!dias.includes(d.getDay())) continue;
         const clave = claveDeFecha(d);
+        if (estaLibreHabito(habito, clave)) continue;
         if (habito.historial[clave]) {
             actual++;
             mejor = Math.max(mejor, actual);
@@ -338,6 +360,7 @@ function registrarCantidadHabito(habito, clave, cantidad) {
     habito.progreso[clave] = valor;
     if (valor >= Number(habito.meta) && !habito.historial[clave]) Sonidos.pop();
     habito.historial[clave] = valor >= Number(habito.meta);
+    if (valor > 0 && habito.descansos && habito.descansos[clave]) habito.descansos[clave] = false;
     Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
     renderizarHabitosHoy();
     renderizarModuloHabitos();
@@ -362,14 +385,22 @@ function borrarHabito(habito) {
 
 async function pedirCantidadHabito(habito, clave, etiquetaDia) {
     const actual = cantidadHabito(habito, clave);
+    const libre = estaLibreHabito(habito, clave);
     const respuesta = await Dialogo.pedir({
         titulo: `${habito.nombre} ${etiquetaDia}`,
         mensaje: `¿Cuánto llevas? Meta: ${habito.meta} ${habito.unidad || ''}`.trim(),
         valor: actual || '',
         tipo: 'number',
-        placeholder: '0'
+        placeholder: '0',
+        extra: libre ? '↩ Quitar día libre' : '🏖️ Día libre'
     });
     if (respuesta === null) return;
+    if (respuesta && respuesta.extra) {
+        // Si ya habías cumplido la meta, el día libre reemplaza esa cantidad.
+        if (!libre && habito.progreso && Number(habito.progreso[clave]) >= Number(habito.meta)) habito.progreso[clave] = 0;
+        marcarDiaHabito(habito, clave, libre ? 'vacio' : 'libre');
+        return;
+    }
     const numero = Number(String(respuesta).replace(',', '.'));
     if (isNaN(numero)) return;
     registrarCantidadHabito(habito, clave, numero);
@@ -469,6 +500,9 @@ conectarFormularioHabito('btn-add-habito-modulo', {
 function renderizarModuloHabitos() {
     const contenedorTabla = document.getElementById('tabla-habitos-contenedor');
     if (!contenedorTabla) return;
+
+    // Al redibujar se conserva el día que estabas mirando (en el celular la tabla se desliza).
+    const deslizado = { x: contenedorTabla.scrollLeft, y: contenedorTabla.scrollTop };
 
     contenedorTabla.innerHTML = "";
     const hoy = new Date();
@@ -684,6 +718,7 @@ function renderizarModuloHabitos() {
             const aplica = diasProgramados.includes(diaSemana);
             const esPrevio = claveFecha < habito.fechaCreacion;
             const estaMarcado = habito.historial && !!habito.historial[claveFecha];
+            const libre = estaLibreHabito(habito, claveFecha);
 
             const celdaCheck = document.createElement('div');
             celdaCheck.classList.add('celda-dia-habito');
@@ -691,8 +726,11 @@ function renderizarModuloHabitos() {
             if (aplica && esHabitoConMeta(habito)) {
                 // Hábito por cantidad: muestra lo avanzado y al hacer clic pide la cantidad.
                 const cantidad = cantidadHabito(habito, claveFecha);
-                if (!esPrevio || estaMarcado) totalCasillasPosibles++;
-                if (estaMarcado) {
+                if ((!esPrevio || estaMarcado) && !libre) totalCasillasPosibles++;
+                if (libre) {
+                    celdaCheck.classList.add('libre');
+                    celdaCheck.textContent = '🏖️';
+                } else if (estaMarcado) {
                     totalCasillasCompletadas++;
                     celdaCheck.classList.add('marcado');
                     celdaCheck.textContent = '✓';
@@ -703,7 +741,7 @@ function renderizarModuloHabitos() {
                     celdaCheck.classList.add('previo-creacion');
                     celdaCheck.textContent = '—';
                 }
-                celdaCheck.title = `${cantidad}/${habito.meta} ${habito.unidad || ''} (clic para cambiar)`;
+                celdaCheck.title = libre ? 'Día libre: no corta la racha (clic para cambiar)' : `${cantidad}/${habito.meta} ${habito.unidad || ''} (clic para cambiar)`;
                 celdaCheck.addEventListener('click', () => pedirCantidadHabito(habito, claveFecha, `el ${d} de ${NOMBRES_MESES[mes].toLowerCase()}`));
                 scrollDias.appendChild(celdaCheck);
                 continue;
@@ -735,21 +773,22 @@ function renderizarModuloHabitos() {
                     renderizarHabitosHoy();
                 });
             } else {
-                totalCasillasPosibles++;
-                if (estaMarcado) {
+                // Cada toque avanza: vacío → ✓ hecho → 🏖️ día libre → vacío.
+                if (!libre) totalCasillasPosibles++;
+                if (libre) {
+                    celdaCheck.classList.add('libre');
+                    celdaCheck.textContent = '🏖️';
+                    celdaCheck.title = 'Día libre: no corta la racha (clic para dejarlo vacío)';
+                } else if (estaMarcado) {
                     totalCasillasCompletadas++;
                     celdaCheck.classList.add('marcado');
                     celdaCheck.textContent = "✓";
+                    celdaCheck.title = 'Hecho (clic para marcarlo como día libre 🏖️)';
+                } else {
+                    celdaCheck.title = 'Sin marcar (clic: hecho · otro clic: día libre 🏖️)';
                 }
 
-                celdaCheck.addEventListener('click', () => {
-                    if (!habito.historial) habito.historial = {};
-                    habito.historial[claveFecha] = !estaMarcado;
-                    if (!estaMarcado) Sonidos.pop();
-                    Almacen.setItem('mis_habitos_agenda', JSON.stringify(listaHabitos));
-                    renderizarModuloHabitos();
-                    renderizarHabitosHoy();
-                });
+                celdaCheck.addEventListener('click', () => marcarDiaHabito(habito, claveFecha, libre ? 'vacio' : estaMarcado ? 'libre' : 'hecho'));
             }
 
             scrollDias.appendChild(celdaCheck);
@@ -761,6 +800,14 @@ function renderizarModuloHabitos() {
     });
 
     contenedorTabla.appendChild(grid);
+
+    const ayudaLibre = document.createElement('p');
+    ayudaLibre.className = 'nota-mini nota-dia-libre';
+    ayudaLibre.textContent = 'Toca una casilla para cambiarla: ✓ hecho → 🏖️ día libre (feriado, vacaciones…) → vacía. El día libre no corta tu racha.';
+    contenedorTabla.appendChild(ayudaLibre);
+
+    contenedorTabla.scrollLeft = deslizado.x;
+    contenedorTabla.scrollTop = deslizado.y;
 
     const META_FLEXIBLE = 80;
     const porcentajeReal = totalCasillasPosibles > 0 ? (totalCasillasCompletadas / totalCasillasPosibles) * 100 : 0;

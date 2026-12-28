@@ -246,6 +246,9 @@ function mezclarLista(clave, local, entrante, entranteEsMasNuevo, borrados) {
             if (perdedor.progreso || ganador.progreso) {
                 mezclado.progreso = { ...(perdedor.progreso || {}), ...(ganador.progreso || {}) };
             }
+            if (perdedor.descansos || ganador.descansos) {
+                mezclado.descansos = { ...(perdedor.descansos || {}), ...(ganador.descansos || {}) };
+            }
         }
         mapa.set(id, mezclado);
     });

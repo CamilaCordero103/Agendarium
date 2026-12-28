@@ -3679,12 +3679,15 @@ body.dia-suave .oculta-suave { display: none !important; }
 /* 💧 Otras bebidas */
 .bebidas-agua { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .etiqueta-bebidas { font-size: 0.78rem; color: var(--texto-suave); }
-.botones-bebidas { display: flex; flex-wrap: wrap; gap: 4px; }
+.botones-bebidas { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; width: 100%; max-width: 460px; }
 .btn-bebida {
-    width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--borde-suave); background: var(--superficie);
-    font-size: 1.05rem; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 48px;
+    border-radius: 14px; border: 1.5px solid var(--borde-suave); background: var(--superficie); color: var(--texto-oscuro);
+    font-family: inherit; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
 }
-.btn-bebida:hover { transform: translateY(-2px) scale(1.08); border-color: var(--acento); }
+.icono-bebida { font-size: 1.15rem; line-height: 1.2; }
+.nombre-bebida { font-size: 0.72rem; font-weight: 700; line-height: 1.1; }
+.btn-bebida:hover { transform: translateY(-2px); border-color: var(--acento); }
 .btn-bebida:active { transform: scale(0.92); }
 .bebidas-de-hoy { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .chip-bebida { font-size: 0.78rem; }
@@ -3724,7 +3727,10 @@ body.modo-oscuro .btn-flujo.activo:not(.flujo-nada) { background: #5a2f3d; color
 .cuadro-dia.periodo-previsto .gota-ciclo { color: #e1557a; font-weight: 900; font-size: 1.1rem; }
 
 /* 🌅 Rutinas */
-.rutinas-hoy { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+/* Una junto a la otra, también en el celular; si hay una sola, ocupa todo el ancho */
+.rutinas-hoy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
+.rutina-hoy { min-width: 0; overflow-wrap: anywhere; }
+.rutina-hoy .badge-progreso { flex-shrink: 0; white-space: nowrap; }
 .rutinas-vacio { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .rutina-hoy { padding: 10px 12px; border-radius: 14px; background: var(--superficie-2); transition: background 0.3s; }
 .rutina-hoy.completa { background: var(--acento-suave); }
@@ -3734,7 +3740,14 @@ body.modo-oscuro .btn-flujo.activo:not(.flujo-nada) { background: #5a2f3d; color
 .barra-rutina span { display: block; height: 100%; background: var(--acento); border-radius: 99px; transition: width 0.35s ease; }
 .pasos-rutina-hoy { list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .pasos-rutina-hoy label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 0.92rem; }
-.pasos-rutina-hoy input { accent-color: var(--acento); width: 16px; height: 16px; }
+.pasos-rutina-hoy input { accent-color: var(--acento); width: 16px; height: 16px; flex-shrink: 0; }
+@media (max-width: 480px) {
+    .rutinas-hoy { gap: 8px; }
+    .rutina-hoy { padding: 10px; }
+    .cabecera-rutina-hoy { flex-wrap: wrap; gap: 4px 8px; }
+    .pasos-rutina-hoy { gap: 8px; }
+    .pasos-rutina-hoy label { align-items: flex-start; font-size: 0.86rem; line-height: 1.3; }
+}
 .pasos-rutina-hoy li.hecho span { text-decoration: line-through; color: var(--texto-suave); }
 .lista-editar-rutinas { display: flex; flex-direction: column; gap: 14px; max-height: 55vh; overflow-y: auto; padding-right: 4px; }
 .editar-rutina { padding: 12px; border-radius: 14px; background: var(--superficie-2); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
@@ -4100,3 +4113,33 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
     .circulo-calma { transition-property: opacity; }
     .circulo-calma.inhalar, .circulo-calma.sostener { transform: scale(1.4); }
 }
+
+/* 🏖️ Día libre en hábitos */
+.celda-dia-habito.libre { background: #fff4d6; border-color: #f2d48a; font-size: 12px; }
+body.modo-oscuro .celda-dia-habito.libre { background: #4a4028; border-color: #6b5c35; }
+.nota-dia-libre { margin-top: 10px; position: sticky; left: 0; max-width: min(100%, 560px); }
+.acciones-habito-hoy { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.btn-dia-libre {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid transparent; background: transparent;
+    cursor: pointer; font-size: 15px; line-height: 1; opacity: 0.45; filter: grayscale(0.7); transition: opacity 0.2s, filter 0.2s;
+}
+.btn-dia-libre:hover, .btn-dia-libre:focus-visible { opacity: 1; filter: none; }
+.btn-dia-libre.activo { opacity: 1; filter: none; background: #fff4d6; border-color: #f2d48a; }
+body.modo-oscuro .btn-dia-libre.activo { background: #4a4028; border-color: #6b5c35; }
+.acciones-dialogo { flex-wrap: wrap; }
+.btn-extra-dialogo { margin-right: auto; }
+.item-habito-hoy > .flex-centrado-gap-8 { flex: 1; min-width: 0; }
+.item-habito-hoy .badge-racha, .item-habito-hoy .badge-dias-resumen { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 480px) {
+    .item-habito-hoy > .flex-centrado-gap-8 { flex-wrap: wrap; row-gap: 6px; }
+    .item-habito-hoy .caja-nombre-habito-meta { flex: 1 1 110px; }
+}
+
+/* 💧 Bebidas con nombre: en el celular van a todo el ancho, en dos filas */
+.col-controles-agua { min-width: 0; }
+.bebidas-agua .botones-bebidas { flex: 1 1 260px; }
+@media (max-width: 480px) {
+    .bebidas-agua .botones-bebidas { flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.aviso-deshacer { width: max-content; }
+.btn-calidad-sueno { flex: 1 1 auto; }

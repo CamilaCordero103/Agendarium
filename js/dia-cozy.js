@@ -501,13 +501,13 @@ if (btnSuaveCarta) btnSuaveCarta.addEventListener('click', () => window.Rincon &
 // ==========================================
 // Valores aproximados: lo que aporta cada una en vasos de agua (250 ml).
 const BEBIDAS = [
-    { id: 'te', emoji: '🍵', nombre: 'Té o infusión', vale: 1 },
-    { id: 'mate', emoji: '🧉', nombre: 'Mate', vale: 1 },
+    { id: 'te', emoji: '🍵', nombre: 'Té o infusión', corto: 'Té', vale: 1 },
     { id: 'cafe', emoji: '☕', nombre: 'Café', vale: 0.5 },
     { id: 'jugo', emoji: '🧃', nombre: 'Jugo', vale: 0.75 },
+    { id: 'bebida', emoji: '🥤', nombre: 'Bebida', vale: 0.5 },
     { id: 'leche', emoji: '🥛', nombre: 'Leche', vale: 0.75 },
     { id: 'sopa', emoji: '🍲', nombre: 'Sopa', vale: 0.5 },
-    { id: 'bebida', emoji: '🥤', nombre: 'Bebida', vale: 0.5 }
+    { id: 'mate', emoji: '🧉', nombre: 'Mate', vale: 1 }
 ];
 const bebidaPorId = id => BEBIDAS.find(b => b.id === id);
 
@@ -521,11 +521,18 @@ function sumarBebida(id) {
     const clave = obtenerClaveHoy();
     const datos = Almacen.leerJSON(clave) || {};
     datos.bebidas = Array.isArray(datos.bebidas) ? datos.bebidas : [];
-    datos.bebidas.push({ b: id, h: horaActualTexto() });
+    const hora = horaActualTexto();
+    datos.bebidas.push({ b: id, h: hora });
     Almacen.setItem(clave, JSON.stringify(datos));
     const antes = vasosDelDia(datos);
     if (antes < META_VASOS_AGUA && antes + bebida.vale >= META_VASOS_AGUA) Sonidos.celebrar(); else Sonidos.pop(0.9);
     guardarVasosAgua(antes + bebida.vale);
+    // En el celular no hay mouse para ver el detalle: se dice qué se anotó y cuánto cuenta.
+    ofrecerDeshacer(`${bebida.emoji} ${bebida.corto || bebida.nombre}: +${formatearVasos(bebida.vale)} vaso`, () => {
+        const actuales = (Almacen.leerJSON(clave) || {}).bebidas || [];
+        const i = actuales.map(t => t.b === id && t.h === hora).lastIndexOf(true);
+        if (i !== -1 && clave === obtenerClaveHoy()) quitarBebida(i);
+    }, 5000, '↩ Listo, lo quité');
 }
 
 function quitarBebida(indice) {
@@ -547,7 +554,13 @@ function dibujarBebidasHoy() {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn-bebida';
-            btn.textContent = b.emoji;
+            const icono = document.createElement('span');
+            icono.className = 'icono-bebida';
+            icono.textContent = b.emoji;
+            const nombre = document.createElement('span');
+            nombre.className = 'nombre-bebida';
+            nombre.textContent = b.corto || b.nombre;
+            btn.append(icono, nombre);
             btn.title = `${b.nombre}: cuenta como ${formatearVasos(b.vale)} vaso${b.vale === 1 ? '' : 's'} de agua`;
             btn.setAttribute('aria-label', `Sumar ${b.nombre} (${formatearVasos(b.vale)} vaso de agua)`);
             btn.addEventListener('click', () => sumarBebida(b.id));
@@ -563,7 +576,7 @@ function dibujarBebidasHoy() {
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'chip-animo chip-bebida';
-        chip.textContent = `${b.emoji} ${t.h || ''}`.trim();
+        chip.textContent = `${b.emoji} ${b.corto || b.nombre} ${t.h || ''}`.trim();
         chip.title = `${b.nombre} (+${formatearVasos(b.vale)}) · clic para quitar`;
         chip.setAttribute('aria-label', `Quitar ${b.nombre}${t.h ? ` de las ${t.h}` : ''}`);
         chip.addEventListener('click', () => quitarBebida(i));

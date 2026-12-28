@@ -28,6 +28,7 @@ const ofrecerDeshacer = (function () {
     let boton = null;
     let temporizador = null;
     let accionActual = null;
+    let mensajeListo = '';
 
     function crear() {
         caja = document.createElement('div');
@@ -45,7 +46,7 @@ const ofrecerDeshacer = (function () {
             cerrar();
             if (accion) {
                 accion();
-                mostrarToast('↩ Listo, lo recuperé');
+                mostrarToast(mensajeListo);
             }
         });
         caja.append(texto, boton);
@@ -58,10 +59,11 @@ const ofrecerDeshacer = (function () {
         if (caja) caja.classList.remove('visible');
     }
 
-    return function ofrecerDeshacer(mensaje, alDeshacer, duracion = 7000) {
+    return function ofrecerDeshacer(mensaje, alDeshacer, duracion = 7000, alListo = '↩ Listo, lo recuperé') {
         if (!caja) crear();
         clearTimeout(temporizador);
         accionActual = alDeshacer;
+        mensajeListo = alListo;
         texto.textContent = mensaje;
         caja.classList.add('visible');
         temporizador = setTimeout(cerrar, duracion);
@@ -79,6 +81,7 @@ function quitarMarcaBorrado(lista, id) {
 const Dialogo = (function () {
     let modal = null;
     let tituloEl, mensajeEl, inputEl, btnAceptar, btnCancelar;
+    let btnExtra = null;
     let resolverActual = null;
     let modoActual = 'confirmar';
 
@@ -112,7 +115,12 @@ const Dialogo = (function () {
         btnAceptar = document.createElement('button');
         btnAceptar.type = 'button';
         btnAceptar.className = 'btn-estetico-principal';
-        acciones.append(btnCancelar, btnAceptar);
+        // Botón opcional: con { extra: 'Texto' } en pedir(), devuelve { extra: true }.
+        btnExtra = document.createElement('button');
+        btnExtra.type = 'button';
+        btnExtra.className = 'btn-estetico-secundario btn-extra-dialogo oculto';
+        btnExtra.addEventListener('click', () => terminar('extra'));
+        acciones.append(btnExtra, btnCancelar, btnAceptar);
 
         contenido.append(tituloEl, mensajeEl, inputEl, acciones);
         modal.appendChild(contenido);
@@ -135,7 +143,8 @@ const Dialogo = (function () {
         const resolver = resolverActual;
         resolverActual = null;
         modal.classList.add('oculto');
-        if (modoActual === 'pedir') resolver(aceptado ? inputEl.value : null);
+        if (aceptado === 'extra') resolver({ extra: true });
+        else if (modoActual === 'pedir') resolver(aceptado ? inputEl.value : null);
         else resolver(aceptado);
     }
 
@@ -160,6 +169,8 @@ const Dialogo = (function () {
         btnAceptar.classList.toggle('btn-peligro', !!o.peligro);
         btnCancelar.textContent = o.cancelar || 'Cancelar';
         btnCancelar.classList.toggle('oculto', modo === 'avisar');
+        btnExtra.textContent = o.extra || '';
+        btnExtra.classList.toggle('oculto', !o.extra);
 
         modal.classList.remove('oculto');
         setTimeout(() => {

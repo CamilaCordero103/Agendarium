@@ -20,7 +20,7 @@ function calcularBienestarDia(claveFecha) {
             const hecho = !!(h.historial && h.historial[claveFecha]);
             // Un hábito no cuenta en los días anteriores a su creación (salvo que lo hayas marcado igual).
             const existia = !h.fechaCreacion || claveFecha >= h.fechaCreacion || hecho;
-            if (dias.includes(diaSem) && existia) {
+            if (dias.includes(diaSem) && existia && !estaLibreHabito(h, claveFecha)) {
                 habsProgramados++;
                 if (hecho) habsHechos++;
             }

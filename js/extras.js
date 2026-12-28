@@ -485,6 +485,7 @@
                 const clave = claveDeFecha(fecha);
                 if (!dias.includes(fecha.getDay())) continue;
                 if (h.fechaCreacion && clave < h.fechaCreacion && !(h.historial && h.historial[clave])) continue;
+                if (estaLibreHabito(h, clave)) continue;
                 posibles++;
                 if (h.historial && h.historial[clave]) hechos++;
             }
