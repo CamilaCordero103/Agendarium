@@ -273,7 +273,6 @@ function cargarVistaHoy() {
         dibujarCierreDia();
         dibujarDiaComoHoy();
         if (window.Rutinas) Rutinas.dibujarHoy();
-        if (window.Ciclo) Ciclo.actualizarBadge();
     }
 
     const comidas = datos.comidasDetalle || {};

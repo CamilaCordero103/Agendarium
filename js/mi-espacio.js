@@ -492,7 +492,6 @@
     $('chk-ciclo').addEventListener('change', (e) => {
         config.ciclo = e.target.checked;
         guardar();
-        if (window.Ciclo) Ciclo.actualizarBadge();
         if (typeof renderizarCalendario === 'function') renderizarCalendario();
         mostrarToast(e.target.checked ? '🌙 Listo. Registra tu período en la ventana de cada día.' : 'Seguimiento del ciclo desactivado');
     });

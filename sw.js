@@ -4,13 +4,13 @@
 // Estrategia:
 // - La página (HTML): siempre pregunta primero a internet, y sin conexión usa la guardada.
 //   Así siempre ves lo último que publiques en GitHub Pages.
-// - Estilos y scripts con número de versión (?v=24): se usan los guardados al instante.
+// - Estilos y scripts con número de versión (?v=25): se usan los guardados al instante.
 //   Al publicar cambia el número, así que la página nueva pide archivos nuevos.
 // - Fuentes y librerías externas (Google Fonts, html2canvas): usa la guardada al instante
 //   y la actualiza en segundo plano.
 // - El clima (Open-Meteo) nunca se guarda aquí: la app maneja su propio caché.
 
-const NUMERO = '24'; // el mismo de index.html y js/storage.js
+const NUMERO = '25'; // el mismo de index.html y js/storage.js
 const VERSION = `agendarium-v${NUMERO}`;
 const ARCHIVOS_APP = [
     './',

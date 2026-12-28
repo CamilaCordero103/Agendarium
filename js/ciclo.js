@@ -98,33 +98,6 @@
         return null;
     }
 
-    function textoHoy() {
-        const c = calcular();
-        const hoy = obtenerClaveHoy();
-        if (!c.inicios.length) return '🌙 Registra tu período en la ventana del día';
-        const ultimo = c.inicios[c.inicios.length - 1];
-        const diaDelCiclo = Math.round((fechaDeClave(hoy) - fechaDeClave(ultimo)) / 86400000) + 1;
-        if (c.conPeriodo.has(hoy)) {
-            let n = 0;
-            const d = fechaDeClave(hoy);
-            while (c.conPeriodo.has(claveDeFecha(d))) { n++; d.setDate(d.getDate() - 1); }
-            return `🩸 Día ${n} del período`;
-        }
-        const faltan = Math.round((proximoInicio() - fechaDeClave(hoy)) / 86400000);
-        const cuando = faltan <= 0 ? 'podría empezar hoy' : faltan === 1 ? 'en ~1 día' : `en ~${faltan} días`;
-        return diaDelCiclo > 0 && diaDelCiclo <= 60
-            ? `🌙 Día ${diaDelCiclo} del ciclo · período ${cuando}`
-            : `🌙 Próximo período ${cuando}`;
-    }
-
-    function actualizarBadge() {
-        const badge = $('badge-ciclo');
-        if (!badge) return;
-        badge.classList.toggle('oculto', !activo());
-        if (!activo()) return;
-        badge.textContent = textoHoy();
-    }
-
     // ---------- En la ventana del día ----------
     function dibujarModal() {
         const campo = $('campo-ciclo-modal');
@@ -176,20 +149,10 @@
         if (Object.keys(ciclo).length) datos.ciclo = ciclo; else delete datos.ciclo;
         Almacen.setItem(clave, JSON.stringify(datos));
         dibujarModal();
-        actualizarBadge();
     }
 
-    const badge = $('badge-ciclo');
-    if (badge) badge.addEventListener('click', () => {
-        const hoy = new Date();
-        abrirModalDia(obtenerClaveHoy(), hoy.getDate(), NOMBRES_MESES[hoy.getMonth()]);
-        setTimeout(() => { const c = $('campo-ciclo-modal'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 150);
-    });
-
     window.Ciclo = {
-        activo, estadoDia, dibujarModal, actualizarBadge,
+        activo, estadoDia, dibujarModal,
         info: () => ({ ...calcular(), conPeriodo: undefined })
     };
-    actualizarBadge();
-    setInterval(actualizarBadge, 60 * 60 * 1000);
 })();

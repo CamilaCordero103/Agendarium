@@ -352,7 +352,6 @@ function recargarTodoDesdeAlmacen() {
     if (window.EventosAnuales) EventosAnuales.recargar();
     if (window.Modulos) Modulos.recargar();
     if (window.Recordatorios) Recordatorios.recargar();
-    if (window.Ciclo) Ciclo.actualizarBadge();
     refrescarModalDiaAbierto();
 }
 

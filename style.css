@@ -3727,8 +3727,6 @@ body.dia-suave .oculta-suave { display: none !important; }
 .texto-dia-como-hoy { font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 🌙 Ciclo */
-.badge-ciclo { background: #fdf0f3; color: #9b2c4a; border-color: #f4c7d3; }
-body.modo-oscuro .badge-ciclo { background: #45303a; color: #f6c2d1; border-color: #6b4553; }
 .flujos-ciclo, .sintomas-ciclo { display: flex; flex-wrap: wrap; gap: 6px; }
 .sintomas-ciclo { margin-top: 8px; }
 .btn-flujo, .chip-sintoma {
