@@ -251,5 +251,5 @@
     window.addEventListener('online', () => sincronizar());
 
     mostrarEstado(estado.conectada && !tokenVigente() ? 'reconectar' : 'reposo');
-    if (estado.conectada) setTimeout(() => sincronizar(), 2500);
+    if (estado.conectada) document.addEventListener('agendarium-lista', () => sincronizar(), { once: true });
 })();

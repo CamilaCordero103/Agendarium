@@ -2,14 +2,16 @@
 // SERVICE WORKER: permite usar Agendarium sin internet e instalarla como app.
 // ==========================================
 // Estrategia:
-// - Archivos propios (HTML, CSS, JS): primero intenta traer la versión nueva de internet,
-//   pidiéndole al navegador que no use su copia temporal (evita mezclar archivos viejos y nuevos)
-//   (así siempre ves lo último que publiques en GitHub Pages) y si no hay conexión usa la guardada.
+// - La página (HTML): siempre pregunta primero a internet, y sin conexión usa la guardada.
+//   Así siempre ves lo último que publiques en GitHub Pages.
+// - Estilos y scripts con número de versión (?v=24): se usan los guardados al instante.
+//   Al publicar cambia el número, así que la página nueva pide archivos nuevos.
 // - Fuentes y librerías externas (Google Fonts, html2canvas): usa la guardada al instante
 //   y la actualiza en segundo plano.
 // - El clima (Open-Meteo) nunca se guarda aquí: la app maneja su propio caché.
 
-const VERSION = 'agendarium-v23';
+const NUMERO = '24'; // el mismo de index.html y js/storage.js
+const VERSION = `agendarium-v${NUMERO}`;
 const ARCHIVOS_APP = [
     './',
     './index.html',
@@ -61,7 +63,8 @@ const ARCHIVOS_APP = [
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(VERSION).then(cache => cache.addAll(ARCHIVOS_APP.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
+        caches.open(VERSION).then(cache => cache.addAll(ARCHIVOS_APP.map(u =>
+            new Request(/\.(js|css)$/.test(u) ? `${u}?v=${NUMERO}` : u, { cache: 'no-cache' })))).then(() => self.skipWaiting())
     );
 });
 
@@ -84,7 +87,21 @@ self.addEventListener('fetch', (event) => {
     if (peticion.method !== 'GET') return;
     const url = new URL(peticion.url);
 
-    // Archivos propios: red primero, caché si no hay conexión.
+    // Archivos con número de versión: los guardados primero; si no están, se bajan y se guardan.
+    if (url.origin === self.location.origin && url.searchParams.has('v') && /\.(js|css)$/.test(url.pathname)) {
+        event.respondWith(
+            caches.match(peticion).then(guardado => guardado || fetch(peticion, { cache: 'no-cache' }).then(resp => {
+                if (resp && resp.ok) {
+                    const copia = resp.clone();
+                    caches.open(VERSION).then(cache => cache.put(peticion, copia));
+                }
+                return resp;
+            }).catch(() => caches.match(peticion, { ignoreSearch: true }).then(r => r || Response.error())))
+        );
+        return;
+    }
+
+    // La página y lo demás: red primero, caché si no hay conexión.
     if (url.origin === self.location.origin) {
         event.respondWith(
             fetch(peticion.mode === 'navigate' ? peticion.url : peticion, { cache: 'no-cache' })

@@ -295,7 +295,7 @@ const Almacen = (() => {
 
 // Carga el resto de la app solo cuando los datos ya están en memoria.
 // Cambia este número (junto con sw.js e index.html) en cada publicación: así nadie mezcla archivos viejos y nuevos.
-const VERSION_ARCHIVOS = '23';
+const VERSION_ARCHIVOS = '24';
 
 (function arrancarAgendarium() {
     // El orden importa: cada archivo puede usar lo que definieron los anteriores.
@@ -309,17 +309,48 @@ const VERSION_ARCHIVOS = '23';
         'billetera-extra.js', 'cuadernos.js', 'cuadernos-hoy.js', 'clima.js', 'extras.js', 'mi-espacio.js', 'rincon.js', 'ciclo.js', 'rutinas.js', 'rachas.js', 'mascota.js', 'buscar.js', 'nube.js', 'eventos-anuales.js', 'modulos.js', 'recordatorios.js', 'cuidados.js', 'guia.js'
     ].map(nombre => `js/${nombre}?v=${VERSION_ARCHIVOS}`);
 
-    function cargarEnOrden(indice) {
-        if (indice >= scripts.length) return;
-        const s = document.createElement('script');
-        s.src = scripts[indice];
-        s.onload = () => cargarEnOrden(indice + 1);
-        s.onerror = () => {
-            console.error(`No se pudo cargar ${scripts[indice]}`);
-            cargarEnOrden(indice + 1);
-        };
-        document.body.appendChild(s);
+    // Se piden todos juntos (precarga) y se ejecutan en orden cuando tus datos ya están en memoria.
+    // Cada archivo suma dos pasos al brote de inicio: descargado y listo.
+    const inicio = performance.now();
+    const pantalla = document.getElementById('pantalla-inicio');
+    let pasos = 0;
+    function avanzar() {
+        pasos++;
+        const avance = pasos / (scripts.length * 2);
+        if (!pantalla) return;
+        pantalla.style.setProperty('--avance', avance.toFixed(3));
+        pantalla.dataset.etapa = String(Math.floor(avance * 5));
     }
 
-    Almacen.iniciar().finally(() => cargarEnOrden(0));
+    scripts.forEach(src => {
+        const p = document.createElement('link');
+        p.rel = 'preload';
+        p.as = 'script';
+        p.href = src;
+        p.onload = p.onerror = avanzar;
+        document.head.appendChild(p);
+    });
+
+    function terminar() {
+        // Si hubo una espera de verdad, al brote se le da un momento para florecer; si cargó rápido, no estorba.
+        const visto = performance.now() - inicio > 700;
+        if (pantalla) pantalla.dataset.etapa = '5';
+        if (window.quitarPantallaInicio) setTimeout(window.quitarPantallaInicio, visto ? 650 : 0);
+        document.dispatchEvent(new Event('agendarium-lista'));
+    }
+
+    function ejecutarEnOrden() {
+        let pendientes = scripts.length;
+        const uno = () => { avanzar(); if (--pendientes === 0) terminar(); };
+        scripts.forEach(src => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = false; // se descargan a la vez, pero respetan el orden de la lista
+            s.onload = uno;
+            s.onerror = () => { console.error(`No se pudo cargar ${src}`); uno(); };
+            document.body.appendChild(s);
+        });
+    }
+
+    Almacen.iniciar().finally(ejecutarEnOrden);
 })();

@@ -4168,3 +4168,51 @@ body.modo-oscuro .btn-dia-libre.activo { background: #4a4028; border-color: #6b5
 @media (max-width: 480px) {
     .bebidas-agua .botones-bebidas { flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ==========================================
+   🌱 PANTALLITA DE INICIO: el brote que crece con la carga
+   ========================================== */
+.pantalla-inicio {
+    --avance: 0;
+    position: fixed;
+    inset: 0;
+    z-index: 200000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--fondo-app);
+    transition: opacity 0.35s ease;
+}
+.pantalla-inicio.lista { opacity: 0; pointer-events: none; }
+/* Si carga al instante, el brote ni alcanza a aparecer (así no parpadea). */
+.brote-inicio, .texto-inicio { animation: aparecer-inicio 0.3s ease 0.15s both; }
+@keyframes aparecer-inicio { from { opacity: 0; } to { opacity: 1; } }
+.brote-inicio { width: 150px; height: auto; overflow: visible; }
+.brote-tierra { fill: #a47551; }
+.brote-semilla { fill: #6b4226; }
+.brote-tallo {
+    fill: none;
+    stroke: #4ea66a;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: calc(1 - var(--avance));
+    opacity: 0;
+    transition: stroke-dashoffset 0.35s ease-out, opacity 0.2s ease;
+}
+.pantalla-inicio:not([data-etapa="0"]) .brote-tallo { opacity: 1; }
+.brote-hoja, .brote-flor { transform: scale(0); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.brote-hoja path { fill: #6cc287; }
+.brote-flor circle { fill: #f6a5c0; }
+.brote-flor .brote-centro { fill: #fcd34d; }
+.pantalla-inicio:is([data-etapa="2"], [data-etapa="3"], [data-etapa="4"], [data-etapa="5"]) .hoja-1,
+.pantalla-inicio:is([data-etapa="3"], [data-etapa="4"], [data-etapa="5"]) .hoja-2,
+.pantalla-inicio:is([data-etapa="4"], [data-etapa="5"]) .hoja-3,
+.pantalla-inicio[data-etapa="5"] .brote-flor { transform: scale(1); }
+.texto-inicio { margin: 0; font-size: 15px; font-weight: 800; color: var(--acento-texto); }
+@media (prefers-reduced-motion: reduce) {
+    .pantalla-inicio, .brote-tallo, .brote-hoja, .brote-flor { transition: none; }
+    .brote-inicio, .texto-inicio { animation: none; }
+}

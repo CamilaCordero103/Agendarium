@@ -17,13 +17,41 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=23">
+    <link rel="stylesheet" href="style.css?v=24">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=23"></script>
+    <script src="js/tema.js?v=24"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
+    <!-- 🌱 Pantallita de inicio: el brote crece según lo que va cargando (lo mueve js/storage.js) -->
+    <div id="pantalla-inicio" class="pantalla-inicio" role="status" data-etapa="0">
+        <svg class="brote-inicio" viewBox="0 0 120 150" aria-hidden="true">
+            <ellipse class="brote-tierra" cx="60" cy="134" rx="34" ry="9"/>
+            <ellipse class="brote-semilla" cx="60" cy="127" rx="6" ry="4.5"/>
+            <path class="brote-tallo" pathLength="1" d="M60 128 C57 108 63 92 60 74 C58 62 60 54 60 44"/>
+            <g class="brote-hoja hoja-1" style="transform-origin:60px 104px"><path d="M60 104 C46 106 36 98 34 86 C48 85 58 92 60 104Z"/></g>
+            <g class="brote-hoja hoja-2" style="transform-origin:61px 90px"><path d="M61 90 C75 91 85 83 87 71 C73 71 63 78 61 90Z"/></g>
+            <g class="brote-hoja hoja-3" style="transform-origin:60px 72px"><path d="M60 72 C49 72 42 65 41 55 C52 55 59 62 60 72Z"/></g>
+            <g class="brote-flor" style="transform-origin:60px 40px">
+                <circle cx="60" cy="29" r="8"/><circle cx="70.5" cy="36.6" r="8"/><circle cx="66.5" cy="49" r="8"/><circle cx="53.5" cy="49" r="8"/><circle cx="49.5" cy="36.6" r="8"/>
+                <circle class="brote-centro" cx="60" cy="40" r="6.5"/>
+            </g>
+        </svg>
+        <p class="texto-inicio">Preparando tu Agendarium…</p>
+    </div>
+    <script>
+        // El modo gris se aplica antes de dibujar, para que no parpadee en claro.
+        try { if (localStorage.getItem('pref_oscuro') === '1') document.body.classList.add('modo-oscuro'); } catch (e) {}
+        // Pase lo que pase, la pantallita se va sola: nadie se queda mirando el brote.
+        window.quitarPantallaInicio = function () {
+            var p = document.getElementById('pantalla-inicio');
+            if (!p || p.classList.contains('lista')) return;
+            p.classList.add('lista');
+            setTimeout(function () { p.remove(); }, 400);
+        };
+        setTimeout(window.quitarPantallaInicio, 15000);
+    </script>
 
     <button id="btn-modo" class="btn-modo">🌙 Modo Gris</button>
 
@@ -1489,6 +1517,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=23"></script>
+    <script src="js/storage.js?v=24"></script>
 </body>
 </html>
