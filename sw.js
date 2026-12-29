@@ -10,7 +10,7 @@
 //   y la actualiza en segundo plano.
 // - El clima (Open-Meteo) nunca se guarda aquí: la app maneja su propio caché.
 
-const NUMERO = '29'; // el mismo de index.html y js/storage.js
+const NUMERO = '30'; // el mismo de index.html y js/storage.js
 const VERSION = `agendarium-v${NUMERO}`;
 const ARCHIVOS_APP = [
     './',
@@ -83,7 +83,11 @@ function esExternoCacheable(url) {
         || url.hostname === 'cdnjs.cloudflare.com';
 }
 
+// En el computador donde se edita la app siempre se leen los archivos recién guardados.
+const EN_PRUEBA = ['127.0.0.1', 'localhost'].includes(self.location.hostname);
+
 self.addEventListener('fetch', (event) => {
+    if (EN_PRUEBA) return;
     const peticion = event.request;
     if (peticion.method !== 'GET') return;
     const url = new URL(peticion.url);

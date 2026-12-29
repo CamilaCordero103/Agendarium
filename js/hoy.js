@@ -183,7 +183,7 @@ function renderizarHabitosHoy() {
                 lanzarConfetiEnElemento(badgeTexto);
             }
             diaPerfectoCelebrado = claveCelebrada;
-            badgeTexto.textContent = `🌟 ¡Día Perfecto! (${completadosHoy}/${habitosProgramadosHoy})`;
+            badgeTexto.textContent = `🌟 ¡Día perfecto! (${completadosHoy}/${habitosProgramadosHoy})`;
             badgeTexto.classList.add('perfecto');
         } else {
             badgeTexto.textContent = habitosProgramadosHoy === 0 && libresHoy > 0 ? '🏖️ Hoy se descansa' : `${completadosHoy}/${habitosProgramadosHoy} completados`;

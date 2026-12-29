@@ -32,89 +32,180 @@
                 "Si me ignoras, me siento en tu teclado. Te lo advierto 🐾",
                 "Ronroneo en modo turbo: prrrrrr 💤",
                 "Hoy decidí que te quiero. Mañana lo reevalúo 😽",
-                "Un gato nunca pide perdón, pero… ¿mimo? 🫶"
+                "Un gato nunca pide perdón, pero… ¿mimo? 🫶",
+                "Son las 3 de la mañana en algún lugar. Hora de correr por la casa 🏃",
+                "Te observo desde lejos. Con cariño. Y juicio 👀",
+                "Esa caja vacía es lo mejor que has comprado 📦",
+                "Acepto tu cariño por exactamente 4 minutos ⏱️",
+                "Amasé tu cobija. Ahora es pan 🍞",
+                "Vi algo invisible en la pared. No preguntes 👻"
         ],
         "perro": [
                 "¿¿Vamos a pasear?? ¿¿Sí?? ¿¿Ahora?? 🦮",
                 "Eres mi persona favorita del universo entero 🐶💛",
                 "Encontré un calcetín. Ahora es mío 🧦",
                 "Moví la cola tan fuerte que casi me caigo 🌀",
-                "¿Quién es la mejor persona del mundo? ¡TÚ! 🎾"
+                "¿Quién es la mejor persona del mundo? ¡TÚ! 🎾",
+                "¡Volviste! ¡Pensé que era para siempre! Fueron 5 minutos 😭💛",
+                "Ladré al cartero. Estás a salvo 📬",
+                "Huelo que hoy te va a ir bien. Y también huelo pan 🍞",
+                "¿Eso es comida? ¿Es para mí? ¿Y ahora? 🥺",
+                "Enterré tus preocupaciones en el patio 🕳️",
+                "Te traje la pelota. No la voy a soltar, pero te la traje 🎾"
         ],
         "conejo": [
                 "*salta en círculos de felicidad* 🐇",
                 "Me comí una hojita de tu planta. Fue sin querer… casi 🌿",
                 "Mis orejas detectaron que necesitas un descanso 👂",
-                "Binky de celebración por existir ✨"
+                "Binky de celebración por existir ✨",
+                "Una zanahoria al día y… bueno, mejor cinco 🥕",
+                "Doy golpecitos con la pata: es mi forma de decir ¡vamos! 🐾",
+                "Hice un túnel hacia el fin de semana 🕳️",
+                "Orejas arriba, ánimo arriba 🐰",
+                "Masticar me relaja. ¿Tú qué usas? 🌿"
         ],
         "hamster": [
                 "Guardé 47 semillas en mis cachetes. Por si acaso 🌻",
                 "Corrí 8 km en mi ruedita y no llegué a ningún lado. Igual que los lunes 🛞",
-                "Soy pequeñito pero mi cariño es gigante 🐹"
+                "Soy pequeñito pero mi cariño es gigante 🐹",
+                "Escondí una semilla en tu agenda. Suerte encontrándola 📔",
+                "Turno de noche en la ruedita: iniciado 🌙",
+                "Si cabe en mi cachete, es mío 😋",
+                "Hoy corrí hacia mis metas. En círculos, pero corrí 🛞",
+                "Hice un nido con tus pendientes. Quedó calentito 🧶",
+                "Un pasito, una semilla, una siesta. Ese es el método 🌻"
         ],
         "zorro": [
                 "Tengo un plan astuto: tomar agua y después siesta 🦊",
                 "¿Sabías que los zorros saltan de cabeza en la nieve? Yo lo hago en tus tareas ❄️",
-                "Astuto, adorable y con cola esponjosa. Ese soy yo ✨"
+                "Astuto, adorable y con cola esponjosa. Ese soy yo ✨",
+                "Me robé una uva. Tú no viste nada 🍇",
+                "Escuché un ratón a 40 metros. O era tu guatita con hambre 👂",
+                "Lo esencial es invisible a los ojos… menos los snacks ✨",
+                "Mi cola también es bufanda. Pura eficiencia 🧣",
+                "Hoy ando con cara de inocente. Sospecha 🦊",
+                "Me gusta el bosque, pero tu escritorio tiene mejor wifi 🌲"
         ],
         "panda": [
                 "Mi rutina: comer, rodar, dormir. Te la recomiendo 🎋",
                 "Rodé por accidente. Fue a propósito 🐼",
-                "Soy blanco y negro, pero mis sentimientos por ti son a todo color 🌈"
+                "Soy blanco y negro, pero mis sentimientos por ti son a todo color 🌈",
+                "Comí 12 kilos de bambú. Quedé con hueco 🎋",
+                "Hoy practiqué kung fu. Me senté. Fin 🥋",
+                "No son ojeras, es estilo 🖤",
+                "Trepé un árbol y se me olvidó cómo bajar 🌳",
+                "Si la vida te da vueltas, rueda con ella 🐼"
         ],
         "osito": [
                 "Te mando un abrazo de oso. Apretadito 🐻🤍",
                 "Encontré miel. No te voy a compartir. Bueno, un poquito 🍯",
-                "Hibernaría contigo todo el invierno 💤"
+                "Hibernaría contigo todo el invierno 💤",
+                "Oso perezoso no soy, pero me entreno 🛋️",
+                "Me rasqué la espalda en un árbol. Diez de diez 🌲",
+                "Pesqué un salmón imaginario. Enorme 🐟",
+                "Si hace frío, aquí hay pelito para compartir 🧸",
+                "Hoy toca modo osito: comer rico y descansar 🍯"
         ],
         "koala": [
                 "Me dormí 20 horas y todavía tengo sueño 😴",
                 "Abrazo árboles, pero prefiero abrazarte a ti 🌿",
-                "Despertar es difícil. Te entiendo 🐨"
+                "Despertar es difícil. Te entiendo 🐨",
+                "Mi agenda de hoy: dormir, hojita, dormir 🍃",
+                "Voy lento, pero voy. A la siesta, pero voy 💤",
+                "Soy experto en no soltar. Tú, suelta lo que pesa 🌿",
+                "Me abracé a la lámpara. La confundí contigo 💡",
+                "¿Cinco minutitos más? Yo siempre voto que sí 😴",
+                "El eucalipto está de temporada. Siempre lo está 🌱"
         ],
         "pinguino": [
                 "Te traje una piedrita bonita. En mi mundo eso es amor 🪨💙",
                 "Me resbalé con estilo ⛸️",
-                "Soy elegante 24/7: ando siempre de esmoquin 🐧"
+                "Soy elegante 24/7: ando siempre de esmoquin 🐧",
+                "Caminé 50 pasos. Mañana me duelen las patitas 🐾",
+                "En grupo da menos frío. Aquí estoy 💙",
+                "Me tiré de guatita por el hielo. Recomendado 🧊",
+                "¿Ventilador? Yo digo que falta más hielo ❄️",
+                "Practiqué volar. Seguimos nadando 🌊",
+                "Mi traje siempre está planchado 🤵"
         ],
         "pollito": [
                 "¡Pío! Eso significa ‘te quiero’ en pollito 🐤",
                 "Me caí, pero me levanté. Como tú 💛",
-                "Soy una bolita amarilla de puro amor ✨"
+                "Soy una bolita amarilla de puro amor ✨",
+                "Encontré un gusanito. Lo dejé ir, éramos amigos 🪱",
+                "Pío, pío y repío. Es un poema 📜",
+                "Estoy en etapa de pelusita. No me apures 🌼",
+                "Crucé el camino. Para llegar a ti 🛣️",
+                "Salí del huevo y ya tenía pendientes 🥚",
+                "Me esponjé de orgullo por ti 💛"
         ],
         "nutria": [
                 "Te tomo de la mano para que no nos separe la corriente 🦦🤝🦦",
                 "Guardo mi piedra favorita en el bolsillo de la axila. Es normal 🪨",
-                "Flotar es mi deporte olímpico 🏅"
+                "Flotar es mi deporte olímpico 🏅",
+                "Abrí una almeja con la guatita. Alta cocina 🐚",
+                "Me hice un rulo y rodé al agua 🌀",
+                "Si flotas, no te hundes. Filosofía nutria 🌊",
+                "Junté piedritas toda la mañana. Productividad pura 🪨",
+                "Me lavé la carita. Tú también puedes partir por ahí 🫧",
+                "Hoy vine a jugar, y de paso a acompañarte 🦦"
         ],
         "erizo": [
                 "Por fuera pincho, por dentro soy puro algodón 🦔",
                 "Me hice bolita de la emoción 🟤",
-                "Cuidado al abrazarme… igual vale la pena 🫶"
+                "Cuidado al abrazarme… igual vale la pena 🫶",
+                "Hoy ando sin pinchar. Es mi versión suave 🌸",
+                "Se me pegó una hojita en la espalda. Es moda 🍂",
+                "Todos necesitamos hacernos bolita a veces 🫂",
+                "Salí a buscar bichitos y encontré tu cariño 🐛",
+                "Mis púas también tiritan de ternura 🥹",
+                "Paso corto, nariz curiosa, corazón grande 💛"
         ],
         "lagartija": [
                 "Llevo 3 horas al sol cargando batería ☀️🔋",
                 "Hice push-ups para impresionarte 💪🦎",
-                "Si me miras fijo, me quedo quieta. Es mi superpoder 👀"
+                "Si me miras fijo, me quedo quieta. Es mi superpoder 👀",
+                "Perdí la cola en una discusión. Ya me sale otra 🦎",
+                "Busco el rayito de sol en tu escritorio ☀️",
+                "Subí por la pared. Buena vista desde acá 🧗",
+                "Hoy mudé de piel. Vida nueva 🌿",
+                "Saqué la lengua sin mala intención 👅",
+                "Estoy a temperatura ambiente. ¿Y tú? 🌡️"
         ],
         "pulpo": [
                 "Tengo 8 brazos y los 8 quieren abrazarte 🐙",
                 "Hice 8 tareas a la vez. Mentira, ninguna. Pero te apoyo 💜",
                 "Me puse rosado de la vergüenza 🩷",
-                "Tengo 3 corazones y en los 3 estás tú 💕"
+                "Tengo 3 corazones y en los 3 estás tú 💕",
+                "Me falta un calcetín. Bueno, seis 🧦",
+                "Cambié de color para combinar con tu agenda 🎨",
+                "Lancé tinta del susto. Perdón por la nota 🖋️",
+                "Te aplaudo cuatro veces al mismo tiempo 👏",
+                "Me escondí en un frasco. Era tu frasco de momentos 🫙"
         ],
         "unicornio": [
                 "*brilla más fuerte* ✨✨✨",
                 "Mi cuerno detecta vibras lindas y hoy marca 100% 🦄",
                 "Dejé un arcoíris en tu escritorio. De nada 🌈",
                 "Soy un caballo, pero con autoestima ✨",
-                "Hoy brillo yo, mañana brillas tú. Turnos 💫"
+                "Hoy brillo yo, mañana brillas tú. Turnos 💫",
+                "Desayuné purpurina. Se nota ✨",
+                "No creo en imposibles, soy uno 🦄",
+                "Mercurio puede retrogradar tranquilo: yo te cuido 🪐",
+                "Pedí un deseo y saliste tú 🌠",
+                "Hoy tu aura está en tono lavanda 💜"
         ],
         "dino": [
                 "RAWR significa ‘te quiero’ en dinosaurio 🦖💚",
                 "Mis bracitos son cortos, pero mi abrazo es infinito 🤏",
                 "Sobreviví a un meteorito. Tú sobrevives a este lunes ☄️",
-                "Intenté aplaudirte, pero no alcancé 👏🦖"
+                "Intenté aplaudirte, pero no alcancé 👏🦖",
+                "¿Extinto yo? Estoy en mi mejor momento 🦖",
+                "Intenté hacer la cama. Mis bracitos hicieron lo que pudieron 🛏️",
+                "Hoy ruge bajito, que hay sueño 🤫",
+                "Tengo 66 millones de años y sigo aprendiendo 📚",
+                "No alcancé la repisa. Nunca alcanzo la repisa 🥲",
+                "Pisé fuerte y tembló tu lista de tareas 👣"
         ]
     };
     const FRASES_TODAS = [
@@ -124,14 +215,52 @@
         'Bostecé tan fuerte que me asusté solito 😮‍💨',
         'Hagamos como que todo está bajo control 😌',
         '¿Tomamos un snack? Por la ciencia 🧪🍓',
-        'Pasa algo lindo cada día. Hoy me pasaste tú 🐾'
+        'Pasa algo lindo cada día. Hoy me pasaste tú 🐾',
+        'Hoy no hay que ganar nada. Solo estar 🌿',
+        'Estoy haciendo guardia. Nada malo pasa por aquí 🛡️',
+        'Si hoy solo respiraste, también cuenta 🌬️',
+        'Leí tu mente. Decía: snack 🍪',
+        'Te guardé un lugar al solcito ☀️',
+        'Practiqué mi cara de sorpresa: 😮. ¿Qué tal?',
+        'El universo te manda saludos. Yo se los recibí ✨',
+        'Baja los hombros. Eso. Mucho mejor 🫶',
+        '¿Y si ponemos una canción? Yo bailo mal, pero con ganas 🎶',
+        'No se me ocurre nada inteligente, así que: te quiero 💛',
+        'Las cartas dicen que hoy mereces algo rico 🔮🍰',
+        'Una cosa a la vez. Y entre medio, un tecito 🍵',
+        'Hice una lista de lo que me gusta de ti. Se me acabó la hoja 📃',
+        'Mi signo es cariño, con ascendente en siesta 🌙'
     ];
+    // Según el día de la semana (0 = domingo).
+    const FRASES_DIA = [
+        ['Domingo: permiso oficial para no hacer nada 🛋️', 'Domingo de regalonear. Yo pongo la compañía 🧸'],
+        ['Lunes. Vamos de a poquito, nadie nos apura 🐢', 'Sobrevivir al lunes también es un logro 🏅'],
+        ['Martes: el lunes ya pasó y no nos ganó 💪', 'Martes tranquilo, corazón contento 🌼'],
+        ['Mitad de semana. Desde aquí es bajada 🛝', 'Miércoles: ya se huele el viernes 👃'],
+        ['Jueves: casi, casi, casi… 🎈', 'Jueves con cara de viernes chico 😌'],
+        ['¡Es viernes y mi cuerpo lo sabe! 💃', 'Viernes: se aceptan planes y también pijama 🌙'],
+        ['¡Sábado! ¿Aventura o siesta? Ambas 🗺️', 'Sábado sin alarma, el mejor invento ⏰']
+    ];
+    // Según el mes, en Chile (0 = enero).
+    const FRASES_MES = [
+        'Enero: año nuevo, misma ternura ✨', 'Febrero pide sombra y agüita helada 🍉', 'Marzo asusta, pero de cerca no es tan feroz 📚',
+        'Ya caen hojitas. Pisar una crujiente es obligación 🍂', 'Mayo pide sopita y calcetines gruesos 🧦', 'Junio: temporada oficial de frazada 🧣',
+        'Julio con frío y cariñito, ideal para un cafecito ☕', 'Pasar agosto también se celebra 🎉', 'Septiembre huele a empanada 🥟🪁',
+        'Octubre: florece lo que cuidaste 🌸', 'Noviembre avanza rápido. Tú, a tu ritmo 🌷', 'Diciembre: lucecitas, calor y abrazos 🎄'
+    ];
+    // Según la luna del día.
+    const FRASES_LUNA = {
+        '🌑': 'Luna nueva: buen momento para sembrar una intención 🌑',
+        '🌓': 'Cuarto creciente: lo que empezaste está tomando fuerza 🌓',
+        '🌕': 'Hay luna llena. Si aúllo un poquito, no te asustes 🌕',
+        '🌗': 'Cuarto menguante: suelta lo que ya no va contigo 🌗'
+    };
 
     let config = leer();
     let estado = 'normal';
     let temporizadorBurbuja = null;
     let temporizadorAccion = null;
-    let ultimaFrase = '';
+    let recientes = []; // para no repetir las últimas que dijo
 
     function leer() {
         return { tipo: '', nombre: '', ...(Almacen.leerJSON(CLAVE, {}) || {}) };
@@ -216,7 +345,16 @@
         const animos = typeof animosDelDia === 'function' ? animosDelDia(datos) : [];
         const opciones = [];
 
-        if (estado === 'durmiendo') return '💤 … (está durmiendo. Tú también deberías descansar 🌙)';
+        if (estado === 'durmiendo') {
+            const suenos = [
+                '💤 … (está durmiendo. Tú también deberías descansar 🌙)',
+                '💤 … (murmura algo sobre galletas)',
+                '💤 … (sueña que vuela. Shhh)',
+                '😪 ¿Ah? Ah, eres tú… cinco minutitos más',
+                '💤 … (se acomoda y suspira. Mañana será otro día 🌙)'
+            ];
+            return suenos[Math.floor(Math.random() * suenos.length)];
+        }
         if (estado === 'triste') return `${m.sonido}… te extrañé. ¿Partimos con un vaso de agua? 💧`;
         if (vasos < (typeof META_VASOS_AGUA !== 'undefined' ? META_VASOS_AGUA : 8)) {
             opciones.push(`Llevas ${String(Math.round(vasos * 100) / 100).replace('.', ',')} vasos de agua hoy. ¿Uno más? 💧`);
@@ -227,15 +365,34 @@
         if (pendientes > 0 && pendientes <= 3) opciones.push(`Te quedan ${pendientes} tarea${pendientes === 1 ? '' : 's'} hoy. ¡Tú puedes! 💪`);
         if (pendientes > 3) opciones.push(`Hay ${pendientes} tareas para hoy. ¿Elegimos solo una para partir? 🌱`);
         if (pendientes === 0) opciones.push('No te quedan tareas para hoy. ¡A disfrutar! 🎈');
-        if (hora >= 18 && !(datos.cierre && (datos.cierre.agradezco || '').trim())) opciones.push('¿Hacemos el cierre del día juntos? 🌙');
+        if (hora >= 18 && !(datos.cierre && (datos.cierre.agradezco || '').trim())) opciones.push('¿Hacemos el cierre del día? 🌙');
         if (hora < 11) opciones.push('¡Buenos días! Hoy va a ser un buen día ☀️');
         opciones.push(`${m.sonido} 🤍`, 'Me das mucho orgullo, aunque sea un día lento 🐾', 'Recuerda estirarte un poquito 🧘');
+        if (hora >= 13 && hora < 15) opciones.push('¿Ya almorzaste? Algo rico y con calma 🍽️');
+        if (hora >= 17 && hora < 20) opciones.push('Hora de once. ¿Tecito con pan? 🍞🍵');
+        if (hora >= 21) opciones.push('Ya hiciste suficiente por hoy. En serio 🌙');
+        const hoy = new Date();
+        opciones.push(...FRASES_DIA[hoy.getDay()], FRASES_MES[hoy.getMonth()]);
+        const luna = typeof obtenerInfoLuna === 'function' ? FRASES_LUNA[obtenerInfoLuna(hoy).split(' ')[0]] : '';
+        if (luna) opciones.push(luna);
+        const feriado = typeof Feriados !== 'undefined' ? Feriados.nombre(obtenerClaveHoy()) : '';
+        if (feriado) opciones.push(`Hoy es feriado: ${feriado}. Modo descanso activado 🪁`);
+        const sueno = (datos.sueno || {}).calidad;
+        if (sueno === 1) opciones.push('Sé que dormiste mal. Hoy todo en versión suave, ¿ya? 🫶');
+        if (sueno === 3) opciones.push('¡Dormiste rico! Se te nota en la carita 😴✨');
+        const ultimoAnimo = datos.animo;
+        if (ultimoAnimo === '😔') opciones.push('Me quedo cerquita. No hay que decir nada 🤍', 'Los días grises también pasan. Yo te acompaño ☁️');
+        if (ultimoAnimo === '😡') opciones.push('¿Respiramos un ratito? Inhala… y suelta 🌬️', 'Si quieres gruñir, gruño contigo 😤');
+        if (ultimoAnimo === '😄') opciones.push('¡Qué rico verte así de bien! Guardemos este momento 🫙');
+        const habitos = (typeof listaHabitos !== 'undefined' ? listaHabitos : []).filter(h => h.historial && h.historial[obtenerClaveHoy()]).length;
+        if (habitos) opciones.push(`Ya llevas ${habitos} hábito${habitos === 1 ? '' : 's'} hoy. Te estoy mirando con orgullo 🐢`);
         // Una de cada dos veces dice algo gracioso propio de su especie (o de cualquier mascota).
         const graciosas = [...(FRASES[m.id] || []), ...(FRASES[m.id] || []), ...FRASES_TODAS];
         const lista = Math.random() < 0.5 ? graciosas : opciones;
-        let frase = lista[Math.floor(Math.random() * lista.length)];
-        if (frase === ultimaFrase) frase = lista[(lista.indexOf(frase) + 1) % lista.length];
-        ultimaFrase = frase;
+        const nuevas = lista.filter(f => !recientes.includes(f));
+        const posibles = nuevas.length ? nuevas : lista;
+        const frase = posibles[Math.floor(Math.random() * posibles.length)];
+        recientes = [frase, ...recientes].slice(0, 12);
         return frase;
     }
 

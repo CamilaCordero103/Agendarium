@@ -32,7 +32,7 @@ function renderizarHidratacionHoy() {
             if (!badgeAgua.classList.contains('perfecto') && hidratacionYaDibujada) {
                 setTimeout(() => lanzarConfetiEnElemento(badgeAgua), 100);
             }
-            badgeAgua.textContent = `💧 ¡Meta Cumplida! (${formatearVasos(vasosAgua)}/${META_VASOS_AGUA} vasos - ${Math.round(totalMl)}ml)`;
+            badgeAgua.textContent = `💧 ¡Meta cumplida! (${formatearVasos(vasosAgua)}/${META_VASOS_AGUA} vasos - ${Math.round(totalMl)}ml)`;
             badgeAgua.classList.add('perfecto');
         } else {
             badgeAgua.textContent = `${formatearVasos(vasosAgua)}/${META_VASOS_AGUA} vasos (${Math.round(totalMl)}ml)`;

@@ -75,7 +75,7 @@ const ILUSTRACIONES_PIXEL = [
     },
     {
         nombre: "Fantasmita",
-        paleta: { 1: "#ffffff", 2: "#3b82f6", 3: "#000000" },
+        paleta: { 1: "#c4b5fd", 2: "#3b82f6", 3: "#000000" },
         matriz: [
             0,0,0,1,1,1,1,0,0,0,
             0,0,1,1,1,1,1,1,0,0,
@@ -203,7 +203,7 @@ const ILUSTRACIONES_PIXEL = [
     },
     {
         nombre: "Ancla",
-        paleta: { 1: "#3b4149" },
+        paleta: { 1: "#3b82f6" },
         matriz: [
             0,0,0,0,1,1,0,0,0,0,
             0,0,0,1,0,0,1,0,0,0,
@@ -216,15 +216,233 @@ const ILUSTRACIONES_PIXEL = [
             0,1,1,1,1,1,1,1,1,0,
             0,0,1,1,1,1,1,1,0,0
         ]
+    },
+    {
+        nombre: "Luna y estrella",
+        paleta: { 1: "#fde68a", 2: "#f59e0b", 3: "#a5b4fc" },
+        matriz: [
+            0,0,0,1,1,1,1,0,0,0,
+            0,0,1,1,1,2,0,0,0,0,
+            0,1,1,1,2,0,0,0,3,0,
+            0,1,1,2,0,0,0,3,3,3,
+            1,1,1,2,0,0,0,0,3,0,
+            1,1,1,2,0,0,0,0,0,0,
+            0,1,1,2,0,0,0,0,0,0,
+            0,1,1,1,2,0,0,0,1,0,
+            0,0,1,1,1,1,1,1,1,0,
+            0,0,0,1,1,1,1,1,0,0
+        ]
+    },
+    {
+        nombre: "Bola de cristal",
+        paleta: { 1: "#a78bfa", 2: "#ede9fe", 3: "#7c3aed", 4: "#b45309", 5: "#fde047" },
+        matriz: [
+            0,0,0,1,1,1,1,0,0,0,
+            0,0,1,2,2,1,1,1,0,0,
+            0,1,2,2,1,1,5,1,1,0,
+            0,1,2,1,1,5,5,5,1,0,
+            0,1,1,1,1,1,5,1,1,0,
+            0,1,1,1,1,1,1,1,3,0,
+            0,0,1,1,1,1,3,3,0,0,
+            0,0,0,3,3,3,3,0,0,0,
+            0,0,4,4,4,4,4,4,0,0,
+            0,4,4,4,4,4,4,4,4,0
+        ]
+    },
+    {
+        nombre: "Gato negro",
+        paleta: { 1: "#64748b", 2: "#fde047", 3: "#fda4af", 4: "#a78bfa", 5: "#facc15" },
+        matriz: [
+            1,0,0,0,0,0,0,0,0,1,
+            1,1,0,0,0,0,0,0,1,1,
+            1,3,1,1,1,1,1,1,3,1,
+            1,1,1,1,1,1,1,1,1,1,
+            1,2,2,1,1,1,1,2,2,1,
+            1,2,2,1,1,1,1,2,2,1,
+            1,1,1,1,3,3,1,1,1,1,
+            0,1,1,1,1,1,1,1,1,0,
+            0,0,4,4,4,4,4,4,0,0,
+            0,0,0,0,5,5,0,0,0,0
+        ]
+    },
+    {
+        nombre: "Poción mágica",
+        paleta: { 1: "#94a3b8", 2: "#14b8a6", 3: "#99f6e4", 4: "#92400e", 5: "#dbeafe" },
+        matriz: [
+            0,0,0,0,4,4,0,0,0,0,
+            0,0,0,1,1,1,1,0,0,0,
+            0,0,0,0,1,1,0,0,0,0,
+            0,0,0,1,5,5,1,0,0,0,
+            0,0,1,5,5,5,5,1,0,0,
+            0,1,2,2,2,2,2,2,1,0,
+            1,2,2,3,2,2,2,2,2,1,
+            1,2,2,2,2,3,2,2,2,1,
+            1,2,2,2,2,2,2,2,2,1,
+            0,1,1,1,1,1,1,1,1,0
+        ]
+    },
+    {
+        nombre: "Cactus",
+        paleta: { 1: "#4ade80", 2: "#15803d", 3: "#f472b6", 4: "#9a3412", 5: "#ea580c" },
+        matriz: [
+            0,0,0,0,3,3,0,0,0,0,
+            0,0,0,1,1,1,2,0,0,0,
+            0,0,0,1,1,1,2,0,1,2,
+            1,2,0,1,1,1,2,0,1,2,
+            1,2,0,1,1,1,2,1,1,2,
+            1,2,1,1,1,1,2,0,0,0,
+            0,1,1,1,1,1,1,2,0,0,
+            0,0,0,1,1,1,2,0,0,0,
+            0,0,5,5,5,5,5,5,0,0,
+            0,0,0,4,4,4,4,0,0,0
+        ]
+    },
+    {
+        nombre: "Girasol",
+        paleta: { 1: "#facc15", 2: "#78350f", 3: "#16a34a", 4: "#f59e0b" },
+        matriz: [
+            0,0,0,1,4,4,1,0,0,0,
+            0,1,1,1,1,1,1,1,1,0,
+            0,1,1,2,2,2,2,1,1,0,
+            4,1,2,2,2,2,2,2,1,4,
+            4,1,2,2,2,2,2,2,1,4,
+            0,1,1,2,2,2,2,1,1,0,
+            0,1,1,1,1,1,1,1,1,0,
+            0,0,0,1,4,4,1,0,0,0,
+            0,3,3,0,3,3,0,3,3,0,
+            0,0,3,3,3,3,3,3,0,0
+        ]
+    },
+    {
+        nombre: "Mariposa",
+        paleta: { 1: "#8b5cf6", 2: "#f9a8d4", 3: "#4c1d95" },
+        matriz: [
+            0,0,0,3,0,0,3,0,0,0,
+            1,1,0,0,3,3,0,0,1,1,
+            1,2,2,1,3,3,1,2,2,1,
+            1,2,2,2,3,3,2,2,2,1,
+            1,2,2,2,3,3,2,2,2,1,
+            0,1,2,2,3,3,2,2,1,0,
+            0,0,1,1,3,3,1,1,0,0,
+            0,1,2,2,3,3,2,2,1,0,
+            0,1,2,0,3,3,0,2,1,0,
+            0,0,1,0,0,0,0,1,0,0
+        ]
+    },
+    {
+        nombre: "Tecito",
+        paleta: { 1: "#f9a8d4", 2: "#b45309", 3: "#cbd5e1", 4: "#ec4899" },
+        matriz: [
+            0,0,0,3,0,0,3,0,0,0,
+            0,0,3,0,0,3,0,0,0,0,
+            0,0,0,3,0,0,3,0,0,0,
+            1,2,2,2,2,2,2,1,0,0,
+            1,1,1,1,1,1,1,1,1,1,
+            1,1,1,1,1,1,1,1,0,1,
+            1,1,1,1,1,1,1,1,0,1,
+            1,1,1,1,1,1,1,1,1,0,
+            0,1,1,1,1,1,1,0,0,0,
+            4,4,4,4,4,4,4,4,4,4
+        ]
+    },
+    {
+        nombre: "Planeta",
+        paleta: { 1: "#818cf8", 2: "#c7d2fe", 3: "#fbbf24", 4: "#fde047" },
+        matriz: [
+            0,4,0,0,0,0,0,0,0,0,
+            0,0,0,1,1,1,1,0,0,0,
+            0,0,1,2,2,1,1,1,0,4,
+            0,1,2,2,1,1,1,1,1,0,
+            0,1,1,1,1,1,1,1,1,0,
+            3,3,1,1,1,1,1,1,3,3,
+            3,3,3,3,3,3,3,3,3,3,
+            0,1,1,1,1,1,1,1,1,0,
+            0,0,1,1,1,1,1,1,0,0,
+            0,4,0,1,1,1,1,0,0,0
+        ]
+    },
+    {
+        nombre: "Tortuguita",
+        paleta: { 1: "#4ade80", 2: "#15803d", 3: "#86efac", 4: "#0f172a" },
+        matriz: [
+            0,0,0,0,0,0,0,0,0,0,
+            0,0,2,2,2,2,2,0,0,0,
+            0,2,3,2,2,3,2,2,0,0,
+            2,2,3,2,2,2,3,2,1,1,
+            2,3,2,2,2,3,2,1,4,1,
+            2,2,2,2,2,2,2,1,1,1,
+            1,1,1,1,1,1,1,1,0,0,
+            0,1,1,0,0,0,1,1,0,0,
+            0,1,1,0,0,0,1,1,0,0,
+            0,0,0,0,0,0,0,0,0,0
+        ]
     }
 ];
+
+// "config_pixel_art" = { modo: nombre de la ilustración elegida, o 'sorpresa' (una distinta cada mes) }.
+const CLAVE_PIXEL_ART = 'config_pixel_art';
+
+function modoPixelArt() {
+    const modo = (Almacen.leerJSON(CLAVE_PIXEL_ART, {}) || {}).modo;
+    return ILUSTRACIONES_PIXEL.some(d => d.nombre === modo) ? modo : 'sorpresa';
+}
+
+function ilustracionActual() {
+    const modo = modoPixelArt();
+    if (modo !== 'sorpresa') return ILUSTRACIONES_PIXEL.find(d => d.nombre === modo);
+    const hoy = new Date();
+    // En diciembre de 2026, cuando llegó la sorpresa mensual, se termina el dibujo que ya tenías.
+    if (hoy.getFullYear() === 2026) return ILUSTRACIONES_PIXEL[indiceDibujoActual] || ILUSTRACIONES_PIXEL[0];
+    // De 7 en 7 se recorren todas sin repetir, y sale la misma en todos tus dispositivos.
+    const meses = hoy.getFullYear() * 12 + hoy.getMonth();
+    return ILUSTRACIONES_PIXEL[(meses * 7 + 14) % ILUSTRACIONES_PIXEL.length];
+}
+
+function dibujarSelectorPixelArt() {
+    const caja = document.getElementById('selector-pixel-art');
+    if (!caja) return;
+    const modo = modoPixelArt();
+    caja.innerHTML = '';
+    const crearOpcion = (valor, texto, miniatura) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `opcion-pixel-art${modo === valor ? ' activa' : ''}`;
+        b.setAttribute('aria-pressed', modo === valor ? 'true' : 'false');
+        const nombre = document.createElement('span');
+        nombre.textContent = texto;
+        b.append(miniatura, nombre);
+        b.addEventListener('click', () => {
+            Almacen.setItem(CLAVE_PIXEL_ART, JSON.stringify({ modo: valor }));
+            renderizarModuloHabitos();
+            // Se cierra al elegir, para ver el dibujo al tiro.
+            btnCambiarPixelArt.click();
+        });
+        caja.appendChild(b);
+    };
+    const sorpresa = document.createElement('span');
+    sorpresa.className = 'mini-pixel-art mini-sorpresa';
+    sorpresa.textContent = '🎁';
+    crearOpcion('sorpresa', 'Sorpresa del mes', sorpresa);
+    ILUSTRACIONES_PIXEL.forEach(d => {
+        const mini = document.createElement('span');
+        mini.className = 'mini-pixel-art';
+        mini.setAttribute('aria-hidden', 'true');
+        d.matriz.forEach(v => {
+            const px = document.createElement('i');
+            if (v) px.style.backgroundColor = d.paleta[v];
+            mini.appendChild(px);
+        });
+        crearOpcion(d.nombre, d.nombre, mini);
+    });
+}
 
 const btnCambiarPixelArt = document.getElementById('btn-cambiar-pixel-art');
 if (btnCambiarPixelArt) {
     btnCambiarPixelArt.addEventListener('click', () => {
-        indiceDibujoActual = (indiceDibujoActual + 1) % ILUSTRACIONES_PIXEL.length;
-        Almacen.setItem('indice_pixel_art_agenda', indiceDibujoActual);
-        renderizarModuloHabitos();
+        const caja = document.getElementById('selector-pixel-art');
+        const abierto = !caja.classList.toggle('oculto');
+        btnCambiarPixelArt.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        if (abierto) dibujarSelectorPixelArt();
     });
 }
 
@@ -236,7 +454,7 @@ function renderizarPixelArtCanvas(porcentaje) {
     const textoModulo = document.getElementById('texto-progreso-pixel-modulo');
     const textoHoy = document.getElementById('texto-progreso-pixel-hoy');
 
-    const dibujo = ILUSTRACIONES_PIXEL[indiceDibujoActual] || ILUSTRACIONES_PIXEL[0];
+    const dibujo = ilustracionActual();
     const pixelesAColorear = Math.floor((porcentaje / 100) * dibujo.matriz.length);
 
     [canvasModulo, canvasHoy].forEach(canvas => {
@@ -254,7 +472,7 @@ function renderizarPixelArtCanvas(porcentaje) {
     });
 
     if (barraModulo) barraModulo.style.width = `${porcentaje}%`;
-    if (textoModulo) textoModulo.textContent = `Progreso Mensual: ${porcentaje}%`;
+    if (textoModulo) textoModulo.textContent = `Progreso mensual: ${porcentaje}%`;
     if (textoHoy) textoHoy.textContent = `${porcentaje}%`;
 }
 

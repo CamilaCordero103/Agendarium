@@ -184,7 +184,7 @@ function renderizarCompras() {
                     if (itemEnDespensa) {
                         itemEnDespensa.estado = 'lleno';
                         guardarYRenderizarStock();
-                        mostrarToast(`✨ "${itemEnDespensa.item}" se reabasteció como Lleno en la Despensa`);
+                        mostrarToast(`✨ "${itemEnDespensa.item}" quedó como lleno en la despensa`);
                     }
                 }
 

@@ -62,7 +62,7 @@ function salirDeEdicionMovimiento() {
     const caja = document.querySelector('.caja-nuevo-gasto');
     if (!caja) return;
     caja.classList.remove('editando');
-    caja.querySelector('h3').textContent = 'Nuevo Movimiento';
+    caja.querySelector('h3').textContent = 'Nuevo movimiento';
     document.getElementById('btn-agregar-gasto').textContent = '+ Registrar';
     document.getElementById('btn-cancelar-edicion-gasto').classList.add('oculto');
     document.getElementById('input-monto-gasto').value = '';

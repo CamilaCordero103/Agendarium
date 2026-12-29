@@ -80,7 +80,7 @@ function aplicarTemaGuardado() {
     const oscuro = Almacen.getItem('tema') === 'oscuro';
     document.body.classList.toggle('modo-oscuro', oscuro);
     try { localStorage.setItem('pref_oscuro', oscuro ? '1' : '0'); } catch (e) { /* solo evita el parpadeo al abrir */ }
-    if (btnModo) btnModo.textContent = oscuro ? '☀️ Modo Color' : '🌙 Modo Gris';
+    if (btnModo) btnModo.textContent = oscuro ? '☀️ Modo color' : '🌙 Modo gris';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', oscuro ? '#2b2b2b' : '#5798D7');
 }

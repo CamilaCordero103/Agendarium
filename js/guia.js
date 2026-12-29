@@ -17,7 +17,7 @@
             icono: '☀️', titulo: 'Tu día en Hoy', ir: 'inicio', items: [
                 'Toca una <b>carita</b> cada vez que quieras: puedes registrar varios ánimos en el día (porque a veces parte bien y termina mal, o al revés).',
                 'Suma <b>vasos de agua</b> o marca té, café, jugo…: cada bebida cuenta lo que vale en agua.',
-                'Escribe tu <b>diario</b>, tus comidas y agrega fotos. Con <b>📸 Guardar Scrapbook</b> descargas tu día como una imagen bonita.',
+                'Escribe tu <b>diario</b>, tus comidas y agrega fotos. Con <b>📸 Guardar scrapbook</b> descargas tu día como una imagen bonita.',
                 'Desde las 18:00 aparece el <b>🌙 Cierre del día</b>: qué agradeces y qué quieres para mañana.',
                 '🎈 Los <b>cumpleaños</b> y ❤️ <b>aniversarios</b> que anotes como evento se repiten solos cada año, y Hoy te avisa cuando se acercan (eliges cuántos días antes en ⚙️ Mi espacio).',
                 '⏰ Si algo de hoy tiene hora, arriba verás qué viene <b>ahora</b> y qué es lo <b>próximo</b>.',
@@ -60,7 +60,7 @@
         },
         {
             icono: '🐢', titulo: 'Hábitos y rutinas', ir: 'habitos', items: [
-                'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨.',
+                'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨: una sorpresa distinta cada mes, o la que dejes fija en <b>Elegir ilustración</b>.',
                 '¿Feriado, vacaciones o licencia? Marca <b>🏖️ día libre</b> en los hábitos que no tocaban: no suma, pero <b>tampoco corta tu racha</b>. En Hoy está el botón 🏖️ junto a cada hábito, y en la tabla del mes cada toque cambia la casilla: ✓ → 🏖️ → vacía. También sirve para días que ya pasaron.',
                 'Las <b>rutinas</b> son listas cortas (de mañana, de noche…) que se desmarcan solas cada día. Créalas con <b>🌅 Mis rutinas</b>.'
             ]
@@ -110,7 +110,7 @@
         {
             icono: '💾', titulo: 'Tus datos', abrir: 'btn-modal-backup', items: [
                 'Todo se guarda en tu propio dispositivo: nadie más lo ve.',
-                'En <b>Copia de Seguridad</b> puedes descargar una copia o conectar tu Google Drive para tener respaldo automático y el celular igual que el computador.',
+                'En <b>Copia de seguridad</b> puedes descargar una copia o conectar tu Google Drive para tener respaldo automático y el celular igual que el computador.',
                 'Si Drive te pide <b>Volver a conectar</b>, es normal: un toque y listo.'
             ]
         }

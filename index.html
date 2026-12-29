@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=29">
+    <link rel="stylesheet" href="style.css?v=30">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=29"></script>
+    <script src="js/tema.js?v=30"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -53,7 +53,7 @@
         setTimeout(window.quitarPantallaInicio, 15000);
     </script>
 
-    <button id="btn-modo" class="btn-modo">🌙 Modo Gris</button>
+    <button id="btn-modo" class="btn-modo">🌙 Modo gris</button>
 
     <!-- CONTENEDOR PRINCIPAL DASHBOARD -->
     <div class="app-layout">
@@ -87,7 +87,7 @@
                 <button type="button" id="btn-buscar" class="btn-pestana btn-pestana-especial" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)"><span class="icono-pestana" aria-hidden="true">🔍</span><span class="texto-pestana">Buscar</span></button>
                 <button type="button" id="btn-guia" class="btn-pestana btn-pestana-especial" aria-label="Guía: todo lo que puedes hacer" title="Guía"><span class="icono-pestana" aria-hidden="true">💡</span><span class="texto-pestana">Guía</span></button>
                 <button type="button" id="btn-mi-espacio" class="btn-pestana btn-pestana-especial" aria-label="Mi espacio"><span class="icono-pestana" aria-hidden="true">⚙️</span><span class="texto-pestana">Mi espacio</span></button>
-                <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de Seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de Seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
+                <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
                 <button type="button" id="btn-instalar-app" class="btn-pestana btn-pestana-especial oculto" aria-label="Instalar app"><span class="icono-pestana" aria-hidden="true">📲</span><span class="texto-pestana">Instalar app</span></button>
             </nav>
         </aside>
@@ -136,7 +136,7 @@
                                     <button type="button" id="btn-restablecer-hoy" class="btn-estetico-secundario btn-ancho">↺ Restablecer</button>
                                 </div>
                             </div>
-                            <span id="hoy-fase-lunar" class="badge-fase-lunar">🌕 Cargar Luna...</span>
+                            <span id="hoy-fase-lunar" class="badge-fase-lunar">🌕 Cargar luna...</span>
                             <div class="clima-wrapper">
                                 <button type="button" id="badge-clima" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false">🌤️ Ver clima</button>
                                 <div id="panel-clima" class="panel-clima oculto" role="dialog" aria-label="Configurar clima">
@@ -175,7 +175,7 @@
                     <div class="fila-cuadros-superiores">
                         <!-- Card Ánimo -->
                         <div class="tarjeta-hoy" data-tarjeta="animo" data-nombre="💭 Ánimo">
-                            <h3>💭 Ánimo de Hoy</h3>
+                            <h3>💭 Ánimo de hoy</h3>
                             <p class="texto-ayuda u-mb-8">¿Cómo te sientes ahora? Puedes sumar más de uno.</p>
                             <div class="selector-animo hoy-animo">
                                 <button type="button" class="btn-animo-hoy" data-animo="😄" aria-label="Ánimo: Muy bien" title="Muy bien">😄</button>
@@ -189,13 +189,13 @@
 
                         <!-- Card Eventos Hoy -->
                         <div class="tarjeta-hoy" data-tarjeta="eventos" data-nombre="🎉 Eventos">
-                            <h3>🎉 Eventos de Hoy</h3>
+                            <h3>🎉 Eventos de hoy</h3>
                             <ul id="mini-eventos-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
 
                         <!-- Card Tareas Hoy -->
                         <div class="tarjeta-hoy" data-tarjeta="tareas" data-nombre="☑️ Tareas">
-                            <h3>☑️ Tareas de Hoy</h3>
+                            <h3>☑️ Tareas de hoy</h3>
                             <ul id="mini-tareas-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
                     </div>
@@ -203,7 +203,7 @@
                     <!-- Card Control de Hidratación -->
                     <div class="tarjeta-hoy tarjeta-hidratacion" data-tarjeta="agua" data-nombre="💧 Hidratación">
                         <div class="cabecera-card-flex fila-entre">
-                            <h3>💧 Control de Hidratación</h3>
+                            <h3>💧 Control de hidratación</h3>
                             <span id="badge-agua-hoy" class="badge-progreso">0/8 vasos (0ml)</span>
                         </div>
 
@@ -294,7 +294,7 @@
                     <!-- Fila Hábitos Hoy -->
                     <div class="tarjeta-hoy tarjeta-rectangulo-medio" data-tarjeta="habitos" data-nombre="🐢 Hábitos del día">
                         <div class="cabecera-habitos-hoy">
-                            <h3>🐢 Hábitos del Día</h3>
+                            <h3>🐢 Hábitos del día</h3>
                             <span id="progreso-habitos-texto" class="badge-progreso">0/0 completados</span>
                         </div>
                         
@@ -330,7 +330,7 @@
                     <!-- Mini visor de Cuadernos -->
                     <div class="tarjeta-hoy tarjeta-cuadernos-hoy" data-tarjeta="cuadernos" data-nombre="📓 Cuadernos" data-tamano="grande">
                         <div class="fila-entre u-envolver u-gap-8">
-                            <h3>📓 Mis Cuadernos</h3>
+                            <h3>📓 Mis cuadernos</h3>
                             <div class="acciones-cuadernos-hoy">
                                 <select id="select-nueva-nota-hoy" class="select-estetico select-compacto" aria-label="Crear una nota ligada a hoy">
                                     <option value="">＋ Nueva nota de hoy…</option>
@@ -362,13 +362,13 @@
 
                     <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario, comidas y fotos" data-tamano="grande">
                         <div class="fila-entre">
-                            <h3>📖 Resumen y Diario Personal</h3>
-                            <button type="button" id="btn-scrapbook-hoy" class="btn-estetico-secundario">📸 Guardar Scrapbook</button>
+                            <h3>📖 Resumen y diario personal</h3>
+                            <button type="button" id="btn-scrapbook-hoy" class="btn-estetico-secundario">📸 Guardar scrapbook</button>
                         </div>
                         <div id="stickers-hoy" class="stickers-dia stickers-hoy"></div>
                         <textarea id="hoy-resumen" class="auto-expand textarea-grande-hoy" placeholder="Escribe aquí tu diario o resumen del día..."></textarea>
 
-                        <h3 class="u-mt-14">🍽️ Registro de Comidas</h3>
+                        <h3 class="u-mt-14">🍽️ Registro de comidas</h3>
                         <div class="grid-comidas-cuatro">
                             <input type="text" id="hoy-desayuno" class="input-estetico" placeholder="☕ Desayuno...">
                             <input type="text" id="hoy-almuerzo" class="input-estetico" placeholder="🥗 Almuerzo...">
@@ -377,7 +377,7 @@
                         </div>
                         
                         <div class="campo-fotos-hoy u-mt-12">
-                            <label>📸 Capturas / Recuerdos de Hoy:</label>
+                            <label>📸 Capturas / recuerdos de hoy:</label>
                             <input class="u-escondido" type="file" id="hoy-input-imagen" accept="image/*" multiple>
                             <button type="button" id="hoy-btn-subir-imagen" class="btn-estetico-secundario">📁 Adjuntar fotos</button>
                             <div id="hoy-contenedor-galeria" class="contenedor-galeria"></div>
@@ -456,7 +456,7 @@
                 <!-- HEATMAP SEMANAL -->
                 <div class="caja-heatmap-wrapper u-mb-14">
                     <div class="cabecera-heatmap-flex">
-                        <span class="titulo-heatmap">📊 Balance de Bienestar de la Semana</span>
+                        <span class="titulo-heatmap">📊 Balance de bienestar de la semana</span>
                         <div class="leyenda-heatmap-mini">
                             <span class="leyenda-dot nivel-0"></span> <span class="leyenda-dot nivel-1"></span> <span class="leyenda-dot nivel-2"></span> <span class="leyenda-dot nivel-3"></span> <span class="leyenda-dot nivel-4"></span>
                         </div>
@@ -488,7 +488,7 @@
 
                 <!-- Medidor de ánimo del mes mostrado -->
                 <div class="tarjeta-hoy tarjeta-animo-mes">
-                    <h3>📊 Ánimo del Mes</h3>
+                    <h3>📊 Ánimo del mes</h3>
                     <div class="caja-medidor-animo">
                         <div class="pista-medidor">
                             <div id="marcador-animo-vista-mes" class="marcador-animo" style="left: 50%;">📍</div>
@@ -518,7 +518,7 @@
                     <!-- Metas -->
                     <div class="tarjeta-hoy" id="tarjeta-metas-ano">
                         <div class="cabecera-tarjeta-semana">
-                            <h3>⭐ Top 5 Metas del Año</h3>
+                            <h3>⭐ Top 5 metas del año</h3>
                             <button type="button" id="btn-editar-metas-ano" class="btn-editar-semana">✏️ Editar</button>
                         </div>
                         <div class="contenedor-reemplazo-organico">
@@ -567,13 +567,13 @@
                 </div>
 
                 <!-- 12 Meses -->
-                <h3 class="subtitulo-acento">🗓️ Vista Previa de los 12 Meses</h3>
+                <h3 class="subtitulo-acento">🗓️ Vista previa de los 12 meses</h3>
                 <div id="grid-12-meses" class="grid-12-meses"></div>
             </section>
 
             <!-- Vista 5: Tareas -->
             <section id="tareas" class="pagina">
-                <h2>☑️ Lista de Tareas</h2>
+                <h2>☑️ Lista de tareas</h2>
                 
                 <div class="caja-nueva-tarea">
                     <input type="text" id="input-nueva-tarea" class="input-estetico" placeholder="¿Qué tienes que hacer?">
@@ -609,7 +609,7 @@
                             <option value="dias">🔁 Días que elija…</option>
                         </select>
 
-                        <button id="btn-agregar-tarea" class="btn-estetico-principal">+ Agregar Tarea</button>
+                        <button id="btn-agregar-tarea" class="btn-estetico-principal">+ Agregar tarea</button>
                     </div>
                     <div id="dias-repetir-nueva" class="dias-repetir oculto" role="group" aria-label="Días en que se repite">
                             <button type="button" data-dia="1">L</button><button type="button" data-dia="2">M</button><button type="button" data-dia="3">X</button><button type="button" data-dia="4">J</button><button type="button" data-dia="5">V</button><button type="button" data-dia="6">S</button><button type="button" data-dia="0">D</button>
@@ -632,7 +632,7 @@
 
                 <div class="seccion-completadas">
                     <button id="btn-toggle-completadas" class="btn-toggle-completadas">
-                        ✔️ Tareas Completadas (<span id="cant-completadas">0</span>) ▾
+                        ✔️ Tareas completadas (<span id="cant-completadas">0</span>) ▾
                     </button>
                     <div id="lista-completadas" class="lista-completadas oculto"></div>
                 </div>
@@ -641,7 +641,7 @@
             <!-- Vista 6: Hábitos -->
             <section id="habitos" class="pagina">
                 <div class="cabecera-habitos-modulo fila-entre u-envolver u-gap-8">
-                    <h2>🐢 Rastreador de Hábitos Mensual</h2>
+                    <h2>🐢 Rastreador de hábitos mensual</h2>
                     <button type="button" id="btn-rutinas-habitos" class="btn-estetico-secundario">🌅 Mis rutinas</button>
                 </div>
 
@@ -655,8 +655,8 @@
                     <details id="detalles-crear-habito" class="caja-crear-habito-modulo detalles-suaves">
                         <summary>＋ Crear hábito</summary>
                         <div class="mini-form-inline u-mt-12">
-                            <input type="text" id="input-habito-modulo" class="input-estetico" placeholder="Nuevo hábito (ej: Meditar, Beber Agua)...">
-                            <button type="button" id="btn-add-habito-modulo" class="btn-estetico-principal">+ Crear Hábito</button>
+                            <input type="text" id="input-habito-modulo" class="input-estetico" placeholder="Nuevo hábito (ej: Meditar, Beber agua)...">
+                            <button type="button" id="btn-add-habito-modulo" class="btn-estetico-principal">+ Crear hábito</button>
                         </div>
                         <div class="fila-meta-habito">
                             <span class="label-dias-habito">Meta diaria (opcional):</span>
@@ -679,16 +679,17 @@
                     <!-- Recompensa Pixel Art -->
                     <div class="tarjeta-pixel-art-top">
                         <div class="pixel-art-header">
-                            <h3>🎨 Recompensa en Píxeles del Mes</h3>
-                            <button type="button" id="btn-cambiar-pixel-art" class="btn-estetico-secundario">🎲 Cambiar Ilustración</button>
+                            <h3>🎨 Recompensa en píxeles del mes</h3>
+                            <button type="button" id="btn-cambiar-pixel-art" class="btn-estetico-secundario" aria-expanded="false">🎨 Elegir ilustración</button>
                         </div>
+                        <div id="selector-pixel-art" class="selector-pixel-art oculto" role="group" aria-label="Ilustración del mes"></div>
                         
                         <div id="contenedor-pixel-canvas-modulo" class="grid-pixel-art grande"></div>
                         
                         <div class="barra-progreso-pixel-wrapper">
                             <div id="barra-progreso-pixel-modulo" class="barra-progreso-pixel-fill" style="width:0%;"></div>
                         </div>
-                        <span id="texto-progreso-pixel-modulo" class="texto-progreso-habito">Progreso Mensual: 0%</span>
+                        <span id="texto-progreso-pixel-modulo" class="texto-progreso-habito">Progreso mensual: 0%</span>
                     </div>
                 </div>
             </section>
@@ -696,8 +697,8 @@
             <!-- Vista 7: Notas -->
             <section id="notas" class="pagina">
                 <div class="cabecera-notas">
-                    <h2>📌 Muro de Notas</h2>
-                    <button id="btn-nueva-nota" class="btn-estetico-principal">+ Nueva Nota</button>
+                    <h2>📌 Muro de notas</h2>
+                    <button id="btn-nueva-nota" class="btn-estetico-principal">+ Nueva nota</button>
                 </div>
                 
                 <div class="barra-filtros-semana u-mb-16">
@@ -824,7 +825,7 @@
             <!-- Vista 8: Billetera & Gastos (NUEVO) -->
             <section id="billetera" class="pagina">
                 <div class="cabecera-billetera">
-                    <h2>👛 Billetera & Control de Gastos</h2>
+                    <h2>👛 Billetera y control de gastos</h2>
                     <div class="navegacion-semana">
                         <button type="button" id="btn-billetera-mes-ant" aria-label="Mes anterior" class="btn-estetico-secundario">&lt;</button>
                         <span class="badge-progreso" id="label-mes-billetera">Octubre 2026</span>
@@ -836,22 +837,22 @@
                 <!-- Tarjetas de Balance -->
                 <div class="fila-balances-billetera">
                     <div class="tarjeta-balance-billetera">
-                        <span class="subtitulo-balance">Ingresos del Mes</span>
+                        <span class="subtitulo-balance">Ingresos del mes</span>
                         <h3 id="total-ingresos-mes">$0</h3>
                     </div>
                     <div class="tarjeta-balance-billetera">
-                        <span class="subtitulo-balance">Gastos del Mes</span>
+                        <span class="subtitulo-balance">Gastos del mes</span>
                         <h3 id="total-gastado-mes">$0</h3>
                     </div>
                     <div class="tarjeta-balance-billetera principal">
-                        <span class="subtitulo-balance">Saldo Total Acumulado</span>
+                        <span class="subtitulo-balance">Saldo total acumulado</span>
                         <h3 id="saldo-actual">$0</h3>
                     </div>
                 </div>
 
                 <!-- Formulario Nuevo Movimiento -->
                 <div class="caja-nuevo-gasto">
-                    <h3>Nuevo Movimiento</h3>
+                    <h3>Nuevo movimiento</h3>
                     <div class="grid-form-gasto">
                         <select id="select-tipo-movimiento" class="select-estetico" aria-label="Tipo de movimiento">
                             <option value="gasto" selected>Gasto 📉</option>
@@ -928,15 +929,15 @@
             <!-- Vista 9: Despensa Viva & Lista de Compras (NUEVO) -->
             <section id="despensa" class="pagina">
                 <div class="cabecera-despensa">
-                    <h2>🛒 Despensa Viva</h2>
-                    <button type="button" id="btn-limpiar-comprados" class="btn-estetico-secundario u-letra-11">🧹 Limpiar Comprados</button>
+                    <h2>🛒 Despensa viva</h2>
+                    <button type="button" id="btn-limpiar-comprados" class="btn-estetico-secundario u-letra-11">🧹 Limpiar comprados</button>
                 </div>
 
                 <div class="layout-despensa-split">
                     <!-- Columna 1: Despensa Viva (Stock de Casa) -->
                     <div class="col-stock-panel">
                         <div class="cabecera-panel-despensa">
-                            <h3>🏠 Despensa Viva (Stock en Casa)</h3>
+                            <h3>🏠 Despensa viva (Stock en casa)</h3>
                         </div>
 
                         <p class="texto-placeholder-semana u-mb-8">Controla tus insumos esenciales. Marca con un clic su estado para no olvidar reponerlos.</p>
@@ -965,7 +966,7 @@
                     <!-- Columna 2: Lista de Compras Dinámica -->
                     <div class="col-compras-panel">
                         <div class="cabecera-panel-despensa">
-                            <h3>📝 Lista de Compras</h3>
+                            <h3>📝 Lista de compras</h3>
                             <span id="badge-total-compras" class="badge-progreso">0 pendientes</span>
                             <button type="button" id="btn-compartir-compras" class="btn-pill-mini btn-compartir-compras" title="Enviar la lista por WhatsApp, correo, etc.">📤 Compartir</button>
                         </div>
@@ -1227,8 +1228,8 @@
         <div class="contenido-modal papel-organico">
             <span id="cerrar-modal" class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
             <div class="fila-entre u-alinear-base">
-                <h3 id="fecha-modal">Detalle del Día</h3>
-                <button type="button" id="btn-scrapbook-modal" class="btn-estetico-secundario btn-compacto">📸 Guardar Scrapbook</button>
+                <h3 id="fecha-modal">Detalle del día</h3>
+                <button type="button" id="btn-scrapbook-modal" class="btn-estetico-secundario btn-compacto">📸 Guardar scrapbook</button>
             </div>
             <span id="modal-fase-lunar" class="badge-fase-lunar u-inline-flex u-mb-8 u-mt-4"></span>
             <span id="modal-feriado" class="badge-fase-lunar u-inline-flex u-mb-8 u-mt-4 oculto"></span>
@@ -1281,8 +1282,8 @@
 
             <div class="campo">
                 <div class="cabecera-campo-flex">
-                    <label>🎉 Eventos / Recordatorios:</label>
-                    <button type="button" id="btn-toggle-crear-cat" class="btn-pill-mini">+ Gestionar Categorías</button>
+                    <label>🎉 Eventos / recordatorios:</label>
+                    <button type="button" id="btn-toggle-crear-cat" class="btn-pill-mini">+ Gestionar categorías</button>
                 </div>
 
                 <div id="form-crear-categoria" class="form-crear-cat-mini oculto">
@@ -1312,7 +1313,7 @@
             </div>
             
             <div class="campo">
-                <label>🍽️ Registro de Comidas:</label>
+                <label>🍽️ Registro de comidas:</label>
                 <div class="grid-comidas-cuatro">
                     <input type="text" id="modal-desayuno" class="input-estetico" placeholder="☕ Desayuno...">
                     <input type="text" id="modal-almuerzo" class="input-estetico" placeholder="🥗 Almuerzo...">
@@ -1322,12 +1323,12 @@
             </div>
 
             <div class="campo oculto" id="campo-casa-modal">
-                <label>🧹 Tareas de la Casa del Día:</label>
+                <label>🧹 Tareas de la casa del día:</label>
                 <ul id="lista-tareas-casa-modal" class="mini-lista-hoy interactiva u-mt-6"></ul>
             </div>
 
             <div class="campo oculto" id="campo-hobbies-modal">
-                <label>🎨 Hobbies / Pasatiempos:</label>
+                <label>🎨 Hobbies / pasatiempos:</label>
                 <textarea id="texto-hobbies" class="auto-expand" rows="1" placeholder="Ej: Leer 30 min, pintar..."></textarea>
             </div>
 
@@ -1379,7 +1380,7 @@
                         </div>
             </div>
 
-            <button type="button" id="btn-confirmar-aplazar" class="btn-estetico-principal u-ancho-total u-mt-16">Guardar Cambio</button>
+            <button type="button" id="btn-confirmar-aplazar" class="btn-estetico-principal u-ancho-total u-mt-16">Guardar cambio</button>
         </div>
     </div>
 
@@ -1393,7 +1394,7 @@
     <div id="modal-backup" class="modal oculto">
         <div class="contenido-modal papel-organico modal-ancho-400">
             <span id="cerrar-modal-backup" class="cerrar" role="button" tabindex="0" aria-label="Cerrar">&times;</span>
-            <h3>💾 Copia de Seguridad</h3>
+            <h3>💾 Copia de seguridad</h3>
             <p class="texto-ayuda u-mt-6 u-mb-6">Sincroniza y respalda todos los datos de tu Agendarium entre tu celular y tu notebook.</p>
             <p id="texto-uso-almacenamiento" class="nota-mini u-mb-14"></p>
 
@@ -1411,9 +1412,9 @@
             <hr class="separador-punteado">
 
             <div class="caja-seccion-backup">
-                <h4>📥 Exportar Respaldo</h4>
+                <h4>📥 Exportar respaldo</h4>
                 <p class="texto-ayuda u-mb-8">Descarga una copia con todas tus tareas, hábitos, notas, gastos y fotos.</p>
-                <button type="button" id="btn-exportar-json" class="btn-estetico-principal u-ancho-total">⬇️ Descargar Copia (.json)</button>
+                <button type="button" id="btn-exportar-json" class="btn-estetico-principal u-ancho-total">⬇️ Descargar copia (.json)</button>
                 <label class="fila-config-respaldo">
                     <span>🔔 Recordarme hacer una copia:</span>
                     <select id="select-frecuencia-respaldo" class="select-estetico select-mini">
@@ -1428,7 +1429,7 @@
             <hr class="separador-punteado">
 
             <div class="caja-seccion-backup">
-                <h4>📤 Importar o Mezclar Respaldo</h4>
+                <h4>📤 Importar o mezclar respaldo</h4>
                 <p class="texto-ayuda u-mb-8">Selecciona el archivo `.json` que descargaste en tu otro dispositivo.</p>
                 
                 <input class="u-letra-11 u-mb-10 u-ancho-total" type="file" id="input-archivo-backup" accept=".json,application/json,text/plain">
@@ -1436,11 +1437,11 @@
                 <div class="opciones-modo-importar columna-gap-6 u-mb-12">
                     <label class="check-dia select-compacto">
                         <input type="radio" name="modo-importacion" value="mezclar" checked>
-                        🔀 <b>Mezcla Inteligente</b> (gana lo editado más recientemente y lo borrado no reaparece)
+                        🔀 <b>Mezcla inteligente</b> (gana lo editado más recientemente y lo borrado no reaparece)
                     </label>
                     <label class="check-dia select-compacto">
                         <input type="radio" name="modo-importacion" value="reemplazar">
-                        ⚠️ <b>Reemplazar Todo</b> (deja solo el respaldo; antes descarga una copia de lo actual)
+                        ⚠️ <b>Reemplazar todo</b> (deja solo el respaldo; antes descarga una copia de lo actual)
                     </label>
                 </div>
 
@@ -1453,10 +1454,10 @@
     <div class="zona-fuera-de-pantalla">
         <div id="plantilla-scrapbook" class="scrapbook-canvas">
             <div class="scrapbook-header">
-                <h1 id="scrapbook-fecha">14 de Octubre de 2026</h1>
+                <h1 id="scrapbook-fecha">14 de octubre de 2026</h1>
                 <div class="scrapbook-badges">
                     <span id="scrapbook-luna" class="scrap-badge">🌕 Luna llena</span>
-                    <span id="scrapbook-animo" class="scrap-badge">😄 Ánimo Excelente</span>
+                    <span id="scrapbook-animo" class="scrap-badge">😄 Ánimo excelente</span>
                 </div>
             </div>
             
@@ -1464,7 +1465,7 @@
                 <p id="scrapbook-resumen" class="scrapbook-texto"></p>
                 
                 <div class="scrapbook-stats">
-                    <div id="scrapbook-stat-agua" class="scrap-stat-item">💧 Meta de Agua: Completada</div>
+                    <div id="scrapbook-stat-agua" class="scrap-stat-item">💧 Meta de agua: completada</div>
                     <div id="scrapbook-stat-habitos" class="scrap-stat-item">🐢 Hábitos: 3/3</div>
                 </div>
 
@@ -1477,6 +1478,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=29"></script>
+    <script src="js/storage.js?v=30"></script>
 </body>
 </html>

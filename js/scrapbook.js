@@ -43,7 +43,7 @@ function exportarScrapbook(claveFecha, fechaLegible) {
 
     const vasos = typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
     if (elStatAgua) {
-        elStatAgua.textContent = vasos >= 8 ? `💧 Meta de Agua Cumplida (${vasos}/8 vasos)` : `💧 Agua: ${vasos}/8 vasos`;
+        elStatAgua.textContent = vasos >= 8 ? `💧 Meta de agua cumplida (${vasos}/8 vasos)` : `💧 Agua: ${vasos}/8 vasos`;
     }
 
     let habsProg = 0;

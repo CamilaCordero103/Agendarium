@@ -73,7 +73,7 @@ function renderizarNotas() {
         vacio.classList.add('texto-vacio');
         vacio.style.gridColumn = '1/-1';
         vacio.textContent = filtroNotaActual === 'todas'
-            ? 'Aún no tienes notas. Crea la primera con "+ Nueva Nota".'
+            ? 'Aún no tienes notas. Crea la primera con "+ Nueva nota".'
             : `Sin notas con la etiqueta "${filtroNotaActual}"`;
         contenedor.appendChild(vacio);
         return;
