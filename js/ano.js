@@ -116,7 +116,7 @@ function renderizarVistaAno() {
                 
                 celda.style.backgroundColor = estilo.bg;
                 celda.style.color = estilo.color;
-                celda.classList.add('u-negrita');
+                celda.classList.add('u-negrita', 'con-evento');
             }
 
             const feriado = Feriados.nombre(claveFecha);

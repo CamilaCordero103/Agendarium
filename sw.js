@@ -10,7 +10,7 @@
 //   y la actualiza en segundo plano.
 // - El clima (Open-Meteo) nunca se guarda aquí: la app maneja su propio caché.
 
-const NUMERO = '27'; // el mismo de index.html y js/storage.js
+const NUMERO = '28'; // el mismo de index.html y js/storage.js
 const VERSION = `agendarium-v${NUMERO}`;
 const ARCHIVOS_APP = [
     './',
@@ -53,7 +53,6 @@ const ARCHIVOS_APP = [
     './js/recordatorios.js',
     './js/cuidados.js',
     './js/guia.js',
-    './js/unificar.js',
     './js/tema.js',
     './js/clima.js',
     './js/extras.js',

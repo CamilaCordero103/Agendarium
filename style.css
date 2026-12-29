@@ -3756,16 +3756,22 @@ body.modo-oscuro .btn-flujo.activo:not(.flujo-nada) { background: #5a2f3d; color
 
 .gota-semana { margin-left: auto; margin-right: 6px; }
 .gota-semana.previsto { color: #e1557a; font-weight: 900; font-size: 1.1rem; }
-.mini-dia-celda.dia-periodo { box-shadow: inset 0 -3px 0 #f19bb2; }
-.mini-dia-celda.periodo-previsto { box-shadow: inset 0 -2px 0 rgba(241, 155, 178, 0.45); }
 
 /* 🪁 Feriados */
 .linea-feriado { font-size: 0.85rem; font-weight: 700; color: var(--acento-texto); margin: 2px 0 8px; }
 .etiqueta-feriado { font-size: 11px; font-weight: 700; color: var(--acento-texto); }
 .cuadro-dia .etiqueta-feriado { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .item-semana-tag.etiqueta-feriado { background: transparent; border-style: dashed; border-color: var(--acento); }
-.cuadro-dia.dia-feriado .num-dia-mes, .mini-dia-celda.dia-feriado { color: var(--acento-texto); font-weight: 800; }
-.mini-dia-celda.dia-feriado { text-decoration: underline dotted; text-underline-offset: 2px; }
+.cuadro-dia.dia-feriado .num-dia-mes { color: var(--acento-texto); font-weight: 800; }
+/* En el Año se pinta el día completo. Si hay un evento, manda su color y queda una rayita abajo */
+.mini-dia-celda.dia-feriado, body.modo-oscuro .mini-dia-celda.dia-feriado { background: #94afe6; color: #1e293b; font-weight: 800; }
+.mini-dia-celda.periodo-previsto:not(.con-evento, .dia-feriado) { background: #fdeaf0; color: #9b2c4a; }
+.mini-dia-celda.periodo-previsto:not(.con-evento, .dia-feriado, .es-hoy-mini) { outline: 1px dashed #f19bb2; outline-offset: -1px; }
+body.modo-oscuro .mini-dia-celda.periodo-previsto:not(.con-evento, .dia-feriado) { background: #4a303a; color: #fbd0dc; }
+.mini-dia-celda.dia-periodo, body.modo-oscuro .mini-dia-celda.dia-periodo { background: #f9b4c8; color: #7a1f3d; font-weight: 800; }
+.mini-dia-celda.con-evento.dia-feriado { box-shadow: inset 0 -3px 0 #94afe6; }
+.mini-dia-celda.con-evento.dia-periodo, .mini-dia-celda.dia-feriado.dia-periodo { box-shadow: inset 0 -3px 0 #e1557a; }
+.mini-dia-celda.dia-feriado.dia-periodo, body.modo-oscuro .mini-dia-celda.dia-feriado.dia-periodo { background: #94afe6; color: #1e293b; }
 @media (max-width: 600px) {
     /* En los cuadritos del mes no cabe el nombre (se ve al tocar el día) ni la gota junto a la luna */
     .cuadro-dia .nombre-feriado { display: none; }
@@ -3773,14 +3779,6 @@ body.modo-oscuro .btn-flujo.activo:not(.flujo-nada) { background: #5a2f3d; color
     .cuadro-dia .gota-ciclo { position: absolute; right: 6px; bottom: 7px; }
     .linea-feriado { margin-top: 10px; }
 }
-
-/* 🌙 Orden por única vez */
-.titulo-lista-unificar { margin-top: 14px; }
-.lista-unificar { list-style: none; max-height: 26vh; overflow-y: auto; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
-.lista-unificar label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 10px; border-radius: 10px; background: var(--superficie-2); cursor: pointer; overflow-wrap: anywhere; }
-.lista-unificar input { accent-color: var(--acento); width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; }
-.modal-unificar .acciones-dialogo { margin-top: 14px; }
-.modal-unificar button:disabled { opacity: 0.5; cursor: default; }
 
 /* 🌅 Rutinas */
 /* Una junto a la otra, también en el celular; si hay una sola, ocupa todo el ancho */
