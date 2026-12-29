@@ -398,7 +398,7 @@
     function actualizarBoton() {
         const config = leerConfig();
         const permitido = !('Notification' in window) || Notification.permission === 'granted';
-        btn.textContent = config.activo ? (permitido ? '🔔 Avisos' : '🔔 Avisos (solo en la app)') : '🔕 Avisos';
+        ponerTextoBoton(btn, config.activo ? '🔔' : '🔕', config.activo && !permitido ? 'Avisos (solo en la app)' : 'Avisos', 'Avisos');
         check.checked = config.activo;
         selectMin.value = String(config.minutos);
     }

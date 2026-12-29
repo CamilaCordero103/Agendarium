@@ -204,7 +204,13 @@ function cargarVistaHoy() {
     const datos = Almacen.leerJSON(claveHoy) || {};
 
     const hoyLuna = document.getElementById('hoy-fase-lunar');
-    if (hoyLuna) hoyLuna.textContent = obtenerInfoLuna(new Date());
+    if (hoyLuna) {
+        const luna = obtenerInfoLuna(new Date());
+        const [icono, ...fase] = luna.split(' ');
+        ponerTextoBoton(hoyLuna, icono, fase.join(' '), 'Luna');
+        // En el celular solo cabe "Luna": al tocarla se lee la fase completa.
+        hoyLuna.onclick = () => mostrarToast(`Hoy la luna está en ${fase.join(' ').toLowerCase()} ${icono}`, 3500);
+    }
 
     // Ánimos, stickers y cierre del día (dia-cozy.js).
     if (typeof dibujarAnimosHoy === 'function') {

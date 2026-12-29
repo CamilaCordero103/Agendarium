@@ -439,7 +439,71 @@
         dibujarBroteEnPanel();
         actualizarSaludo();
         modal.classList.remove('oculto');
+        modal.querySelectorAll('.seccion-mi-espacio').forEach(s => s.classList.remove('abierta'));
+        // El brote y el saludo del menú llevan directo a su parte.
+        const directo = { 'btn-brote': 'texto-brote', 'btn-saludo': 'input-nombre-mi-espacio' }[this && this.id];
+        if (directo) $(directo).closest('.seccion-mi-espacio').classList.add('abierta');
+        // Otros módulos agregan su sección con el mismo toque: se espera a que terminen.
+        setTimeout(() => {
+            prepararSecciones();
+            const abierta = modal.querySelector('.seccion-mi-espacio.abierta');
+            if (abierta) abierta.scrollIntoView({ block: 'nearest' });
+        }, 0);
     }
+
+    // ---------- Secciones plegables: el título abre y cierra, y al lado se ve cómo está ----------
+    function resumenDeSeccion(seccion) {
+        const tiene = id => seccion.querySelector('#' + id);
+        const siNo = id => ($(id).checked ? 'Sí' : 'No');
+        if (tiene('input-nombre-mi-espacio')) return config.nombre || '';
+        if (tiene('opciones-modulos')) {
+            const apagadas = seccion.querySelectorAll('#opciones-modulos .opcion-modulo:not(.activa)').length;
+            return apagadas ? `${apagadas} apagada${apagadas === 1 ? '' : 's'}` : 'Todo';
+        }
+        if (tiene('chk-recordatorios')) {
+            const fechas = seccion.querySelectorAll('.fila-fecha-anual').length;
+            return !$('chk-recordatorios').checked ? 'No' : fechas ? `${fechas} fecha${fechas === 1 ? '' : 's'}` : 'Sí';
+        }
+        if (tiene('chk-estaciones')) return siNo('chk-estaciones');
+        if (tiene('opciones-mascota')) {
+            const elegida = seccion.querySelector('.opcion-mascota.activa');
+            const nombre = $('input-nombre-mascota');
+            return elegida && !nombre.disabled ? `${elegida.textContent} ${nombre.value || nombre.placeholder}` : 'Sin mascota';
+        }
+        if (tiene('chk-ciclo')) return siNo('chk-ciclo');
+        if (tiene('chk-feriados')) return siNo('chk-feriados');
+        if (tiene('chk-sonidos')) return siNo('chk-sonidos');
+        return '';
+    }
+
+    function prepararSecciones() {
+        modal.querySelectorAll('.seccion-mi-espacio').forEach(seccion => {
+            const h4 = seccion.querySelector('h4');
+            h4.setAttribute('role', 'button');
+            h4.tabIndex = 0;
+            h4.setAttribute('aria-expanded', seccion.classList.contains('abierta') ? 'true' : 'false');
+            let resumen = h4.querySelector('.resumen-seccion');
+            if (!resumen) {
+                resumen = document.createElement('span');
+                resumen.className = 'resumen-seccion';
+                h4.appendChild(resumen);
+            }
+            resumen.textContent = resumenDeSeccion(seccion);
+        });
+    }
+
+    function alternarSeccion(e) {
+        const h4 = e.target.closest('.seccion-mi-espacio > h4');
+        if (!h4) return;
+        if (e.type === 'keydown') {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+        }
+        h4.parentElement.classList.toggle('abierta');
+        prepararSecciones();
+    }
+    modal.addEventListener('click', alternarSeccion);
+    modal.addEventListener('keydown', alternarSeccion);
 
     function actualizarOpcionAutomatica() {
         const nombres = { verano: '☀️ verano', otono: '🍂 otoño', invierno: '❄️ invierno', primavera: '🌸 primavera', navidad: '🎄 Navidad' };

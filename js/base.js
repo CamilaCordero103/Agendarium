@@ -251,6 +251,15 @@ function sanitizarHTML(html) {
     return raiz.innerHTML;
 }
 
+// Botón con ícono y dos textos: el completo y uno corto para la fila compacta del celular.
+function ponerTextoBoton(boton, icono, texto, corto) {
+    const parte = (clase, t) => { const s = document.createElement('span'); s.className = clase; s.textContent = t; return s; };
+    const i = parte('icono-badge', icono);
+    i.setAttribute('aria-hidden', 'true');
+    boton.replaceChildren(i, ' ', parte('texto-badge', texto), parte('texto-badge-corto', corto));
+    boton.setAttribute('aria-label', texto);
+}
+
 function mostrarPestana(destino) {
     // Una sección apagada en 🧩 Mi espacio no se abre (ni desde la búsqueda ni desde la guía).
     if (!seccionDisponible(destino)) return;

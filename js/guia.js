@@ -25,7 +25,7 @@
                 '🌬️ <b>Calma</b> (arriba) te acompaña un minuto a respirar con un círculo que crece y se achica.',
                 '¿Mucho en pantalla? Toca el <b>título</b> de una tarjeta para plegarla o abrirla: queda así en este dispositivo. En <b>⚙️ Personalizar</b> puedes ocultarlas del todo y cambiar el orden.',
                 'Hoy te muestra tus eventos y tareas. Para agregar un <b>evento</b>, toca el día en 🗓️ Mes; las <b>tareas</b> se crean en ☑️ Tareas.',
-                '<b>Personalizar</b> (arriba) elige qué tarjetas ver y en qué orden. <b>Avisos</b> te recuerda eventos y tareas con hora.'
+                '<b>Personalizar</b> (arriba; en el celular dice <b>Ajustar</b>) elige qué tarjetas ver y en qué orden. <b>Avisos</b> te recuerda eventos y tareas con hora.'
             ]
         },
         {
@@ -43,7 +43,7 @@
             ]
         },
         {
-            icono: '🌱', titulo: 'Tu brote', abrir: 'btn-mi-espacio', items: [
+            icono: '🌱', titulo: 'Tu brote', abrir: 'btn-brote', items: [
                 'Cada día sumas hasta 4 cuidados: 💧 tu meta de agua, 🐢 un hábito o rutina, ☑️ una tarea y 💭 tu ánimo o diario.',
                 'Con suficientes cuidados tu brote crece hasta florecer. Nunca se marchita: solo vuelve a brotar al empezar la semana (o el mes).',
                 'En <b>Mi espacio</b> eliges si brota cada semana o cada mes, y qué flor o cactus te sale al final 🌵🌸.'
@@ -95,15 +95,17 @@
         },
         {
             icono: '🔍', titulo: 'Buscar', abrir: 'btn-buscar', items: [
-                'Busca en todo: tareas, notas, diario, cartas, gastos… Da lo mismo si escribes con o sin tildes.',
+                'Está arriba del menú (en el celular, la 🔍 junto al saludo). Busca en todo: tareas, notas, diario, cartas, gastos… Da lo mismo si escribes con o sin tildes.',
+                'También encuentra <b>funciones</b>: escribe «feriados», «colores» o «stickers» y te lleva directo.',
                 'Atajo en el computador: <b>Ctrl + K</b> o la tecla <b>/</b>.'
             ]
         },
         {
             icono: '⚙️', titulo: 'Mi espacio', abrir: 'btn-mi-espacio', items: [
+                'Toca el título de cada parte para abrirla o cerrarla.',
                 '🧩 <b>¿Qué quieres usar?</b> Apaga las secciones que no necesites (billetera, cuadernos…) y desaparecen del menú. Tus datos no se borran.',
                 'Tu nombre, tu cumpleaños, tu color favorito, los sonidos y la <b>decoración de temporada</b> (🎄 en diciembre, 🍂 en otoño…), que puedes apagar.',
-                'Elige una <b>mascota</b> 🐾 que te acompañe, mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.',
+                'Elige una <b>mascota</b> 🐾 que te acompañe (tócala varias veces: también da tips 💡), mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.',
                 '🪁 Los <b>feriados de Chile</b> aparecen solos en Hoy, Semana, Mes y Año. Si no los quieres, apágalos aquí.'
             ]
         },

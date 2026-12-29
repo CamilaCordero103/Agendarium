@@ -3417,10 +3417,52 @@ body.modo-oscuro .item-cuadernos-hoy.seleccionada { background: var(--acento-sua
     .app-layout.sidebar-mini .btn-saludo { display: block; }
 }
 
+/* Botones de arriba de Hoy: en el celular, una sola fila con el ícono sobre su nombre */
+.texto-badge-corto { display: none; }
+@media (max-width: 768px) {
+    .badges-hoy-flex { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    .badges-hoy-flex .badge-fase-lunar {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        width: 100%; min-height: 48px; padding: 5px 2px; border-radius: 14px; font-size: 11px; line-height: 1.2; box-sizing: border-box;
+    }
+    .badges-hoy-flex .icono-badge { font-size: 17px; }
+    .badges-hoy-flex .texto-badge { display: none; }
+    .badges-hoy-flex .texto-badge-corto { display: block; white-space: nowrap; }
+}
+
+/* 🔍 Buscar: siempre a la vista, debajo del saludo */
+.btn-buscar-menu {
+    display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px; box-sizing: border-box; cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--texto-suave); text-align: left;
+    background: var(--superficie); border: 1px solid var(--borde-suave); border-radius: 999px; transition: border-color 0.2s;
+}
+.btn-buscar-menu:hover { border-color: var(--acento); color: var(--acento-texto); }
+.btn-buscar-menu kbd { margin-left: auto; font: inherit; font-size: 10.5px; opacity: 0.7; white-space: nowrap; }
+.btn-buscar-menu { flex-shrink: 0; }
+.app-layout.sidebar-mini .btn-buscar-menu { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.app-layout.sidebar-mini .btn-buscar-menu > :not(:first-child) { display: none; }
+@media (max-width: 768px) {
+    /* En el celular es un botón redondo junto al saludo */
+    .btn-buscar-menu, .app-layout.sidebar-mini .btn-buscar-menu {
+        position: absolute; top: 8px; right: 14px; width: 40px; height: 40px; padding: 0; justify-content: center; z-index: 2;
+    }
+    .btn-buscar-menu > :not(:first-child) { display: none; }
+    .sidebar-brand { padding-right: 48px; box-sizing: border-box; }
+}
+
 /* Panel Mi espacio */
 .contenido-mi-espacio { width: 480px; }
 .seccion-mi-espacio { border-top: 1px dashed var(--borde-suave); padding: 14px 0 6px; display: flex; flex-direction: column; gap: 8px; }
-.seccion-mi-espacio h4 { font-size: 14px; color: var(--acento-texto); }
+.seccion-mi-espacio h4 { font-size: 14px; color: var(--acento-texto); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.seccion-mi-espacio h4::after {
+    content: ''; width: 6px; height: 6px; flex-shrink: 0; margin: 0 6px 0 2px; opacity: 0.55;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.2s;
+}
+.seccion-mi-espacio.abierta h4::after { transform: rotate(45deg); }
+.seccion-mi-espacio:not(.abierta) { padding: 12px 0; }
+.seccion-mi-espacio:not(.abierta) > :not(h4) { display: none; }
+.resumen-seccion { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--texto-suave); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seccion-mi-espacio.abierta .resumen-seccion { visibility: hidden; }
 .etiqueta-color { display: block; font-size: 12px; font-weight: 800; color: var(--texto-oscuro); }
 .etiqueta-color small { font-weight: 600; color: var(--texto-suave); }
 .grupo-color { display: flex; flex-direction: column; gap: 6px; }

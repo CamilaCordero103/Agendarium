@@ -63,7 +63,8 @@
         const min = Math.round(diario.temperature_2m_min[0]);
         const lluvia = diario.precipitation_probability_max ? diario.precipitation_probability_max[0] : null;
 
-        badge.textContent = `${emoji} ${temp}° · ${max}°/${min}°`;
+        ponerTextoBoton(badge, emoji, `${temp}° · ${max}°/${min}°`, `${temp}°`);
+        badge.setAttribute('aria-label', `Clima: ${texto}, ${temp} grados`);
         badge.title = `${texto} en ${config.nombre}`;
 
         detalle.innerHTML = '';
@@ -90,7 +91,7 @@
     async function consultarClima(forzar = false) {
         const config = leerConfig();
         if (!config) {
-            badge.textContent = '🌤️ Ver clima';
+            ponerTextoBoton(badge, '🌤️', 'Ver clima', 'Clima');
             detalle.textContent = 'Elige tu ciudad para ver el clima de hoy.';
             return;
         }
@@ -114,7 +115,7 @@
             mostrarEnBadge(datos, config);
         } catch (err) {
             console.warn('No se pudo obtener el clima:', err);
-            if (!cache) badge.textContent = '🌤️ Sin conexión';
+            if (!cache) ponerTextoBoton(badge, '🌤️', 'Sin conexión', 'Clima');
         }
     }
 

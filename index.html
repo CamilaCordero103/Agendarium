@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=30"></script>
+    <script src="js/tema.js?v=31"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -72,6 +72,10 @@
                 </button>
             </div>
 
+            <button type="button" id="btn-buscar" class="btn-buscar-menu" aria-label="Buscar en todo Agendarium (Ctrl+K)" title="Buscar (Ctrl+K)">
+                <span aria-hidden="true">🔍</span><span class="texto-buscar-menu">Buscar…</span><kbd aria-hidden="true">Ctrl K</kbd>
+            </button>
+
             <nav class="pestanas">
                 <button class="btn-pestana activa" data-destino="inicio" aria-label="Hoy"><span class="icono-pestana" aria-hidden="true">☀️</span><span class="texto-pestana">Hoy</span></button>
                 <button class="btn-pestana" data-destino="semanal" aria-label="Semana"><span class="icono-pestana" aria-hidden="true">📅</span><span class="texto-pestana">Semana</span></button>
@@ -84,7 +88,6 @@
                 <button class="btn-pestana" data-destino="billetera" aria-label="Billetera"><span class="icono-pestana" aria-hidden="true">👛</span><span class="texto-pestana">Billetera</span></button>
                 <button class="btn-pestana" data-destino="despensa" aria-label="Despensa"><span class="icono-pestana" aria-hidden="true">🛒</span><span class="texto-pestana">Despensa</span></button>
                 <button class="btn-pestana" data-destino="rincon" aria-label="Mi rincón"><span class="icono-pestana" aria-hidden="true">🫙</span><span class="texto-pestana">Mi rincón</span></button>
-                <button type="button" id="btn-buscar" class="btn-pestana btn-pestana-especial" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)"><span class="icono-pestana" aria-hidden="true">🔍</span><span class="texto-pestana">Buscar</span></button>
                 <button type="button" id="btn-guia" class="btn-pestana btn-pestana-especial" aria-label="Guía: todo lo que puedes hacer" title="Guía"><span class="icono-pestana" aria-hidden="true">💡</span><span class="texto-pestana">Guía</span></button>
                 <button type="button" id="btn-mi-espacio" class="btn-pestana btn-pestana-especial" aria-label="Mi espacio"><span class="icono-pestana" aria-hidden="true">⚙️</span><span class="texto-pestana">Mi espacio</span></button>
                 <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
@@ -102,7 +105,7 @@
                         <h2 class="titulo-con-fecha">☀️ Hoy<span id="fecha-titulo-hoy" class="fecha-titulo"></span></h2>
                         <div class="badges-hoy-flex">
                             <div class="clima-wrapper">
-                                <button type="button" id="btn-avisos" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Avisos de eventos y tareas con hora">🔕 Avisos</button>
+                                <button type="button" id="btn-avisos" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Avisos de eventos y tareas con hora" aria-label="Avisos"><span class="icono-badge" aria-hidden="true">🔕</span> <span class="texto-badge">Avisos</span><span class="texto-badge-corto">Avisos</span></button>
                                 <div id="panel-avisos" class="panel-clima panel-personalizar oculto" role="dialog" aria-label="Avisos">
                                     <div class="detalle-clima-titulo">🔔 Avisos con hora</div>
                                     <label class="fila-aviso-config">
@@ -125,10 +128,10 @@
                                     <p class="nota-mini">Los avisos llegan mientras Agendarium esté abierta (aunque sea en otra pestaña o minimizada). Se configuran en cada dispositivo.</p>
                                 </div>
                             </div>
-                            <button type="button" id="btn-dia-suave" class="badge-fase-lunar badge-clima" aria-pressed="false" title="Para días difíciles: solo lo esencial">🫶 Día suave</button>
-                            <button type="button" id="btn-calma" class="badge-fase-lunar badge-clima" title="Un minuto para respirar">🌬️ Calma</button>
+                            <button type="button" id="btn-dia-suave" class="badge-fase-lunar badge-clima" aria-pressed="false" title="Para días difíciles: solo lo esencial" aria-label="Día suave"><span class="icono-badge" aria-hidden="true">🫶</span> <span class="texto-badge">Día suave</span><span class="texto-badge-corto">Suave</span></button>
+                            <button type="button" id="btn-calma" class="badge-fase-lunar badge-clima" title="Un minuto para respirar" aria-label="Calma"><span class="icono-badge" aria-hidden="true">🌬️</span> <span class="texto-badge">Calma</span><span class="texto-badge-corto">Calma</span></button>
                             <div class="clima-wrapper">
-                                <button type="button" id="btn-personalizar-hoy" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Elegir qué tarjetas ver y en qué orden">⚙️ Personalizar</button>
+                                <button type="button" id="btn-personalizar-hoy" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" title="Elegir qué tarjetas ver y en qué orden" aria-label="Personalizar Hoy"><span class="icono-badge" aria-hidden="true">⚙️</span> <span class="texto-badge">Personalizar</span><span class="texto-badge-corto">Ajustar</span></button>
                                 <div id="panel-personalizar-hoy" class="panel-clima panel-personalizar oculto" role="dialog" aria-label="Personalizar Hoy">
                                     <div class="detalle-clima-titulo">⚙️ Tu vista de Hoy</div>
                                     <p class="nota-mini u-mt-0">Marca lo que quieres ver y ordénalo con las flechas. Se guarda en este dispositivo.</p>
@@ -136,9 +139,9 @@
                                     <button type="button" id="btn-restablecer-hoy" class="btn-estetico-secundario btn-ancho">↺ Restablecer</button>
                                 </div>
                             </div>
-                            <span id="hoy-fase-lunar" class="badge-fase-lunar">🌕 Cargar luna...</span>
+                            <button type="button" id="hoy-fase-lunar" class="badge-fase-lunar badge-clima"><span class="icono-badge" aria-hidden="true">🌕</span> <span class="texto-badge">Luna</span><span class="texto-badge-corto">Luna</span></button>
                             <div class="clima-wrapper">
-                                <button type="button" id="badge-clima" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false">🌤️ Ver clima</button>
+                                <button type="button" id="badge-clima" class="badge-fase-lunar badge-clima" aria-haspopup="true" aria-expanded="false" aria-label="Ver clima"><span class="icono-badge" aria-hidden="true">🌤️</span> <span class="texto-badge">Ver clima</span><span class="texto-badge-corto">Clima</span></button>
                                 <div id="panel-clima" class="panel-clima oculto" role="dialog" aria-label="Configurar clima">
                                     <div id="detalle-clima" class="detalle-clima"></div>
                                     <label for="input-ciudad-clima" class="label-mini">Ciudad:</label>
@@ -1478,6 +1481,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=30"></script>
+    <script src="js/storage.js?v=31"></script>
 </body>
 </html>

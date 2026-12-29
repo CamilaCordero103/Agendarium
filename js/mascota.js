@@ -260,6 +260,52 @@
     let estado = 'normal';
     let temporizadorBurbuja = null;
     let temporizadorAccion = null;
+    // 💡 Tips de la app. "modulo": solo si esa sección está encendida; "pc": solo con teclado.
+    const TIPS = [
+        { t: '¿Sabías que puedes buscar en todo con Ctrl + K? Yo busqué "comida" 🔍', pc: true },
+        { t: '¿Sabías que la 🔍 también encuentra funciones? Escribe "feriados" o "colores" y te lleva.' },
+        { t: 'Si tocas el título de una tarjeta en Hoy, se pliega. Yo también me pliego para dormir 📦' },
+        { t: 'En ⚙️ Personalizar escondes las tarjetas que no usas y cambias el orden. A mí no me escondas 🥺' },
+        { t: '¿Día difícil? Toca 🫶 Día suave y Hoy te muestra solo lo esencial.' },
+        { t: '¿Respiramos? Toca 🌬️ Calma, arriba en Hoy. Es un minutito.' },
+        { t: 'Puedes marcar varias caritas en un mismo día. Los días tienen capítulos 📖' },
+        { t: 'El té, el café y la sopa también suman agua. ¡Hasta el mate! 🧉' },
+        { t: 'En 📖 Diario puedes pegar hasta 4 stickers por día. ¿Hay uno mío? ✨' },
+        { t: 'Con 📸 Guardar scrapbook tu día se convierte en una imagen bonita.' },
+        { t: 'Los cumpleaños que anotas se repiten solos cada año. Nunca más un "feliz cumple atrasado" 🎂' },
+        { t: 'Si algo de hoy tiene hora, Hoy te muestra arriba qué es lo próximo ⏰' },
+        { t: 'En ⚙️ Mi espacio cambias los colores de Agendarium. Yo combino con todos 🎨' },
+        { t: '¿No usas alguna sección? Apágala en ⚙️ Mi espacio. Tus datos se quedan guardaditos 🧩' },
+        { t: 'Tu brote puede terminar en flor o en cactus: lo eliges en ⚙️ Mi espacio 🌵' },
+        { t: 'Toca el brote del menú para ver cuánto le falta para florecer 🌱' },
+        { t: '¿Ya descargaste una copia de seguridad? Está en 💾. Una galletita de repuesto, pero de datos.' },
+        { t: '¿Una tarea gigante? Toca ＋ Paso y córtala en pedacitos, como el queso 🧀', modulo: 'tareas' },
+        { t: 'Las tareas pueden repetirse solas: lo eliges en ¿Se repite? 🔁', modulo: 'tareas' },
+        { t: 'Ponles etiquetas a tus tareas y filtra tu lista con un toque 🏷️', modulo: 'tareas' },
+        { t: '¿Feriado o vacaciones? Marca 🏖️ en tus hábitos: descansar no corta la racha.', modulo: 'habitos' },
+        { t: 'Cada mes tus hábitos revelan un dibujo sorpresa. O elige uno en 🎨 Elegir ilustración.', modulo: 'habitos' },
+        { t: 'Escríbele una carta a tu yo del futuro en 🫙 Mi rincón. Prometo no leerla 👀', modulo: 'rincon' },
+        { t: 'Guarda momentos lindos en el frasco y saca uno al azar cuando lo necesites 🫙', modulo: 'rincon' },
+        { t: 'Tu lista de compras se manda por WhatsApp con 📤 Compartir. Agrega algo para mí 🛒', modulo: 'despensa' },
+        { t: 'Tus cuadernos se pueden exportar a PDF, Word o texto 📓', modulo: 'cuadernos' },
+        { t: 'Ponle un presupuesto a cada categoría en 👛 Billetera. El de premios para mí, sin límite.', modulo: 'billetera' },
+        { t: 'En 🎯 Año ves tu año pintado con los colores de tus ánimos.', modulo: 'anual' }
+    ];
+    const CLAVE_TIP = 'pref_tip_mascota';
+
+    // Van en orden (partiendo de uno al azar), así se ven todos antes de repetir.
+    function siguienteTip() {
+        const conTeclado = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const sirve = tip => (!tip.pc || conTeclado) && (!tip.modulo || !window.Modulos || Modulos.encendido(tip.modulo));
+        let i = -1;
+        try { i = parseInt(localStorage.getItem(CLAVE_TIP), 10); } catch (e) { /* sin preferencia guardada */ }
+        if (!(i >= 0)) i = Math.floor(Math.random() * TIPS.length);
+        do { i = (i + 1) % TIPS.length; } while (!sirve(TIPS[i]));
+        try { localStorage.setItem(CLAVE_TIP, String(i)); } catch (e) { /* sin preferencia guardada */ }
+        return `💡 ${TIPS[i].t}`;
+    }
+
+    let toquesSinTip = 0;
     let recientes = []; // para no repetir las últimas que dijo
 
     function leer() {
@@ -403,7 +449,11 @@
             cuerpo.classList.add('mimos');
             setTimeout(() => cuerpo.classList.remove('mimos'), 700);
         }
-        decir(mensaje());
+        // Más o menos cada cuatro toques da un tip (dormida o extrañándote, no).
+        toquesSinTip++;
+        const daTip = estado !== 'durmiendo' && estado !== 'triste' && toquesSinTip > 1 && (toquesSinTip >= 5 || Math.random() < 0.3);
+        if (daTip) { toquesSinTip = 0; decir(siguienteTip(), 8000); }
+        else decir(mensaje());
     });
 
     // ---------- Reacciones a lo que haces ----------
