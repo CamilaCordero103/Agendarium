@@ -101,7 +101,8 @@
             icono: '⚙️', titulo: 'Mi espacio', abrir: 'btn-mi-espacio', items: [
                 '🧩 <b>¿Qué quieres usar?</b> Apaga las secciones que no necesites (billetera, cuadernos…) y desaparecen del menú. Tus datos no se borran.',
                 'Tu nombre, tu cumpleaños, tu color favorito, los sonidos y la <b>decoración de temporada</b> (🎄 en diciembre, 🍂 en otoño…), que puedes apagar.',
-                'Elige una <b>mascota</b> 🐾 que te acompañe, mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.'
+                'Elige una <b>mascota</b> 🐾 que te acompañe, mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.',
+                '🪁 Los <b>feriados de Chile</b> aparecen solos en Hoy, Semana, Mes y Año. Si no los quieres, apágalos aquí.'
             ]
         },
         {

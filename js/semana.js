@@ -123,12 +123,29 @@ function renderizarVistaSemana() {
         const header = document.createElement('div');
         header.classList.add('cabecera-col-dia');
         header.innerHTML = `<span class="nombre-dia-semana">${nombresDias[i]}</span><span class="num-dia-semana">${diaColumna.getDate()}</span>`;
+        const estadoCiclo = window.Ciclo ? Ciclo.estadoDia(claveFecha) : null;
+        if (estadoCiclo) {
+            const gota = document.createElement('span');
+            gota.className = `gota-ciclo gota-semana ${estadoCiclo}`;
+            gota.setAttribute('data-tooltip', estadoCiclo === 'periodo' ? 'Período' : 'Período estimado');
+            gota.textContent = estadoCiclo === 'periodo' ? '🩸' : '·';
+            header.lastElementChild.before(gota);
+        }
         col.appendChild(header);
 
         const ulContenido = document.createElement('ul');
         ulContenido.classList.add('lista-items-semana');
 
         let tieneItems = false;
+
+        const feriado = Feriados.nombre(claveFecha);
+        if (feriado && (filtroSemanaActual === "todos" || filtroSemanaActual === "eventos")) {
+            const li = document.createElement('li');
+            li.className = 'item-semana-tag etiqueta-feriado';
+            li.textContent = `${Feriados.ICONO} ${feriado}`;
+            ulContenido.appendChild(li);
+            tieneItems = true;
+        }
 
         if (filtroSemanaActual === "todos" || filtroSemanaActual === "eventos") {
             if (datosDia.eventos && datosDia.eventos.length > 0) {

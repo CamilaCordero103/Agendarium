@@ -33,16 +33,18 @@
         const conPeriodo = new Set(dias);
         const inicios = [];
         const largos = [];
-        dias.forEach(k => {
-            const ayer = new Date(fechaDeClave(k));
-            ayer.setDate(ayer.getDate() - 1);
-            if (!conPeriodo.has(claveDeFecha(ayer))) inicios.push(k);
+        // Si entre dos días anotados pasan 7 o menos, es el mismo período: así, olvidar marcar
+        // un día al medio no se toma como un período nuevo.
+        const separacion = (a, b) => Math.round((fechaDeClave(b) - fechaDeClave(a)) / 86400000);
+        dias.forEach((k, i) => {
+            if (i > 0 && separacion(dias[i - 1], k) <= 7) return;
+            inicios.push(k);
         });
-        inicios.forEach(inicio => {
-            let n = 0;
-            const d = fechaDeClave(inicio);
-            while (conPeriodo.has(claveDeFecha(d))) { n++; d.setDate(d.getDate() + 1); }
-            largos.push(n);
+        inicios.forEach((inicio, i) => {
+            const ultimo = dias.filter(k => k >= inicio && (!inicios[i + 1] || k < inicios[i + 1])).pop();
+            const n = separacion(inicio, ultimo) + 1;
+            // Con un solo día anotado no se sabe cuánto duró: no cuenta para el promedio.
+            if (n > 1) largos.push(n);
         });
         const diferencias = [];
         for (let i = 1; i < inicios.length; i++) {
@@ -151,8 +153,10 @@
         dibujarModal();
     }
 
+    // Al arrancar, las vistas se dibujaron antes de cargar este archivo.
     window.Ciclo = {
         activo, estadoDia, dibujarModal,
         info: () => ({ ...calcular(), conPeriodo: undefined })
     };
+    if (activo()) { renderizarCalendario(); renderizarVistaSemana(); renderizarVistaAno(); }
 })();

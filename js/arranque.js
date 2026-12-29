@@ -80,6 +80,7 @@ function actualizarFechaTituloHoy() {
     const hoy = new Date();
     const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     el.textContent = `, ${dias[hoy.getDay()]} ${hoy.getDate()} de ${NOMBRES_MESES[hoy.getMonth()].toLowerCase()}`;
+    Feriados.dibujarLinea();
 }
 actualizarFechaTituloHoy();
 function revisarCambioDeDia() {

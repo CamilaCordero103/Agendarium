@@ -433,6 +433,7 @@
         $('select-estacion').value = config.estacion;
         $('chk-sonidos').checked = Sonidos.activos();
         $('chk-ciclo').checked = !!config.ciclo;
+        $('chk-feriados').checked = config.feriados !== false;
         actualizarOpcionAutomatica();
         dibujarMuestras();
         dibujarBroteEnPanel();
@@ -492,8 +493,14 @@
     $('chk-ciclo').addEventListener('change', (e) => {
         config.ciclo = e.target.checked;
         guardar();
-        if (typeof renderizarCalendario === 'function') renderizarCalendario();
+        refrescarVistasDia();
         mostrarToast(e.target.checked ? '🌙 Listo. Registra tu período en la ventana de cada día.' : 'Seguimiento del ciclo desactivado');
+    });
+    $('chk-feriados').addEventListener('change', (e) => {
+        config.feriados = e.target.checked;
+        guardar();
+        refrescarVistasDia();
+        Feriados.dibujarLinea();
     });
     $('chk-sonidos').addEventListener('change', (e) => {
         Sonidos.activar(e.target.checked);
@@ -515,6 +522,7 @@
         config = cargar();
         aplicarColores();
         actualizarSaludo();
+        Feriados.dibujarLinea();
         firmaFondo = '';
         dibujarFondoVivo();
         etapaMostrada = null;

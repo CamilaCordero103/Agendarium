@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=27">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=26"></script>
+    <script src="js/tema.js?v=27"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -152,6 +152,7 @@
                             </div>
                         </div>
                     </div>
+                    <p id="linea-feriado" class="linea-feriado oculto"></p>
                     <div class="caja-frase">
                         <p id="frase-motivacional" class="frase-motivacional"></p>
                     </div>
@@ -1250,6 +1251,11 @@
             </section>
 
             <section class="seccion-mi-espacio">
+                <h4>🪁 Feriados</h4>
+                <label class="fila-interruptor"><input type="checkbox" id="chk-feriados"> Mostrar los feriados de Chile</label>
+            </section>
+
+            <section class="seccion-mi-espacio">
                 <h4>🔊 Sonidos</h4>
                 <div class="fila-entre u-gap-8">
                     <label class="fila-interruptor"><input type="checkbox" id="chk-sonidos"> Un "pop" suave al completar algo</label>
@@ -1267,6 +1273,7 @@
                 <button type="button" id="btn-scrapbook-modal" class="btn-estetico-secundario btn-compacto">📸 Guardar Scrapbook</button>
             </div>
             <span id="modal-fase-lunar" class="badge-fase-lunar u-inline-flex u-mb-8 u-mt-4"></span>
+            <span id="modal-feriado" class="badge-fase-lunar u-inline-flex u-mb-8 u-mt-4 oculto"></span>
             <div id="modal-bienestar" class="modal-bienestar"></div>
 
             <div class="campo">
@@ -1516,6 +1523,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=26"></script>
+    <script src="js/storage.js?v=27"></script>
 </body>
 </html>

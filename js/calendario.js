@@ -439,6 +439,19 @@ function renderizarCalendario() {
             ladoDerecho.prepend(gota);
         }
 
+        const feriado = Feriados.nombre(claveFecha);
+        if (feriado) {
+            cuadro.classList.add('dia-feriado');
+            const etiq = document.createElement('div');
+            etiq.className = 'etiqueta-feriado';
+            etiq.title = feriado;
+            const nombreFeriado = document.createElement('span');
+            nombreFeriado.className = 'nombre-feriado';
+            nombreFeriado.textContent = ` ${feriado}`;
+            etiq.append(Feriados.ICONO, nombreFeriado);
+            cuadro.appendChild(etiq);
+        }
+
         if (datos.eventos && datos.eventos.length > 0) {
             datos.eventos.forEach(ev => {
                 const estilo = buscarEstiloCategoria(ev.tipo);
@@ -485,6 +498,13 @@ function abrirModalDia(clave, dia, mesNombre) {
                 const modalLuna = document.getElementById('modal-fase-lunar');
                 if (modalLuna) modalLuna.textContent = obtenerInfoLuna(fechaObj);
             }
+        }
+
+        const modalFeriado = document.getElementById('modal-feriado');
+        if (modalFeriado) {
+            const feriado = Feriados.nombre(clave);
+            modalFeriado.textContent = feriado ? `${Feriados.ICONO} ${feriado}` : '';
+            modalFeriado.classList.toggle('oculto', !feriado);
         }
 
         const datos = Almacen.leerJSON(clave) || {};

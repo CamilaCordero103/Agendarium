@@ -119,6 +119,17 @@ function renderizarVistaAno() {
                 celda.classList.add('u-negrita');
             }
 
+            const feriado = Feriados.nombre(claveFecha);
+            if (feriado) {
+                celda.classList.add('dia-feriado');
+                celda.title = feriado;
+            }
+            const estadoCiclo = window.Ciclo ? Ciclo.estadoDia(claveFecha) : null;
+            if (estadoCiclo) {
+                celda.classList.add(estadoCiclo === 'periodo' ? 'dia-periodo' : 'periodo-previsto');
+                celda.title = [feriado, estadoCiclo === 'periodo' ? 'Período' : 'Período estimado'].filter(Boolean).join(' · ');
+            }
+
             if (d === hoyReal.getDate() && m === hoyReal.getMonth() && anoSeleccionado === hoyReal.getFullYear()) {
                 celda.classList.add('es-hoy-mini');
             }

@@ -378,7 +378,8 @@ function recuerdosDeHoy() {
         const animos = animosDelDia(datos).map(x => x.a);
         const stickers = stickersDelDia(datos);
         const momento = frasco.find(m => m.fecha === clave);
-        const eventos = Array.isArray(datos.eventos) ? datos.eventos.map(ev => typeof ev === 'string' ? ev : ev.texto).filter(Boolean) : [];
+        // Un feriado escrito a mano no es un recuerdo.
+        const eventos = Array.isArray(datos.eventos) ? datos.eventos.filter(ev => ev && !Feriados.esEventoDeFeriado(ev, clave)).map(ev => typeof ev === 'string' ? ev : ev.texto).filter(Boolean) : [];
         const notas = typeof notasCuadernoDelDia === 'function' ? notasCuadernoDelDia(clave).map(n => n.titulo).filter(Boolean) : [];
         const texto = (datos.resumen || '').trim()
             || (momento && `🫙 ${momento.texto}`)
