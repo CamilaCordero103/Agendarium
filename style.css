@@ -555,18 +555,6 @@ h2, h3 { letter-spacing: -0.2px; }
     line-height: 1.4;
 }
 
-.sub-campos-resumen {
-    display: flex;
-    gap: 12px;
-}
-
-.campo-mitad {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
 .cabecera-habitos-hoy {
     display: flex;
     justify-content: space-between;
@@ -2525,7 +2513,6 @@ body.modo-oscuro .pill-tag-nota { background: rgba(255, 255, 255, 0.8); color: #
     .layout-habitos-hoy-split { flex-direction: column; align-items: stretch; }
     .col-habitos-hoy-pixel { width: 100%; min-width: 100%; box-sizing: border-box; }
     .grid-comidas-cuatro { grid-template-columns: 1fr; }
-    .sub-campos-resumen { flex-direction: column; gap: 10px; }
 
     .fila-superiores-semana { grid-template-columns: 1fr; }
     .barra-filtros-semana { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -3077,8 +3064,14 @@ body.modo-oscuro .badge-racha.mejor { background: #4a3b12; color: #fde68a; }
    ========================================================= */
 .flex-hoy-contenedor.hoy-personalizable {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+}
+@media (min-width: 1051px) {
+    .flex-hoy-contenedor.hoy-personalizable { row-gap: 0; grid-auto-rows: 1px; }
+    .hoy-personalizable .bebidas-agua .botones-bebidas { flex-basis: 100%; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .hoy-personalizable .botones-bebidas button { padding-left: 2px; padding-right: 2px; }
+    .hoy-personalizable [data-tarjeta] { align-self: start; grid-row: span var(--filas, 200); }
 }
 .hoy-personalizable .fila-cuadros-superiores { display: contents; }
 .hoy-personalizable > .tarjeta-hoy, .hoy-personalizable .fila-cuadros-superiores > .tarjeta-hoy { min-width: 0; }
@@ -3780,6 +3773,46 @@ body.modo-oscuro .mini-dia-celda.periodo-previsto:not(.con-evento, .dia-feriado)
     .linea-feriado { margin-top: 10px; }
 }
 
+/* Tarjetas plegables de Hoy: el título abre y cierra */
+.btn-plegar {
+    width: 100%; padding: 0 8px 0 0; border: none; background: none;
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.btn-plegar::after {
+    content: ''; display: inline-block; vertical-align: middle; width: 6px; height: 6px; margin: -4px 4px 0 9px; opacity: 0.55;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s;
+}
+.btn-plegar:hover::after { opacity: 1; }
+.tarjeta-hoy.plegada { padding-top: 11px; padding-bottom: 11px; }
+.tarjeta-hoy.plegada .btn-plegar::after { transform: rotate(-45deg); margin-top: 0; }
+.tarjeta-hoy.plegada > :not(:first-child) { display: none !important; }
+.tarjeta-hoy.plegada > :first-child { margin: 0; }
+.tarjeta-hoy.plegada > :first-child > :not(h3, .badge-progreso, .btn-plegar) { display: none !important; }
+
+/* Secciones que se abren con un toque */
+.detalles-suaves > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--acento-texto); }
+
+/* Enfoque de la semana y Metas del año sin escribir */
+.tarjeta-vacia .cabecera-tarjeta-semana { margin-bottom: 0; }
+.tarjeta-vacia .contenedor-reemplazo-organico { display: none; }
+.tarjeta-vacia { padding-top: 11px; padding-bottom: 11px; }
+
+.resumen-dia-semana { display: flex; flex-wrap: wrap; gap: 2px 7px; font-size: 11px; color: var(--texto-suave); font-weight: 700; }
+
+/* Vasito y reloj al centro */
+.layout-hidratacion-flex, .layout-pomodoro-flex { justify-content: center; }
+.col-controles-agua, .col-controles-pomo { flex: 0 1 auto; align-items: center; }
+.fila-iconos-vasos, .bebidas-agua, .bebidas-de-hoy, .botones-agua-flex, .botones-pomo-flex { justify-content: center; }
+.bebidas-agua .botones-bebidas { flex: 0 1 460px; }
+
+.pill-bienestar-mes.perfecto { background: none; box-shadow: none; padding: 0; font-size: 12px; }
+@media (max-width: 600px) {
+    .fila-iconos-vasos { max-width: 130px; } /* 4 y 4 */
+    /* En el celular el % no cabe: queda un puntito del color del día */
+    .cuadro-dia { position: relative; }
+    .pill-bienestar-mes:not(.perfecto) { position: absolute; bottom: 5px; left: 5px; width: 9px; height: 9px; min-width: 0; padding: 0; border-radius: 50%; font-size: 0; }
+}
+
 /* 🌅 Rutinas */
 /* Una junto a la otra, también en el celular; si hay una sola, ocupa todo el ancho */
 .rutinas-hoy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
@@ -4123,7 +4156,30 @@ body.modo-oscuro .recordatorio-hoy.es-hoy { background: linear-gradient(135deg, 
 .tarjeta-tarea > .pasos-tarea { order: 10; flex-basis: 100%; padding-left: 28px; box-sizing: border-box; margin-top: 6px; }
 @media (max-width: 768px) { .tarjeta-tarea > .pasos-tarea { padding-left: 4px; } }
 
+/* 🏷️ Etiquetas de tareas */
+.barra-etiquetas { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 14px 0; }
+.barra-etiquetas > .btn-pill-mini { flex-shrink: 0; margin-left: auto; }
+.filtro-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn-filtro-etiqueta, .chip-etiqueta-editar {
+    font: inherit; font-size: 12px; font-weight: 700; color: var(--texto-suave);
+    background: var(--superficie-2); border: 1px solid var(--borde-suave); border-radius: 999px; padding: 5px 12px;
+}
+.btn-filtro-etiqueta { cursor: pointer; }
+.btn-filtro-etiqueta.activo { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-texto); }
+.chip-etiqueta-editar button { border: none; background: none; color: inherit; font-size: 15px; line-height: 1; padding: 2px 0 2px 8px; cursor: pointer; }
+.editor-etiquetas { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 12px; border: 1px dashed var(--borde-suave); border-radius: 14px; }
+.editor-etiquetas.oculto { display: none; }
+.chips-tarea { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.chip-etiqueta {
+    font: inherit; font-size: 11.5px; font-weight: 800; color: var(--acento-texto); cursor: pointer; max-width: 100%;
+    background: var(--acento-suave); border: 1px solid var(--borde-suave); border-radius: 999px; padding: 1px 6px;
+}
+.chip-etiqueta.vacia { background: none; border-style: dashed; color: var(--texto-suave); font-weight: 600; }
+.chip-etiqueta option { background: var(--superficie); color: var(--texto-oscuro); }
+.chip-etiqueta-mini { display: inline-block; margin-left: 6px; padding: 0 7px; font-size: 10.5px; font-weight: 700; border-radius: 999px; background: var(--acento-suave); color: var(--acento-texto); }
+
 /* 😴 Sueño */
+.detalles-sueno > summary { font-size: 12px; color: var(--texto-suave); }
 .fila-sueno { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
 .campo-sueno { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--texto-suave); min-width: 0; }
 .campo-sueno input { width: 100%; box-sizing: border-box; min-width: 0; }
@@ -4200,7 +4256,6 @@ body.modo-oscuro .btn-dia-libre.activo { background: #4a4028; border-color: #6b5
 }
 
 /* 💧 Bebidas con nombre: en el celular van a todo el ancho, en dos filas */
-.bebidas-agua .botones-bebidas { flex: 1 1 260px; }
 @media (max-width: 480px) {
     .bebidas-agua .botones-bebidas { flex-basis: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

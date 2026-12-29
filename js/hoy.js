@@ -9,11 +9,6 @@ function obtenerClaveHoy() {
     return claveDeFecha(hoy);
 }
 
-conectarFormularioHabito('btn-crear-habito', {
-    input: document.getElementById('input-nuevo-habito'),
-    selectorDias: '.chk-dia-hoy'
-});
-
 function renderizarHabitosHoy() {
     const contenedor = document.getElementById('contenedor-habitos-hoy');
     const badgeTexto = document.getElementById('progreso-habitos-texto');
@@ -23,7 +18,7 @@ function renderizarHabitosHoy() {
     const claveHoy = obtenerClaveHoy();
 
     if (listaHabitos.length === 0) {
-        contenedor.innerHTML = "<span class='texto-vacio-mini'>No has creado hábitos aún. ¡Agrega el primero arriba!</span>";
+        contenedor.innerHTML = "<span class='texto-vacio-mini'>No has creado hábitos aún. Crea el primero en 🐢 Hábitos.</span>";
         if (badgeTexto) badgeTexto.textContent = "0/0 completados";
         return;
     }
@@ -202,61 +197,6 @@ function renderizarHabitosHoy() {
 let diaPerfectoCelebrado = null;
 let estadoPerfectoInicializado = false;
 
-const btnAddEventoHoy = document.getElementById('btn-add-evento-hoy');
-const inputEventoHoy = document.getElementById('input-evento-hoy');
-const selectTipoEventoHoy = document.getElementById('select-tipo-evento-hoy');
-
-if (btnAddEventoHoy && inputEventoHoy) {
-    btnAddEventoHoy.addEventListener('click', () => {
-        const texto = inputEventoHoy.value.trim();
-        if (texto === "") return;
-
-        const tipo = selectTipoEventoHoy ? selectTipoEventoHoy.value : '🎈 Cumpleaños';
-        const claveHoy = obtenerClaveHoy();
-        const datos = Almacen.leerJSON(claveHoy) || {};
-        const eventosActuales = datos.eventos || [];
-
-        const inputHoraEventoHoy = document.getElementById('hora-evento-hoy');
-        const nuevoEvento = { tipo: tipo, texto: texto };
-        if (inputHoraEventoHoy && inputHoraEventoHoy.value) nuevoEvento.hora = inputHoraEventoHoy.value;
-        eventosActuales.push(nuevoEvento);
-        eventosActuales.sort((a, b) => String(a && a.hora || '99').localeCompare(String(b && b.hora || '99')));
-        datos.eventos = eventosActuales;
-        if (inputHoraEventoHoy) inputHoraEventoHoy.value = "";
-
-        Almacen.setItem(claveHoy, JSON.stringify(datos));
-        inputEventoHoy.value = "";
-
-        cargarVistaHoy();
-        renderizarCalendario();
-        if (typeof renderizarVistaSemana === 'function') renderizarVistaSemana();
-        if (typeof renderizarVistaAno === 'function') renderizarVistaAno();
-    });
-}
-
-const btnAddTareaHoy = document.getElementById('btn-add-tarea-hoy');
-const inputTareaHoy = document.getElementById('input-tarea-hoy');
-
-if (btnAddTareaHoy && inputTareaHoy) {
-    btnAddTareaHoy.addEventListener('click', () => {
-        const texto = inputTareaHoy.value.trim();
-        if (texto === "") return;
-
-        const nuevaTarea = {
-            id: Date.now(),
-            texto: texto,
-            importancia: 'media',
-            categoria: 'hoy',
-            completada: false
-        };
-        actualizarSelloFechaTarea(nuevaTarea, 'hoy');
-
-        listaTareas.push(nuevaTarea);
-        inputTareaHoy.value = "";
-        refrescarTareasEnTodo();
-    });
-}
-
 function cargarVistaHoy() {
     sincronizarFechasTareas();
     actualizarSelectCategorias();
@@ -287,7 +227,6 @@ function cargarVistaHoy() {
         if (el && document.activeElement !== el) el.value = valor;
     };
     asignarSiNoEnfocado('hoy-resumen', datos.resumen || "");
-    asignarSiNoEnfocado('hoy-hobbies', datos.hobbies || "");
 
     imagenesHoy = Array.isArray(datos.imagenesBase64) ? datos.imagenesBase64 : [];
     renderizarGaleriaHoy();
@@ -331,6 +270,13 @@ function cargarVistaHoy() {
                     span.textContent = `📅 ${t.texto}`;
                 } else {
                     span.textContent = t.texto;
+                }
+
+                if (t.etiqueta) {
+                    const chip = document.createElement('span');
+                    chip.className = 'chip-etiqueta-mini';
+                    chip.textContent = t.etiqueta;
+                    span.appendChild(chip);
                 }
 
                 if (Array.isArray(t.subtareas) && t.subtareas.length) {
@@ -413,9 +359,7 @@ function cargarVistaHoy() {
     }
 
     renderizarHabitosHoy();
-    renderizarTareasCasaHoy();
     renderizarHidratacionHoy();
-    actualizarMedidorAnimoMes();
     if (typeof aplicarDiaSuave === 'function') aplicarDiaSuave();
 }
 
@@ -438,7 +382,6 @@ function guardarDatosHoy(refrescar = false) {
             snacks: valor('hoy-snacks')
         },
         resumen: valor('hoy-resumen'),
-        hobbies: valor('hoy-hobbies'),
         imagenesBase64: imagenesHoy
     };
 
@@ -446,18 +389,13 @@ function guardarDatosHoy(refrescar = false) {
     if (refrescar) {
         renderizarCalendario();
         renderizarVistaSemana();
-        actualizarMedidorAnimoMes();
     }
 }
 
 const guardarHoyMientrasEscribes = crearDebounce(() => guardarDatosHoy(false), 400);
 
 // Calcula el ánimo promedio de un mes y lo dibuja en el medidor indicado.
-// Sin parámetros usa el mes actual y el medidor de la vista Hoy.
-function actualizarMedidorAnimoMes(año, mes, idMarcador = 'marcador-animo-mes', idTexto = 'texto-porcentaje-animo', idDetalle = null) {
-    const hoy = new Date();
-    if (año === undefined) año = hoy.getFullYear();
-    if (mes === undefined) mes = hoy.getMonth();
+function actualizarMedidorAnimoMes(año, mes, idMarcador, idTexto, idDetalle = null) {
     const totalDiasMes = new Date(año, mes + 1, 0).getDate();
 
     let sumaPuntos = 0;
@@ -501,7 +439,7 @@ function actualizarMedidorAnimoMes(año, mes, idMarcador = 'marcador-animo-mes',
 
 // Las caritas de ánimo de Hoy viven en dia-cozy.js (se pueden registrar varias en el día).
 
-['hoy-desayuno', 'hoy-almuerzo', 'hoy-cena', 'hoy-snacks', 'hoy-resumen', 'hoy-hobbies'].forEach(id => {
+['hoy-desayuno', 'hoy-almuerzo', 'hoy-cena', 'hoy-snacks', 'hoy-resumen'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', guardarHoyMientrasEscribes);
 });

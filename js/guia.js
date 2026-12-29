@@ -21,9 +21,10 @@
                 'Desde las 18:00 aparece el <b>🌙 Cierre del día</b>: qué agradeces y qué quieres para mañana.',
                 '🎈 Los <b>cumpleaños</b> y ❤️ <b>aniversarios</b> que anotes como evento se repiten solos cada año, y Hoy te avisa cuando se acercan (eliges cuántos días antes en ⚙️ Mi espacio).',
                 '⏰ Si algo de hoy tiene hora, arriba verás qué viene <b>ahora</b> y qué es lo <b>próximo</b>.',
-                '😴 Anota a qué hora te dormiste y cómo dormiste, y 💊 marca tus remedios o vitaminas del día (con <b>✏️ Editar</b> armas tu lista).',
+                '😴 Toca cómo dormiste (las horas son opcionales) y 💊 marca tus remedios o vitaminas del día (con <b>✏️ Editar</b> armas tu lista).',
                 '🌬️ <b>Calma</b> (arriba) te acompaña un minuto a respirar con un círculo que crece y se achica.',
-                '¿Mucho en pantalla? En <b>⚙️ Personalizar</b> desmarcas las tarjetas que no quieras ver y ordenas las demás.',
+                '¿Mucho en pantalla? Toca el <b>título</b> de una tarjeta para plegarla o abrirla: queda así en este dispositivo. En <b>⚙️ Personalizar</b> puedes ocultarlas del todo y cambiar el orden.',
+                'Hoy te muestra tus eventos y tareas. Para agregar un <b>evento</b>, toca el día en 🗓️ Mes; las <b>tareas</b> se crean en ☑️ Tareas.',
                 '<b>Personalizar</b> (arriba) elige qué tarjetas ver y en qué orden. <b>Avisos</b> te recuerda eventos y tareas con hora.'
             ]
         },
@@ -52,6 +53,7 @@
             icono: '☑️', titulo: 'Tareas (y tareas que se repiten)', ir: 'tareas', items: [
                 'Escribe la tarea, elige cuándo y qué tan importante es.',
                 '🔁 En <b>¿Se repite?</b> eliges cada día, de lunes a viernes, cada semana, cada mes, cada año o días específicos. Al marcarla como hecha, vuelve sola en su próxima fecha.',
+                '🏷️ Ponle una <b>etiqueta</b> (Casa, Trabajo, Personal o las que inventes) y filtra tu lista con un toque. En <b>🏷️ Etiquetas</b> agregas o quitas.',
                 'Con <b>➡ Mover</b> la cambias de día o le cambias (o quitas) la repetición.',
                 '¿Una tarea muy grande? Toca <b>＋ Paso</b> y divídela en pasitos que vas marcando.'
             ]

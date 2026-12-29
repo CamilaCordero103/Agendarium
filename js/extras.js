@@ -103,44 +103,99 @@
         try {
             const p = JSON.parse(localStorage.getItem(CLAVE));
             if (p && Array.isArray(p.orden)) {
-                // Agrega al final tarjetas nuevas que no estaban en la preferencia guardada.
+                // Una tarjeta nueva entra después de su vecina de siempre, no al final de tu orden.
                 const orden = p.orden.filter(id => ordenOriginal.includes(id));
-                ordenOriginal.forEach(id => { if (!orden.includes(id)) orden.push(id); });
-                return { orden, ocultas: Array.isArray(p.ocultas) ? p.ocultas : [] };
+                ordenOriginal.forEach((id, i) => {
+                    if (!orden.includes(id)) orden.splice(i ? orden.indexOf(ordenOriginal[i - 1]) + 1 : 0, 0, id);
+                });
+                return {
+                    orden,
+                    ocultas: Array.isArray(p.ocultas) ? p.ocultas : [],
+                    plegadas: Array.isArray(p.plegadas) ? p.plegadas : plegadasAlInicio()
+                };
             }
         } catch (e) { /* preferencia dañada: se usa la normal */ }
-        return { orden: [...ordenOriginal], ocultas: [] };
+        return { orden: [...ordenOriginal], ocultas: [], plegadas: plegadasAlInicio() };
     }
+
+    // Mientras no pliegues nada tú, parten cerradas las que menos se usan (remedios, solo si no tienes ninguno).
+    function plegadasAlInicio() {
+        const remedios = Almacen.leerJSON('mis_remedios', []) || [];
+        return ['temporizador', 'cuadernos', ...(remedios.length ? [] : ['remedios'])];
+    }
+
+    // El título de cada tarjeta es un botón que la abre o la cierra.
+    tarjetas.forEach(t => {
+        const h3 = t.querySelector('h3');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-plegar';
+        while (h3.firstChild) b.appendChild(h3.firstChild);
+        h3.appendChild(b);
+        b.addEventListener('click', () => {
+            const p = leerPref();
+            const id = t.dataset.tarjeta;
+            p.plegadas = p.plegadas.includes(id) ? p.plegadas.filter(x => x !== id) : [...p.plegadas, id];
+            guardarPref(p);
+            aplicar(p);
+        });
+    });
 
     function guardarPref(pref) {
         try { localStorage.setItem(CLAVE, JSON.stringify(pref)); } catch (e) { /* sin guardar */ }
     }
 
     function aplicar(pref) {
-        // La grilla tiene 6 columnas: las tarjetas chicas que quedan juntas se reparten el ancho.
+        // Dos columnas: cada tarjeta ocupa media banda, salvo las grandes (cuadernos y diario) cuando están abiertas.
+        // Si una queda sola entre dos grandes, usa la banda completa para no dejar un hueco.
         // Las tarjetas de una sección apagada (🧩 Mi espacio) tampoco cuentan.
         const apagada = id => { const t = tarjetas.find(x => x.dataset.tarjeta === id); return t && t.classList.contains('modulo-apagado'); };
         const visibles = pref.orden.filter(id => !pref.ocultas.includes(id) && !apagada(id));
         tarjetas.forEach(t => {
             t.style.order = String(pref.orden.indexOf(t.dataset.tarjeta));
             t.classList.toggle('oculta-por-preferencia', pref.ocultas.includes(t.dataset.tarjeta));
-            t.style.gridColumn = 'span 6';
+            const plegada = pref.plegadas.includes(t.dataset.tarjeta);
+            t.classList.toggle('plegada', plegada);
+            t.querySelector('.btn-plegar').setAttribute('aria-expanded', plegada ? 'false' : 'true');
+            t.style.gridColumn = '1 / -1';
         });
         let grupo = [];
         const cerrarGrupo = () => {
-            for (let i = 0; i < grupo.length; i += 3) {
-                const tramo = grupo.slice(i, i + 3);
-                const ancho = 6 / tramo.length;
-                tramo.forEach(t => { t.style.gridColumn = `span ${ancho}`; });
-            }
+            if (grupo.length > 1) grupo.forEach(t => { t.style.gridColumn = 'auto'; });
             grupo = [];
         };
         visibles.forEach(id => {
             const t = tarjetas.find(x => x.dataset.tarjeta === id);
-            if (t && t.dataset.tamano === 'chica') grupo.push(t);
+            if (sinNada(t)) return;
+            if (t.dataset.tamano !== 'grande' || pref.plegadas.includes(id)) grupo.push(t);
             else cerrarGrupo();
         });
         cerrarGrupo();
+        tarjetas.forEach(medir);
+    }
+
+    // Tarjetas que hoy no se muestran (sin recuerdos, o el cierre antes de las 18:00).
+    const sinNada = t => getComputedStyle(t).display === 'none';
+
+    // Las filas de la grilla miden 1px y cada tarjeta ocupa tantas como su alto: así la de abajo
+    // sube a llenar el espacio libre de su columna (ver --filas en style.css).
+    function medir(t) {
+        if (t.offsetHeight) t.style.setProperty('--filas', t.offsetHeight + 16);
+    }
+    if ('ResizeObserver' in window) {
+        const mostradas = new Map();
+        const vigia = new ResizeObserver(cambios => {
+            let aparecioAlguna = false;
+            cambios.forEach(({ target }) => {
+                medir(target);
+                const visible = target.offsetHeight > 0;
+                if (mostradas.has(target) && mostradas.get(target) !== visible) aparecioAlguna = true;
+                mostradas.set(target, visible);
+            });
+            // Apareció o se fue una tarjeta: se reparten las mitades de nuevo.
+            if (aparecioAlguna && contenedor.offsetHeight) aplicar(leerPref());
+        });
+        tarjetas.forEach(t => vigia.observe(t));
     }
 
     function dibujarPanel() {

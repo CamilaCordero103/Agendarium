@@ -23,6 +23,8 @@ if (btnEditarMetasAno) {
             vLectura.classList.add('oculto');
             vEdicion.classList.remove('oculto');
             btnEditarMetasAno.textContent = "💾 Guardar";
+            document.getElementById('tarjeta-metas-ano').classList.remove('tarjeta-vacia');
+            document.getElementById('meta-ano-1').focus();
         } else {
             guardarDatosAno();
             vEdicion.classList.add('oculto');
@@ -69,6 +71,8 @@ function renderizarVistaAno() {
         const input = document.getElementById(id);
         if (input) input.value = metas[idx] || "";
     });
+
+    ajustarTarjetaVacia('tarjeta-metas-ano', 'btn-editar-metas-ano', 'vista-edicion-metas-ano', !metas.some(m => String(m || '').trim()));
 
     if (!gridMeses) return;
     gridMeses.innerHTML = "";

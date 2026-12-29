@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="style.css?v=29">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=28"></script>
+    <script src="js/tema.js?v=29"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -174,7 +174,7 @@
                     <!-- Fila Superior -->
                     <div class="fila-cuadros-superiores">
                         <!-- Card Ánimo -->
-                        <div class="tarjeta-hoy" data-tarjeta="animo" data-nombre="💭 Ánimo" data-tamano="chica">
+                        <div class="tarjeta-hoy" data-tarjeta="animo" data-nombre="💭 Ánimo">
                             <h3>💭 Ánimo de Hoy</h3>
                             <p class="texto-ayuda u-mb-8">¿Cómo te sientes ahora? Puedes sumar más de uno.</p>
                             <div class="selector-animo hoy-animo">
@@ -185,39 +185,17 @@
                                 <button type="button" class="btn-animo-hoy" data-animo="😡" aria-label="Ánimo: Con rabia" title="Con rabia">😡</button>
                             </div>
                             <div id="recorrido-animo-hoy" class="recorrido-animos" aria-live="polite"></div>
-                            
-                            <div class="caja-medidor-animo">
-                                <label>📊 Medidor del Mes:</label>
-                                <div class="pista-medidor">
-                                    <div id="marcador-animo-mes" class="marcador-animo" style="left: 50%;">📍</div>
-                                </div>
-                                <div class="leyenda-medidor">
-                                    <span>😔 Bajas</span>
-                                    <span id="texto-porcentaje-animo">50% Positivo</span>
-                                    <span>😄 Altas</span>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- Card Eventos Hoy -->
-                        <div class="tarjeta-hoy" data-tarjeta="eventos" data-nombre="🎉 Eventos" data-tamano="chica">
+                        <div class="tarjeta-hoy" data-tarjeta="eventos" data-nombre="🎉 Eventos">
                             <h3>🎉 Eventos de Hoy</h3>
-                            <div class="input-evento-wrapper">
-                                <select id="select-tipo-evento-hoy" class="select-estetico"></select>
-                                <input type="text" id="input-evento-hoy" class="input-estetico" placeholder="Nuevo evento...">
-                                <input type="time" id="hora-evento-hoy" class="input-estetico input-hora" aria-label="Hora del evento (opcional)" title="Hora (opcional, para recibir aviso)">
-                                <button type="button" id="btn-add-evento-hoy" aria-label="Agregar evento" class="btn-accion-icono">+</button>
-                            </div>
                             <ul id="mini-eventos-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
 
                         <!-- Card Tareas Hoy -->
-                        <div class="tarjeta-hoy" data-tarjeta="tareas" data-nombre="☑️ Tareas" data-tamano="chica">
+                        <div class="tarjeta-hoy" data-tarjeta="tareas" data-nombre="☑️ Tareas">
                             <h3>☑️ Tareas de Hoy</h3>
-                            <div class="mini-form-inline">
-                                <input type="text" id="input-tarea-hoy" placeholder="Nueva tarea para hoy...">
-                                <button type="button" id="btn-add-tarea-hoy" aria-label="Agregar tarea" class="btn-accion-icono">+</button>
-                            </div>
                             <ul id="mini-tareas-hoy" class="mini-lista-hoy interactiva"></ul>
                         </div>
                     </div>
@@ -251,20 +229,23 @@
                     </div>
 
                     <!-- CARD SUEÑO -->
-                    <div class="tarjeta-hoy tarjeta-sueno" data-tarjeta="sueno" data-nombre="😴 Sueño" data-tamano="chica">
+                    <div class="tarjeta-hoy tarjeta-sueno" data-tarjeta="sueno" data-nombre="😴 Sueño">
                         <div class="cabecera-card-flex fila-entre">
                             <h3>😴 ¿Cómo dormiste?</h3>
                             <span id="badge-sueno" class="badge-progreso oculto"></span>
                         </div>
-                        <div class="fila-sueno">
+                        <div id="calidad-sueno" class="calidad-sueno" role="group" aria-label="Cómo dormiste"></div>
+                        <details class="detalles-suaves detalles-sueno">
+                            <summary>＋ Anotar horas</summary>
+                            <div class="fila-sueno">
                             <label class="campo-sueno"><span>🛏️ Me dormí</span><input type="time" id="sueno-acosto" class="input-estetico"></label>
                             <label class="campo-sueno"><span>☀️ Desperté</span><input type="time" id="sueno-desperto" class="input-estetico"></label>
-                        </div>
-                        <div id="calidad-sueno" class="calidad-sueno" role="group" aria-label="Cómo dormiste"></div>
+                            </div>
+                        </details>
                     </div>
 
                     <!-- CARD REMEDIOS -->
-                    <div class="tarjeta-hoy tarjeta-remedios" data-tarjeta="remedios" data-nombre="💊 Remedios y vitaminas" data-tamano="chica">
+                    <div class="tarjeta-hoy tarjeta-remedios" data-tarjeta="remedios" data-nombre="💊 Remedios y vitaminas">
                         <div class="cabecera-card-flex fila-entre">
                             <h3>💊 Remedios y vitaminas</h3>
                             <button type="button" id="btn-editar-remedios" class="btn-pill-mini" aria-expanded="false">✏️ Editar</button>
@@ -283,37 +264,28 @@
 
                     <!-- CARD TEMPORIZADOR COZY -->
                     <div class="tarjeta-hoy tarjeta-pomodoro" data-tarjeta="temporizador" data-nombre="⏱️ Temporizador">
-                        <div class="cabecera-card-flex fila-entre u-envolver u-gap-8">
-                            <h3>⏱️ Temporizador</h3>
-                            <div class="pills-filtros-semana">
-                                <button type="button" id="btn-pomo-pomodoro" class="btn-filtro-semana activo">🍅 Pomodoro</button>
-                                <button type="button" id="btn-pomo-custom" class="btn-filtro-semana">⏱️ Cuenta Atrás</button>
-                            </div>
-                        </div>
-
+                        <h3>⏱️ Temporizador</h3>
                         <div class="layout-pomodoro-flex">
                             <div class="reloj-cozy-display">
-                                <span id="pomo-display-tiempo" class="pomo-tiempo">25:00</span>
-                                <span id="pomo-label-estado" class="pomo-estado">Enfoque (25m)</span>
+                                <span id="pomo-display-tiempo" class="pomo-tiempo">10:00</span>
                             </div>
 
                             <div class="col-controles-pomo">
-                                <div id="caja-inputs-custom-pomo" class="caja-inputs-custom-pomo oculto">
+                                <div id="caja-inputs-custom-pomo" class="caja-inputs-custom-pomo">
                                     <div class="grupo-input-tiempo">
-                                        <input type="number" id="input-pomo-horas" min="0" max="23" value="0" placeholder="0">
+                                        <input type="number" id="input-pomo-horas" min="0" max="23" value="0" placeholder="0" aria-label="Horas">
                                         <label>hs</label>
                                     </div>
                                     <span class="texto-acento">:</span>
                                     <div class="grupo-input-tiempo">
-                                        <input type="number" id="input-pomo-minutos" min="0" max="59" value="45" placeholder="45">
+                                        <input type="number" id="input-pomo-minutos" min="0" max="59" value="10" placeholder="10" aria-label="Minutos">
                                         <label>min</label>
                                     </div>
-                                    <button type="button" id="btn-aplicar-custom-pomo" class="btn-pill-mini">Fijar</button>
                                 </div>
 
                                 <div class="botones-pomo-flex">
-                                    <button type="button" id="btn-pomo-start" class="btn-estetico-principal">▶️ Iniciar</button>
-                                    <button type="button" id="btn-pomo-reset" class="btn-estetico-secundario">🔄 Reiniciar</button>
+                                    <button type="button" id="btn-pomo-start" class="btn-estetico-principal btn-compacto">▶️ Iniciar</button>
+                                    <button type="button" id="btn-pomo-reset" class="btn-estetico-secundario btn-compacto">🔄 Reiniciar</button>
                                 </div>
                             </div>
                         </div>
@@ -322,27 +294,13 @@
                     <!-- Fila Hábitos Hoy -->
                     <div class="tarjeta-hoy tarjeta-rectangulo-medio" data-tarjeta="habitos" data-nombre="🐢 Hábitos del día">
                         <div class="cabecera-habitos-hoy">
-                            <h3>🐢 Rastreador de Hábitos del Día</h3>
+                            <h3>🐢 Hábitos del Día</h3>
                             <span id="progreso-habitos-texto" class="badge-progreso">0/0 completados</span>
                         </div>
                         
                         <div class="layout-habitos-hoy-split">
                             <div class="col-habitos-hoy-lista">
-                                <div class="mini-form-inline">
-                                    <input type="text" id="input-nuevo-habito" placeholder="Crear nuevo hábito (ej: Beber 2L de agua a diario)...">
-                                    <button type="button" id="btn-crear-habito" class="btn-estetico-principal">+ Crear</button>
-                                </div>
-                                <div class="selector-dias-habito">
-                                    <span class="label-dias-habito">Días:</span>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="1" checked> L</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="2" checked> M</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="3" checked> X</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="4" checked> J</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="5" checked> V</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="6" checked> S</label>
-                                    <label class="check-dia"><input type="checkbox" class="chk-dia-hoy" value="0" checked> D</label>
-                                </div>
-                                <div id="contenedor-habitos-hoy" class="grid-habitos-hoy u-mt-10"></div>
+                                <div id="contenedor-habitos-hoy" class="grid-habitos-hoy"></div>
                             </div>
 
                             <div class="col-habitos-hoy-pixel">
@@ -370,7 +328,7 @@
                     </div>
 
                     <!-- Mini visor de Cuadernos -->
-                    <div class="tarjeta-hoy tarjeta-cuadernos-hoy" data-tarjeta="cuadernos" data-nombre="📓 Cuadernos">
+                    <div class="tarjeta-hoy tarjeta-cuadernos-hoy" data-tarjeta="cuadernos" data-nombre="📓 Cuadernos" data-tamano="grande">
                         <div class="fila-entre u-envolver u-gap-8">
                             <h3>📓 Mis Cuadernos</h3>
                             <div class="acciones-cuadernos-hoy">
@@ -402,7 +360,7 @@
                         </div>
                     </div>
 
-                    <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario, comidas y fotos">
+                    <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario, comidas y fotos" data-tamano="grande">
                         <div class="fila-entre">
                             <h3>📖 Resumen y Diario Personal</h3>
                             <button type="button" id="btn-scrapbook-hoy" class="btn-estetico-secundario">📸 Guardar Scrapbook</button>
@@ -418,21 +376,6 @@
                             <input type="text" id="hoy-snacks" class="input-estetico" placeholder="🍎 Snacks...">
                         </div>
                         
-                        <div class="sub-campos-resumen u-mt-12">
-                            <div class="campo-mitad">
-                                <label>🧹 Tareas de la Casa de Hoy:</label>
-                                <div class="mini-form-inline">
-                                    <input type="text" id="input-tarea-casa-hoy" class="input-estetico" placeholder="Agregar tarea de casa (Enter)...">
-                                    <button type="button" id="btn-add-tarea-casa-hoy" aria-label="Agregar tarea de la casa" class="btn-accion-icono">+</button>
-                                </div>
-                                <ul id="lista-tareas-casa-hoy" class="mini-lista-hoy interactiva u-mt-6"></ul>
-                            </div>
-                            <div class="campo-mitad">
-                                <label>🎨 Hobbies / Pasatiempos:</label>
-                                <input type="text" id="hoy-hobbies" class="input-estetico" placeholder="Hacer ejercicio, pintar...">
-                            </div>
-                        </div>
-
                         <div class="campo-fotos-hoy u-mt-12">
                             <label>📸 Capturas / Recuerdos de Hoy:</label>
                             <input class="u-escondido" type="file" id="hoy-input-imagen" accept="image/*" multiple>
@@ -484,7 +427,7 @@
 
                 <div class="fila-superiores-semana una-columna">
                     <!-- Enfoque -->
-                    <div class="tarjeta-hoy tarjeta-enfoque-semana">
+                    <div class="tarjeta-hoy tarjeta-enfoque-semana" id="tarjeta-enfoque-semana">
                         <div class="cabecera-tarjeta-semana">
                             <h3>🎯 Enfoque semanal</h3>
                             <button type="button" id="btn-editar-enfoque-semana" class="btn-editar-semana">✏️ Editar</button>
@@ -573,7 +516,7 @@
 
                 <div class="fila-superiores-semana una-columna">
                     <!-- Metas -->
-                    <div class="tarjeta-hoy">
+                    <div class="tarjeta-hoy" id="tarjeta-metas-ano">
                         <div class="cabecera-tarjeta-semana">
                             <h3>⭐ Top 5 Metas del Año</h3>
                             <button type="button" id="btn-editar-metas-ano" class="btn-editar-semana">✏️ Editar</button>
@@ -653,6 +596,8 @@
                             <option value="sin_fecha">📌 Sin fecha</option>
                         </select>
 
+                        <select id="select-etiqueta" class="select-estetico" aria-label="Etiqueta"></select>
+
                         <select id="select-repetir" class="select-estetico" aria-label="¿Se repite?" title="Si se repite, al completarla aparece sola de nuevo en la próxima fecha">
                             <option value="">↪️ No se repite</option>
                             <option value="diaria">🔁 Cada día</option>
@@ -669,6 +614,18 @@
                     <div id="dias-repetir-nueva" class="dias-repetir oculto" role="group" aria-label="Días en que se repite">
                             <button type="button" data-dia="1">L</button><button type="button" data-dia="2">M</button><button type="button" data-dia="3">X</button><button type="button" data-dia="4">J</button><button type="button" data-dia="5">V</button><button type="button" data-dia="6">S</button><button type="button" data-dia="0">D</button>
                         </div>
+                </div>
+
+                <div class="barra-etiquetas">
+                    <div id="filtro-etiquetas" class="filtro-etiquetas" role="group" aria-label="Filtrar por etiqueta"></div>
+                    <button type="button" id="btn-editar-etiquetas" class="btn-pill-mini" aria-expanded="false">🏷️ Etiquetas</button>
+                </div>
+                <div id="editor-etiquetas" class="editor-etiquetas oculto">
+                    <div id="lista-etiquetas" class="filtro-etiquetas"></div>
+                    <div class="mini-form-inline">
+                        <input type="text" id="input-etiqueta" class="input-estetico" maxlength="24" placeholder="Nueva etiqueta (ej: 📚 Estudio)..." aria-label="Nombre de la etiqueta">
+                        <button type="button" id="btn-add-etiqueta" class="btn-accion-icono" aria-label="Agregar etiqueta">+</button>
+                    </div>
                 </div>
 
                 <div id="contenedor-lista-tareas" class="contenedor-lista-tareas"></div>
@@ -689,24 +646,15 @@
                 </div>
 
                 <div class="layout-habitos-vertical">
-                    <!-- Recompensa Pixel Art -->
-                    <div class="tarjeta-pixel-art-top">
-                        <div class="pixel-art-header">
-                            <h3>🎨 Recompensa en Píxeles del Mes</h3>
-                            <button type="button" id="btn-cambiar-pixel-art" class="btn-estetico-secundario">🎲 Cambiar Ilustración</button>
-                        </div>
-                        
-                        <div id="contenedor-pixel-canvas-modulo" class="grid-pixel-art grande"></div>
-                        
-                        <div class="barra-progreso-pixel-wrapper">
-                            <div id="barra-progreso-pixel-modulo" class="barra-progreso-pixel-fill" style="width:0%;"></div>
-                        </div>
-                        <span id="texto-progreso-pixel-modulo" class="texto-progreso-habito">Progreso Mensual: 0%</span>
+                    <!-- Tabla del Mes -->
+                    <div class="col-tabla-habitos">
+                        <div id="tabla-habitos-contenedor" class="tabla-habitos-wrapper"></div>
                     </div>
 
                     <!-- Formulario de Crear Hábito -->
-                    <div class="caja-crear-habito-modulo">
-                        <div class="mini-form-inline">
+                    <details id="detalles-crear-habito" class="caja-crear-habito-modulo detalles-suaves">
+                        <summary>＋ Crear hábito</summary>
+                        <div class="mini-form-inline u-mt-12">
                             <input type="text" id="input-habito-modulo" class="input-estetico" placeholder="Nuevo hábito (ej: Meditar, Beber Agua)...">
                             <button type="button" id="btn-add-habito-modulo" class="btn-estetico-principal">+ Crear Hábito</button>
                         </div>
@@ -726,11 +674,21 @@
                             <label class="check-dia"><input type="checkbox" class="chk-dia-modulo" value="6" checked> S</label>
                             <label class="check-dia"><input type="checkbox" class="chk-dia-modulo" value="0" checked> D</label>
                         </div>
-                    </div>
+                    </details>
 
-                    <!-- Tabla del Mes -->
-                    <div class="col-tabla-habitos">
-                        <div id="tabla-habitos-contenedor" class="tabla-habitos-wrapper"></div>
+                    <!-- Recompensa Pixel Art -->
+                    <div class="tarjeta-pixel-art-top">
+                        <div class="pixel-art-header">
+                            <h3>🎨 Recompensa en Píxeles del Mes</h3>
+                            <button type="button" id="btn-cambiar-pixel-art" class="btn-estetico-secundario">🎲 Cambiar Ilustración</button>
+                        </div>
+                        
+                        <div id="contenedor-pixel-canvas-modulo" class="grid-pixel-art grande"></div>
+                        
+                        <div class="barra-progreso-pixel-wrapper">
+                            <div id="barra-progreso-pixel-modulo" class="barra-progreso-pixel-fill" style="width:0%;"></div>
+                        </div>
+                        <span id="texto-progreso-pixel-modulo" class="texto-progreso-habito">Progreso Mensual: 0%</span>
                     </div>
                 </div>
             </section>
@@ -1363,16 +1321,12 @@
                 </div>
             </div>
 
-            <div class="campo">
+            <div class="campo oculto" id="campo-casa-modal">
                 <label>🧹 Tareas de la Casa del Día:</label>
-                <div class="input-evento-wrapper">
-                    <input type="text" id="input-tarea-casa-modal" class="input-estetico" placeholder="Agregar tarea de casa (Enter)...">
-                    <button type="button" id="btn-add-tarea-casa-modal" aria-label="Agregar tarea de la casa" class="btn-accion-icono">+</button>
-                </div>
                 <ul id="lista-tareas-casa-modal" class="mini-lista-hoy interactiva u-mt-6"></ul>
             </div>
 
-            <div class="campo">
+            <div class="campo oculto" id="campo-hobbies-modal">
                 <label>🎨 Hobbies / Pasatiempos:</label>
                 <textarea id="texto-hobbies" class="auto-expand" rows="1" placeholder="Ej: Leer 30 min, pintar..."></textarea>
             </div>
@@ -1523,6 +1477,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=28"></script>
+    <script src="js/storage.js?v=29"></script>
 </body>
 </html>

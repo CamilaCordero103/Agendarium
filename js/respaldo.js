@@ -37,7 +37,8 @@ const LISTAS_SINCRONIZABLES = [
     'mis_tareas_agenda', 'mis_notas_agenda', 'mis_habitos_agenda', 'mis_categorias_eventos',
     'mis_gastos_agenda', 'mis_compras_agenda', 'mi_stock_agenda',
     'mis_cuadernos_agenda', 'mis_paginas_cuadernos', 'mis_recurrentes_billetera',
-    'mi_frasco_momentos', 'mis_cartas_futuro', 'mis_rutinas', 'mis_eventos_anuales', 'mis_remedios'
+    'mi_frasco_momentos', 'mis_cartas_futuro', 'mis_rutinas', 'mis_eventos_anuales', 'mis_remedios',
+    'mis_etiquetas_tareas'
 ];
 const CLAVES_NO_EXPORTABLES = ['__ultimo_respaldo', 'cache_clima'];
 const MARCA_RESPALDO = '__agendarium_respaldo';
@@ -327,6 +328,7 @@ function recargarTodoDesdeAlmacen() {
     listaNotas = Almacen.leerJSON('mis_notas_agenda', []);
     listaHabitos = Almacen.leerJSON('mis_habitos_agenda', []);
     listaCategoriasEventos = Almacen.leerJSON('mis_categorias_eventos', null) || listaCategoriasEventos;
+    recargarEtiquetas();
     listaGastos = Almacen.leerJSON('mis_gastos_agenda', []);
     listaCompras = Almacen.leerJSON('mis_compras_agenda', []);
     listaStock = Almacen.leerJSON('mi_stock_agenda', []);

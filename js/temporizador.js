@@ -1,14 +1,10 @@
-// Agendarium · Temporizador cozy / pomodoro.
+// Agendarium · Temporizador (cuenta atrás).
 // (Antes vivía dentro de script.js; todos los archivos comparten las mismas variables globales.)
 
 // ==========================================
 // 17. TEMPORIZADOR COZY (SIN FRENO EN SEGUNDO PLANO)
 // ==========================================
-let modoPomoActual = 'pomodoro';
-let fasePomodoro = 'enfoque';
-
-let segundosTotalesPomo = 1500;
-let segundosRestantesPomo = 1500;
+let segundosRestantesPomo = 600;
 let timestampFinPomo = null;
 let intervaloPomo = null;
 let corriendoPomo = false;
@@ -56,17 +52,7 @@ function formatearTiempoDisplay(segundos) {
 
 function actualizarDisplayPomo() {
     const elTiempo = document.getElementById('pomo-display-tiempo');
-    const elEstado = document.getElementById('pomo-label-estado');
-
     if (elTiempo) elTiempo.textContent = formatearTiempoDisplay(segundosRestantesPomo);
-
-    if (elEstado) {
-        if (modoPomoActual === 'pomodoro') {
-            elEstado.textContent = fasePomodoro === 'enfoque' ? 'Enfoque (25m)' : '☕ Descanso (5m)';
-        } else {
-            elEstado.textContent = '⏱️ Cuenta Atrás';
-        }
-    }
 }
 
 function tickPomo() {
@@ -86,26 +72,10 @@ function tickPomo() {
             lanzarConfeti(rect.left + 50, rect.top);
         }
 
-        if (modoPomoActual === 'pomodoro') {
-            if (fasePomodoro === 'enfoque') {
-                fasePomodoro = 'descanso';
-                segundosTotalesPomo = 300;
-                segundosRestantesPomo = 300;
-                mostrarToast("☕ ¡Tiempo de Enfoque terminado! Tómate 5 minutos de descanso.", 6000);
-                notificarSistema("☕ Enfoque terminado", "Tómate 5 minutos de descanso.");
-            } else {
-                fasePomodoro = 'enfoque';
-                segundosTotalesPomo = 1500;
-                segundosRestantesPomo = 1500;
-                mostrarToast("💪 ¡Descanso terminado! A enfocar 25 minutos.", 6000);
-                notificarSistema("💪 Descanso terminado", "Listos para volver a enfocar 25 minutos.");
-            }
-        } else {
-            mostrarToast("⏱️ ¡Tiempo de la cuenta atrás completado!", 6000);
-            notificarSistema("⏱️ Cuenta atrás completada", "Se acabó el tiempo.");
-        }
-
-        actualizarDisplayPomo();
+        mostrarToast("⏱️ ¡Se acabó el tiempo!", 6000);
+        notificarSistema("⏱️ Temporizador", "Se acabó el tiempo.");
+        // Queda listo para volver a partir con el mismo tiempo.
+        fijarCustomTiempoPomo();
     }
 }
 
@@ -120,6 +90,7 @@ function iniciarPomo() {
     
     const btnStart = document.getElementById('btn-pomo-start');
     if (btnStart) btnStart.textContent = "⏸️ Pausar";
+    bloquearInputsPomo(true);
     
     intervaloPomo = setInterval(tickPomo, 500);
 }
@@ -136,6 +107,15 @@ function pausarPomo() {
     }
     const btnStart = document.getElementById('btn-pomo-start');
     if (btnStart) btnStart.textContent = "▶️ Iniciar";
+    bloquearInputsPomo(false);
+}
+
+// Mientras corre no se cambia el tiempo.
+function bloquearInputsPomo(si) {
+    ['input-pomo-horas', 'input-pomo-minutos'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.disabled = si;
+    });
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -146,14 +126,7 @@ document.addEventListener('visibilitychange', () => {
 
 function resetearPomo() {
     pausarPomo();
-    if (modoPomoActual === 'pomodoro') {
-        segundosTotalesPomo = fasePomodoro === 'enfoque' ? 1500 : 300;
-    } else {
-        fijarCustomTiempoPomo();
-        return;
-    }
-    segundosRestantesPomo = segundosTotalesPomo;
-    actualizarDisplayPomo();
+    fijarCustomTiempoPomo();
 }
 
 function fijarCustomTiempoPomo() {
@@ -166,17 +139,12 @@ function fijarCustomTiempoPomo() {
     let total = (hs * 3600) + (mins * 60);
     if (total <= 0) total = 60;
 
-    segundosTotalesPomo = total;
     segundosRestantesPomo = total;
     actualizarDisplayPomo();
 }
 
 const btnStartPomo = document.getElementById('btn-pomo-start');
 const btnResetPomo = document.getElementById('btn-pomo-reset');
-const btnPomoModoPomodoro = document.getElementById('btn-pomo-pomodoro');
-const btnPomoModoCustom = document.getElementById('btn-pomo-custom');
-const btnAplicarCustomPomo = document.getElementById('btn-aplicar-custom-pomo');
-const cajaInputsCustom = document.getElementById('caja-inputs-custom-pomo');
 
 if (btnStartPomo) {
     btnStartPomo.addEventListener('click', () => {
@@ -187,31 +155,7 @@ if (btnStartPomo) {
 
 if (btnResetPomo) btnResetPomo.addEventListener('click', resetearPomo);
 
-if (btnPomoModoPomodoro && btnPomoModoCustom) {
-    btnPomoModoPomodoro.addEventListener('click', () => {
-        btnPomoModoPomodoro.classList.add('activo');
-        btnPomoModoCustom.classList.remove('activo');
-        if (cajaInputsCustom) cajaInputsCustom.classList.add('oculto');
-        
-        modoPomoActual = 'pomodoro';
-        fasePomodoro = 'enfoque';
-        resetearPomo();
-    });
-
-    btnPomoModoCustom.addEventListener('click', () => {
-        btnPomoModoCustom.classList.add('activo');
-        btnPomoModoPomodoro.classList.remove('activo');
-        if (cajaInputsCustom) cajaInputsCustom.classList.remove('oculto');
-
-        modoPomoActual = 'custom';
-        pausarPomo();
-        fijarCustomTiempoPomo();
-    });
-}
-
-if (btnAplicarCustomPomo) {
-    btnAplicarCustomPomo.addEventListener('click', () => {
-        pausarPomo();
-        fijarCustomTiempoPomo();
-    });
-}
+['input-pomo-horas', 'input-pomo-minutos'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.addEventListener('input', fijarCustomTiempoPomo);
+});

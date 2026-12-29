@@ -118,6 +118,8 @@ function agregarNuevaTarea() {
         categoria: 'hoy',
         completada: false
     };
+    const etiqueta = document.getElementById('select-etiqueta').value;
+    if (etiqueta) nuevaTarea.etiqueta = etiqueta;
     const repetir = leerRepeticion('select-repetir', 'dias-repetir-nueva');
     if (repetir === false) return;
     if (repetir) nuevaTarea.repetir = repetir;
@@ -172,6 +174,134 @@ function marcarTareaCompletada(tarea, completada) {
     if (completada) crearSiguienteRepeticion(tarea);
     else quitarSiguienteRepeticion(tarea);
 }
+
+// ==========================================
+// 🏷️ ETIQUETAS
+// ==========================================
+// Cada tarea puede llevar una: tarea.etiqueta = "🏠 Casa". La lista vive en "mis_etiquetas_tareas"
+// ([{ nombre }]) y solo se guarda cuando la cambias; mientras tanto están las de partida.
+const CLAVE_ETIQUETAS = 'mis_etiquetas_tareas';
+const ETIQUETAS_INICIALES = [{ nombre: '🏠 Casa' }, { nombre: '💼 Trabajo' }, { nombre: '💛 Personal' }];
+let listaEtiquetas = Almacen.leerJSON(CLAVE_ETIQUETAS, null) || [...ETIQUETAS_INICIALES];
+let filtroEtiqueta = ''; // '' = todas
+
+function recargarEtiquetas() {
+    listaEtiquetas = Almacen.leerJSON(CLAVE_ETIQUETAS, null) || [...ETIQUETAS_INICIALES];
+    dibujarEtiquetas();
+}
+
+function guardarEtiquetas() {
+    Almacen.setItem(CLAVE_ETIQUETAS, JSON.stringify(listaEtiquetas));
+    dibujarEtiquetas();
+}
+
+function llenarSelectEtiquetas(select, valor) {
+    select.innerHTML = '';
+    const nombres = listaEtiquetas.map(e => e.nombre);
+    // Una tarea puede traer una etiqueta que ya no está en la lista: no se pierde.
+    if (valor && !nombres.includes(valor)) nombres.push(valor);
+    select.add(new Option('🏷️ Sin etiqueta', ''));
+    nombres.forEach(n => select.add(new Option(n, n)));
+    select.value = valor || '';
+}
+
+// Selector del formulario y lista para agregar o quitar etiquetas.
+function dibujarEtiquetas() {
+    const select = document.getElementById('select-etiqueta');
+    const lista = document.getElementById('lista-etiquetas');
+    if (!select || !lista) return;
+    const elegida = listaEtiquetas.some(e => e.nombre === select.value) ? select.value : '';
+    llenarSelectEtiquetas(select, elegida);
+    lista.innerHTML = '';
+    listaEtiquetas.forEach(e => {
+        const chip = document.createElement('span');
+        chip.className = 'chip-etiqueta-editar';
+        chip.append(e.nombre);
+        const quitar = document.createElement('button');
+        quitar.type = 'button';
+        quitar.textContent = '×';
+        quitar.setAttribute('aria-label', `Quitar la etiqueta ${e.nombre}`);
+        quitar.addEventListener('click', () => borrarEtiqueta(e));
+        chip.appendChild(quitar);
+        lista.appendChild(chip);
+    });
+}
+
+function agregarEtiqueta() {
+    const input = document.getElementById('input-etiqueta');
+    const nombre = input.value.replace(/\s+/g, ' ').trim();
+    if (!nombre) return;
+    if (listaEtiquetas.some(e => e.nombre.toLowerCase() === nombre.toLowerCase())) {
+        mostrarToast('Esa etiqueta ya existe 🏷️');
+        return;
+    }
+    quitarMarcaBorrado(CLAVE_ETIQUETAS, nombre);
+    listaEtiquetas.push({ nombre });
+    input.value = '';
+    guardarEtiquetas();
+    renderizarTareas();
+}
+
+// Al quitar una etiqueta las tareas no se borran: solo quedan sin ella.
+function borrarEtiqueta(etiqueta) {
+    const posicion = listaEtiquetas.indexOf(etiqueta);
+    const tareasConElla = listaTareas.filter(t => t.etiqueta === etiqueta.nombre).map(t => t.id);
+    listaEtiquetas = listaEtiquetas.filter(e => e !== etiqueta);
+    listaTareas.forEach(t => { if (tareasConElla.includes(t.id)) delete t.etiqueta; });
+    Almacen.registrarBorrado(CLAVE_ETIQUETAS, etiqueta.nombre);
+    guardarEtiquetas();
+    refrescarTareasEnTodo();
+    ofrecerDeshacer(`🏷️ Quitaste "${etiqueta.nombre}"`, () => {
+        quitarMarcaBorrado(CLAVE_ETIQUETAS, etiqueta.nombre);
+        listaEtiquetas.splice(Math.max(0, posicion), 0, etiqueta);
+        listaTareas.forEach(t => { if (tareasConElla.includes(t.id)) t.etiqueta = etiqueta.nombre; });
+        guardarEtiquetas();
+        refrescarTareasEnTodo();
+    });
+}
+
+// Botones "Todas · 🏠 Casa 3 · …": solo salen las etiquetas que tienen tareas pendientes.
+function dibujarFiltroEtiquetas(pendientes) {
+    const caja = document.getElementById('filtro-etiquetas');
+    if (!caja) return;
+    const cuenta = new Map();
+    pendientes.forEach(t => { if (t.etiqueta) cuenta.set(t.etiqueta, (cuenta.get(t.etiqueta) || 0) + 1); });
+    if (filtroEtiqueta && !cuenta.has(filtroEtiqueta)) filtroEtiqueta = '';
+    caja.innerHTML = '';
+    if (!cuenta.size) return;
+    const orden = listaEtiquetas.map(e => e.nombre);
+    const nombres = [...cuenta.keys()].sort((a, b) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(b) + 1 || 99));
+    ['', ...nombres].forEach(nombre => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-filtro-etiqueta${filtroEtiqueta === nombre ? ' activo' : ''}`;
+        b.setAttribute('aria-pressed', filtroEtiqueta === nombre ? 'true' : 'false');
+        b.textContent = nombre ? `${nombre} · ${cuenta.get(nombre)}` : `Todas · ${pendientes.length}`;
+        b.addEventListener('click', () => {
+            filtroEtiqueta = nombre;
+            // Lo que agregues mientras filtras parte con esa misma etiqueta.
+            if (nombre) llenarSelectEtiquetas(document.getElementById('select-etiqueta'), nombre);
+            else dibujarEtiquetas();
+            renderizarTareas();
+        });
+        caja.appendChild(b);
+    });
+}
+
+(function conectarEtiquetas() {
+    const boton = document.getElementById('btn-editar-etiquetas');
+    const editor = document.getElementById('editor-etiquetas');
+    if (!boton || !editor) return;
+    boton.addEventListener('click', () => {
+        const abierto = !editor.classList.toggle('oculto');
+        boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    });
+    document.getElementById('btn-add-etiqueta').addEventListener('click', agregarEtiqueta);
+    document.getElementById('input-etiqueta').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); agregarEtiqueta(); }
+    });
+    dibujarEtiquetas();
+})();
 
 // ==========================================
 // TAREAS REPETIDAS
@@ -314,6 +444,7 @@ function crearSiguienteRepeticion(tarea) {
         repetir: { ...tarea.repetir, diaMes: tarea.repetir.diaMes || base.getDate() }
     };
     if (tarea.hora) nueva.hora = tarea.hora;
+    if (tarea.etiqueta) nueva.etiqueta = tarea.etiqueta;
     // Los pasos vuelven a empezar sin marcar.
     if (Array.isArray(tarea.subtareas) && tarea.subtareas.length) {
         nueva.subtareas = tarea.subtareas.map((s, i) => ({ id: `${nueva.id}_${i}`, texto: s.texto, hecha: false }));
@@ -435,8 +566,10 @@ function renderizarTareas() {
 
     if (spanCantCompletadas) spanCantCompletadas.textContent = completadas.length;
 
-    const tareasAtrasadas = pendientes.filter(t => esTareaAtrasada(t));
-    const tareasEnTiempo = pendientes.filter(t => !esTareaAtrasada(t));
+    dibujarFiltroEtiquetas(pendientes);
+    const visibles = pendientes.filter(t => !filtroEtiqueta || t.etiqueta === filtroEtiqueta);
+    const tareasAtrasadas = visibles.filter(t => esTareaAtrasada(t));
+    const tareasEnTiempo = visibles.filter(t => !esTareaAtrasada(t));
 
     ordenCategorias.forEach(catClave => {
         let tareasDeGrupo = (catClave === 'atrasadas') ? tareasAtrasadas : tareasEnTiempo.filter(t => t.categoria === catClave);
@@ -600,14 +733,35 @@ function crearElementoTarjetaTarea(tarea, esAtrasada) {
     textoSpan.textContent = esAtrasada ? `⚠️ ${tarea.texto}` : tarea.texto;
 
     columnaTexto.appendChild(textoSpan);
+    const chips = document.createElement('div');
+    chips.className = 'chips-tarea';
     const textoFecha = textoFechaTarea(tarea);
     if (textoFecha) {
         const chipFecha = document.createElement('span');
         chipFecha.classList.add('chip-fecha-tarea');
         if (esAtrasada) chipFecha.classList.add('atrasada');
         chipFecha.textContent = textoFecha;
-        columnaTexto.appendChild(chipFecha);
+        chips.appendChild(chipFecha);
     }
+    if (!tarea.completada) {
+        // La etiqueta se cambia ahí mismo: es un selector con forma de chip.
+        const selEtiqueta = document.createElement('select');
+        selEtiqueta.className = `chip-etiqueta${tarea.etiqueta ? '' : ' vacia'}`;
+        selEtiqueta.setAttribute('aria-label', `Etiqueta de ${tarea.texto}`);
+        llenarSelectEtiquetas(selEtiqueta, tarea.etiqueta);
+        selEtiqueta.addEventListener('change', () => {
+            if (selEtiqueta.value) tarea.etiqueta = selEtiqueta.value;
+            else delete tarea.etiqueta;
+            refrescarTareasEnTodo();
+        });
+        chips.appendChild(selEtiqueta);
+    } else if (tarea.etiqueta) {
+        const chipEtiqueta = document.createElement('span');
+        chipEtiqueta.className = 'chip-fecha-tarea';
+        chipEtiqueta.textContent = tarea.etiqueta;
+        chips.appendChild(chipEtiqueta);
+    }
+    if (chips.childNodes.length) columnaTexto.appendChild(chips);
 
     textoSpan.addEventListener('blur', () => {
         let nuevoTexto = textoSpan.textContent.replace(/^⚠️\s*/, '').trim();

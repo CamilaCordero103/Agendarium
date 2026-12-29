@@ -403,7 +403,8 @@ function renderizarCalendario() {
             pill.classList.add('pill-bienestar-mes', `nivel-${infoBienestar.nivel}`);
             if (infoBienestar.perfecto) pill.classList.add('perfecto');
             pill.setAttribute('data-tooltip', infoBienestar.tooltip);
-            pill.textContent = `${infoBienestar.perfecto ? '🌟' : '🌿'} ${infoBienestar.porcentaje}%`;
+            // El día perfecto (todos los hábitos) lleva solo la estrella: el % también suma agua y ánimo.
+            pill.textContent = infoBienestar.perfecto ? '🌟' : `🌿 ${infoBienestar.porcentaje}%`;
             ladoDerecho.appendChild(pill);
         }
 
@@ -530,6 +531,8 @@ function abrirModalDia(clave, dia, mesNombre) {
         const elHobbies = document.getElementById('texto-hobbies');
         if (elResumen) elResumen.value = datos.resumen || "";
         if (elHobbies) elHobbies.value = datos.hobbies || "";
+        // Hobbies ya no se usa: solo aparece en los días donde escribiste algo.
+        document.getElementById('campo-hobbies-modal').classList.toggle('oculto', !(datos.hobbies || "").trim());
 
         renderizarTareasCasaModal();
 

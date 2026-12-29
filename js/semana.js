@@ -46,6 +46,8 @@ if (btnEditarEnfoque) {
             vLectura.classList.add('oculto');
             vEdicion.classList.remove('oculto');
             btnEditarEnfoque.textContent = "💾 Guardar";
+            document.getElementById('tarjeta-enfoque-semana').classList.remove('tarjeta-vacia');
+            document.getElementById('texto-enfoque-semana').focus();
         } else {
             guardarDatosSemana();
             vEdicion.classList.add('oculto');
@@ -103,6 +105,7 @@ function renderizarVistaSemana() {
     const inputEnfoque = document.getElementById('texto-enfoque-semana');
     if (elDisplayEnfoque) elDisplayEnfoque.textContent = txtEnfoque.trim() !== "" ? txtEnfoque : "Ninguno";
     if (inputEnfoque) inputEnfoque.value = txtEnfoque;
+    ajustarTarjetaVacia('tarjeta-enfoque-semana', 'btn-editar-enfoque-semana', 'vista-edicion-enfoque', txtEnfoque.trim() === "");
 
     const nombresDias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
 
@@ -182,6 +185,21 @@ function renderizarVistaSemana() {
             });
         }
 
+        // Lo que registraste ese día (ánimo, agua, hábitos…), en chiquito.
+        const resumenDia = filtroSemanaActual === "todos" ? resumenCortoDia(claveFecha, datosDia) : [];
+        if (resumenDia.length) {
+            const li = document.createElement('li');
+            li.className = 'resumen-dia-semana';
+            resumenDia.forEach(([texto, titulo]) => {
+                const s = document.createElement('span');
+                s.textContent = texto;
+                s.title = titulo;
+                li.appendChild(s);
+            });
+            ulContenido.appendChild(li);
+            tieneItems = true;
+        }
+
         if (!tieneItems) {
             const vacio = document.createElement('li');
             vacio.classList.add('texto-vacio-semana');
@@ -205,6 +223,31 @@ function renderizarVistaSemana() {
         fechasSemana.push(claveDeFecha(dCol));
     }
     renderizarHeatmapContenedor('heatmap-semana', fechasSemana);
+}
+
+// [texto, descripción] de cada cosa que registraste en un día.
+function resumenCortoDia(clave, datos) {
+    const lista = [];
+    if (VALORES_ANIMO[datos.animo] !== undefined) lista.push([datos.animo, 'Ánimo']);
+    const vasos = Number(datos.vasosAgua) || 0;
+    if (vasos > 0) lista.push([`💧${formatearVasos(vasos)}`, 'Vasos de agua']);
+    const habitos = listaHabitos.filter(h => h.historial && h.historial[clave]).length;
+    if (habitos) lista.push([`🐢${habitos}`, 'Hábitos hechos']);
+    if ((datos.resumen || '').trim()) lista.push(['📖', 'Diario']);
+    if (Object.values(datos.comidasDetalle || {}).some(c => String(c || '').trim())) lista.push(['🍽️', 'Comidas']);
+    if (Array.isArray(datos.imagenesBase64) && datos.imagenesBase64.length) lista.push(['📸', 'Fotos']);
+    return lista;
+}
+
+// Tarjeta de Enfoque o Metas: si está vacía queda en una línea con "＋ Agregar".
+function ajustarTarjetaVacia(idTarjeta, idBoton, idEdicion, vacia) {
+    const tarjeta = document.getElementById(idTarjeta);
+    const boton = document.getElementById(idBoton);
+    const edicion = document.getElementById(idEdicion);
+    if (!tarjeta || !boton || !edicion) return;
+    const editando = !edicion.classList.contains('oculto');
+    tarjeta.classList.toggle('tarjeta-vacia', vacia && !editando);
+    if (!editando) boton.textContent = vacia ? '＋ Agregar' : '✏️ Editar';
 }
 
 // Qué tareas mostrar en una columna de la semana:

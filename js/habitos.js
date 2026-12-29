@@ -527,7 +527,9 @@ function renderizarModuloHabitos() {
     const totalDiasMes = new Date(año, mes + 1, 0).getDate();
 
     if (listaHabitos.length === 0) {
-        contenedorTabla.innerHTML = "<p class='texto-vacio-centrado'>No tienes hábitos registrados. ¡Crea el primero arriba!</p>";
+        contenedorTabla.innerHTML = "<p class='texto-vacio-centrado'>No tienes hábitos registrados. ¡Crea el primero aquí abajo!</p>";
+        const detalles = document.getElementById('detalles-crear-habito');
+        if (detalles) detalles.open = true;
         renderizarPixelArtCanvas(0);
         return;
     }
