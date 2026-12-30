@@ -16,6 +16,9 @@
     const hechosDe = (r, clave) => (r.historial && Array.isArray(r.historial[clave]) ? r.historial[clave] : []);
     const completa = (r, clave) => r.pasos.length > 0 && r.pasos.every(p => hechosDe(r, clave).includes(p.id));
 
+    // Las rutinas terminadas se pliegan solas; aquí quedan las que abriste para mirar.
+    const abiertas = new Set();
+
     function alternarPaso(r, paso) {
         const clave = obtenerClaveHoy();
         r.historial = r.historial || {};
@@ -27,6 +30,7 @@
         Object.keys(r.historial).sort().slice(0, -400).forEach(k => delete r.historial[k]);
         guardar();
         if (!estaba && completa(r, clave)) {
+            abiertas.delete(r.id);
             Sonidos.celebrar();
             const tarjeta = document.querySelector(`.rutina-hoy[data-id="${r.id}"]`);
             if (tarjeta && typeof lanzarConfetiEnElemento === 'function') lanzarConfetiEnElemento(tarjeta);
@@ -58,10 +62,23 @@
         rutinas.forEach(r => {
             const hechos = hechosDe(r, clave);
             const bloque = document.createElement('div');
-            bloque.className = `rutina-hoy${completa(r, clave) ? ' completa' : ''}`;
+            const lista = completa(r, clave);
+            const plegada = lista && !abiertas.has(r.id);
+            bloque.className = `rutina-hoy${lista ? ' completa' : ''}${plegada ? ' rutina-plegada' : ''}`;
             bloque.dataset.id = r.id;
-            const cabecera = document.createElement('div');
+            const cabecera = document.createElement(lista ? 'button' : 'div');
             cabecera.className = 'cabecera-rutina-hoy';
+            if (lista) {
+                cabecera.type = 'button';
+                cabecera.setAttribute('aria-expanded', plegada ? 'false' : 'true');
+                cabecera.title = plegada ? 'Ver los pasos' : 'Plegar';
+                cabecera.addEventListener('click', () => {
+                    if (plegada) abiertas.add(r.id); else abiertas.delete(r.id);
+                    dibujarHoy();
+                    const nueva = document.querySelector(`.rutina-hoy[data-id="${r.id}"] .cabecera-rutina-hoy`);
+                    if (nueva) nueva.focus({ preventScroll: true });
+                });
+            }
             const titulo = document.createElement('span');
             titulo.className = 'nombre-rutina-hoy';
             titulo.textContent = `${r.emoji || '✨'} ${r.nombre}`;

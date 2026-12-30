@@ -502,6 +502,7 @@ if (btnSuaveCarta) btnSuaveCarta.addEventListener('click', () => window.Rincon &
 // ==========================================
 // Valores aproximados: lo que aporta cada una en vasos de agua (250 ml).
 const BEBIDAS = [
+    { id: 'agua', emoji: '💧', nombre: 'Agua', vale: 1 },
     { id: 'te', emoji: '🍵', nombre: 'Té o infusión', corto: 'Té', vale: 1 },
     { id: 'cafe', emoji: '☕', nombre: 'Café', vale: 0.5 },
     { id: 'jugo', emoji: '🧃', nombre: 'Jugo', vale: 0.75 },
@@ -510,9 +511,7 @@ const BEBIDAS = [
     { id: 'sopa', emoji: '🍲', nombre: 'Sopa', vale: 0.5 },
     { id: 'mate', emoji: '🧉', nombre: 'Mate', vale: 1 }
 ];
-// El agua se suma con su propio botón, así que no va entre los de arriba.
-const AGUA = { id: 'agua', emoji: '💧', nombre: 'Agua', vale: 1 };
-const bebidaPorId = id => id === 'agua' ? AGUA : BEBIDAS.find(b => b.id === id);
+const bebidaPorId = id => BEBIDAS.find(b => b.id === id);
 
 function vasosDelDia(datos) {
     return typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
@@ -525,11 +524,15 @@ function sumarBebida(id) {
     const datos = Almacen.leerJSON(clave) || {};
     datos.bebidas = Array.isArray(datos.bebidas) ? datos.bebidas : [];
     const hora = horaActualTexto();
-    datos.bebidas.push({ b: id, h: hora });
-    Almacen.setItem(clave, JSON.stringify(datos));
+    // El agua la anota guardarVasosAgua, que junta los toques seguidos ("Agua ×3").
+    const esAgua = id === 'agua';
+    if (!esAgua) {
+        datos.bebidas.push({ b: id, h: hora });
+        Almacen.setItem(clave, JSON.stringify(datos));
+    }
     const antes = vasosDelDia(datos);
     if (antes < META_VASOS_AGUA && antes + bebida.vale >= META_VASOS_AGUA) Sonidos.celebrar(); else Sonidos.pop(0.9);
-    guardarVasosAgua(antes + bebida.vale);
+    guardarVasosAgua(antes + bebida.vale, { esAgua });
     // En el celular no hay mouse para ver el detalle: se dice qué se anotó y cuánto cuenta.
     ofrecerDeshacer(`${bebida.emoji} ${bebida.corto || bebida.nombre}: +${formatearVasos(bebida.vale)} vaso`, () => {
         const actuales = (Almacen.leerJSON(clave) || {}).bebidas || [];

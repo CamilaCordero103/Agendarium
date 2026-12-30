@@ -112,6 +112,30 @@
         });
     });
 
+    // ---------- Encoger los paneles (solo en el computador; queda así en este dispositivo) ----------
+    const PREF_PANELES = 'pref_cuadernos_encogidos';
+    let encogidos = [];
+    try { encogidos = JSON.parse(localStorage.getItem(PREF_PANELES)) || []; } catch (e) { /* sin preferencia guardada */ }
+    if (!Array.isArray(encogidos)) encogidos = [];
+    function aplicarPaneles() {
+        app.querySelectorAll('.btn-encoger-panel').forEach(btn => {
+            const { panel, nombre } = btn.dataset;
+            const cerrado = encogidos.includes(panel);
+            app.classList.toggle(`sin-${panel}`, cerrado);
+            btn.querySelector('.flecha-encoger').textContent = cerrado ? '»' : '«';
+            btn.title = cerrado ? `Mostrar ${nombre.toLowerCase()}` : `Encoger ${nombre.toLowerCase()}`;
+            btn.setAttribute('aria-label', btn.title);
+            btn.setAttribute('aria-expanded', cerrado ? 'false' : 'true');
+        });
+    }
+    app.querySelectorAll('.btn-encoger-panel').forEach(btn => btn.addEventListener('click', () => {
+        const { panel } = btn.dataset;
+        encogidos = encogidos.includes(panel) ? encogidos.filter(x => x !== panel) : [...encogidos, panel];
+        try { localStorage.setItem(PREF_PANELES, JSON.stringify(encogidos)); } catch (e) { /* sin preferencia guardada */ }
+        aplicarPaneles();
+    }));
+    aplicarPaneles();
+
     // ---------- Columna 1: cuadernos y filtros ----------
     function renderizarColumnaCuadernos() {
         const filtros = $('cuadernos-lista-filtros');
@@ -121,7 +145,7 @@
 
         const activas = paginas.filter(p => !p.papelera);
         const fijos = [
-            { id: 'todas', texto: '🗂️ Todas las notas', cuenta: activas.length },
+            { id: 'todas', texto: '📚 Mi estante', cuenta: activas.length },
             { id: 'favoritas', texto: '⭐ Favoritas', cuenta: activas.filter(p => p.favorita).length },
             { id: 'papelera', texto: '🗑️ Papelera', cuenta: paginas.filter(p => p.papelera).length }
         ];
@@ -213,7 +237,7 @@
         const notas = paginas.filter(p => String(p.cuadernoId) === String(c.id) && !p.papelera);
         const seguro = await Dialogo.confirmar({
             titulo: `¿Borrar el cuaderno "${c.nombre}"?`,
-            mensaje: notas.length ? `Sus ${notas.length} nota(s) se moverán a la papelera, desde donde puedes recuperarlas.` : '',
+            mensaje: notas.length ? `Sus ${notas.length} libreta(s) se moverán a la papelera, desde donde puedes recuperarlas.` : '',
             aceptar: 'Borrar',
             peligro: true
         });
@@ -274,7 +298,7 @@
     }
 
     function nombreArchivo(t) {
-        return (String(t || 'nota').replace(/[\\/:*?"<>|#]+/g, '').trim().slice(0, 60) || 'nota');
+        return (String(t || 'libreta').replace(/[\\/:*?"<>|#]+/g, '').trim().slice(0, 60) || 'libreta');
     }
 
     // PDF: abre la ventana de impresión del navegador, donde eliges "Guardar como PDF".
@@ -346,6 +370,9 @@
     function aplicarPapelEditor() {
         const p = paginaActual();
         editor.dataset.papel = p ? papelDe(p.cuadernoId) : 'liso';
+        const tapa = p && (cuadernoPorId(p.cuadernoId) || {}).tapa;
+        if (tapa) $('tapa-libreta').style.setProperty('--tapa', tapa);
+        else $('tapa-libreta').style.removeProperty('--tapa');
     }
 
     let modalEstilo = null;
@@ -448,11 +475,11 @@
     }
 
     function tituloDeFiltro() {
-        if (filtroActual === 'todas') return 'Todas las notas';
+        if (filtroActual === 'todas') return '📚 Mi estante';
         if (filtroActual === 'favoritas') return '⭐ Favoritas';
         if (filtroActual === 'papelera') return '🗑️ Papelera';
         const c = cuadernoPorId(filtroActual);
-        return c ? c.nombre : 'Notas';
+        return c ? c.nombre : 'Libretas';
     }
 
     function renderizarListaPaginas() {
@@ -471,7 +498,7 @@
             btnVaciar.classList.add('btn-pill-mini');
             btnVaciar.textContent = 'Vaciar papelera';
             btnVaciar.addEventListener('click', async () => {
-                const seguro = await Dialogo.confirmar({ titulo: '¿Vaciar la papelera?', mensaje: `Se borrarán para siempre ${lista.length} nota(s). Esto no se puede deshacer.`, aceptar: 'Vaciar', peligro: true });
+                const seguro = await Dialogo.confirmar({ titulo: '¿Vaciar la papelera?', mensaje: `Se borrarán para siempre ${lista.length} libreta(s). Esto no se puede deshacer.`, aceptar: 'Vaciar', peligro: true });
                 if (!seguro) return;
                 lista.forEach(p => Almacen.registrarBorrado(CLAVE_PAGINAS, p.id));
                 paginas = paginas.filter(p => !p.papelera);
@@ -479,7 +506,7 @@
                 guardarPaginas();
                 renderizarTodo();
             });
-            li.append('Las notas de la papelera se pueden restaurar. ');
+            li.append('Las libretas de la papelera se pueden restaurar. ');
             li.appendChild(btnVaciar);
             ul.appendChild(li);
         }
@@ -488,8 +515,8 @@
             const vacio = document.createElement('li');
             vacio.classList.add('texto-vacio');
             vacio.textContent = textoBusqueda
-                ? 'No hay notas que coincidan con la búsqueda.'
-                : (filtroActual === 'papelera' ? 'La papelera está vacía.' : 'Aún no hay notas aquí. Crea una con "+ Nota".');
+                ? 'No encontré nada con eso en tu estante 🔍'
+                : (filtroActual === 'papelera' ? 'La papelera está vacía.' : 'Aquí no hay nada todavía. Abre una con "＋ Nueva".');
             ul.appendChild(vacio);
             return;
         }
@@ -506,7 +533,7 @@
 
             const resumen = document.createElement('div');
             resumen.classList.add('item-pagina-resumen');
-            resumen.textContent = textoPlano(p.contenido).slice(0, 110) || 'Nota vacía';
+            resumen.textContent = textoPlano(p.contenido).slice(0, 110) || 'Libreta vacía';
 
             const meta = document.createElement('div');
             meta.classList.add('item-pagina-meta');
@@ -531,7 +558,7 @@
                     if (!cuadernoPorId(p.cuadernoId)) p.cuadernoId = cuadernos[0].id;
                     guardarPaginas();
                     renderizarTodo();
-                    mostrarToast('Nota restaurada ✨');
+                    mostrarToast('Libreta restaurada ✨');
                 });
                 const btnBorrarSiempre = document.createElement('button');
                 btnBorrarSiempre.type = 'button';
@@ -539,7 +566,7 @@
                 btnBorrarSiempre.textContent = 'Borrar';
                 btnBorrarSiempre.addEventListener('click', async (e) => {
                     e.stopPropagation();
-                    const seguro = await Dialogo.confirmar({ titulo: '¿Borrar esta nota para siempre?', mensaje: 'Esto no se puede deshacer.', aceptar: 'Borrar', peligro: true });
+                    const seguro = await Dialogo.confirmar({ titulo: '¿Borrar esta libreta para siempre?', mensaje: 'Esto no se puede deshacer.', aceptar: 'Borrar', peligro: true });
                     if (!seguro) return;
                     paginas = paginas.filter(x => x.id !== p.id);
                     Almacen.registrarBorrado(CLAVE_PAGINAS, p.id);
@@ -656,7 +683,7 @@
         p.editado = Date.now();
         guardarPaginas();
         if (typeof renderizarCalendario === 'function') renderizarCalendario();
-        mostrarToast(p.fecha ? `📅 Nota ligada al ${formatearFechaCorta(fechaDeClave(p.fecha))}` : 'Nota desligada del calendario');
+        mostrarToast(p.fecha ? `📅 Libreta ligada al ${formatearFechaCorta(fechaDeClave(p.fecha))}` : 'Libreta desligada del calendario');
     });
 
     // ---------- Columna 3: editor ----------
@@ -896,7 +923,7 @@
         p.cuadernoId = c.id;
         p.editado = Date.now();
         guardarPaginas();
-        mostrarToast(`Nota movida a ${c.nombre}`);
+        mostrarToast(`Libreta movida a ${c.nombre}`);
         aplicarPapelEditor();
         renderizarTodo();
     });
@@ -940,12 +967,12 @@
         p.editado = Date.now();
         guardarPaginas();
         if (p.papelera) {
-            mostrarToast('🗑️ Nota enviada a la papelera (puedes restaurarla desde ahí)', 4000);
+            mostrarToast('🗑️ Libreta enviada a la papelera (puedes restaurarla desde ahí)', 4000);
             paginaActualId = null;
             mostrarEditor(false);
             irA('lista');
         } else {
-            mostrarToast('Nota restaurada ✨');
+            mostrarToast('Libreta restaurada ✨');
             abrirPagina(p.id);
         }
         renderizarTodo();
@@ -957,7 +984,7 @@
         const el = $('conteo-notas-titulo');
         if (!el) return;
         const total = paginas.filter(p => !p.papelera).length;
-        el.textContent = total ? ` · ${total} nota${total === 1 ? '' : 's'}` : '';
+        el.textContent = total ? ` · ${total} en tu estante` : '';
     }
     document.addEventListener('cuadernos:cambio', actualizarConteoTitulo);
 
@@ -996,7 +1023,7 @@
         plantillas: () => Object.keys(PLANTILLAS),
         // Crea una nota (en blanco o con plantilla), ligada a hoy, y la abre en Cuadernos.
         crearNota(tipo) {
-            const datos = PLANTILLAS[tipo] ? PLANTILLAS[tipo]() : { titulo: `Nota · ${fechaLarga()}` };
+            const datos = PLANTILLAS[tipo] ? PLANTILLAS[tipo]() : { titulo: `Libreta · ${fechaLarga()}` };
             datos.fecha = obtenerClaveHoy();
             filtroActual = 'todas';
             const nueva = crearPagina(datos);

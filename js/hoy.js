@@ -221,12 +221,6 @@ function cargarVistaHoy() {
         if (window.Rutinas) Rutinas.dibujarHoy();
     }
 
-    const comidas = datos.comidasDetalle || {};
-    if (document.getElementById('hoy-desayuno')) document.getElementById('hoy-desayuno').value = comidas.desayuno || "";
-    if (document.getElementById('hoy-almuerzo')) document.getElementById('hoy-almuerzo').value = comidas.almuerzo || "";
-    if (document.getElementById('hoy-cena')) document.getElementById('hoy-cena').value = comidas.cena || "";
-    if (document.getElementById('hoy-snacks')) document.getElementById('hoy-snacks').value = comidas.snacks || "";
-
     // Si estás escribiendo en uno de estos campos, no se pisa lo que escribes.
     const asignarSiNoEnfocado = (id, valor) => {
         const el = document.getElementById(id);
@@ -380,13 +374,7 @@ function guardarDatosHoy(refrescar = false) {
     const valor = id => document.getElementById(id) ? document.getElementById(id).value : "";
 
     const datosHoy = {
-        ...datosAnteriores,
-        comidasDetalle: {
-            desayuno: valor('hoy-desayuno'),
-            almuerzo: valor('hoy-almuerzo'),
-            cena: valor('hoy-cena'),
-            snacks: valor('hoy-snacks')
-        },
+        ...datosAnteriores, // lo de la ventana del día (comidas, hobbies…) queda intacto
         resumen: valor('hoy-resumen'),
         imagenesBase64: imagenesHoy
     };
@@ -445,10 +433,8 @@ function actualizarMedidorAnimoMes(año, mes, idMarcador, idTexto, idDetalle = n
 
 // Las caritas de ánimo de Hoy viven en dia-cozy.js (se pueden registrar varias en el día).
 
-['hoy-desayuno', 'hoy-almuerzo', 'hoy-cena', 'hoy-snacks', 'hoy-resumen'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', guardarHoyMientrasEscribes);
-});
+const campoDiarioHoy = document.getElementById('hoy-resumen');
+if (campoDiarioHoy) campoDiarioHoy.addEventListener('input', guardarHoyMientrasEscribes);
 
 // ==========================================
 // 11. GALERÍAS Y LIGHTBOX

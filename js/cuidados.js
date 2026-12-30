@@ -1,6 +1,6 @@
 // Agendarium · Cuidados en Hoy: 😴 sueño, 💊 remedios y vitaminas, y 🌬️ un minuto de calma.
 // Sueño y remedios son tarjetas de Hoy (se ocultan en "⚙️ Personalizar" como cualquier otra).
-//  - Sueño: en el día de hoy, datos.sueno = { acosto: "23:30", desperto: "07:10", calidad: 1..3 }.
+//  - Sueño: en el día de hoy, datos.sueno = { acosto: "23:30", desperto: "07:10", calidad: 1 | 2 | 2.5 | 3 }.
 //  - Remedios: la lista vive en "mis_remedios" [{ id, nombre, hora? }] y lo tomado en cada día,
 //    datos.remedios = { [id]: "HH:MM" en que lo marcaste }.
 (function iniciarCuidados() {
@@ -9,6 +9,7 @@
     const CALIDADES = [
         { valor: 1, emoji: '😵‍💫', texto: 'Mal' },
         { valor: 2, emoji: '😐', texto: 'Más o menos' },
+        { valor: 2.5, emoji: '🙂', texto: 'Normal' },
         { valor: 3, emoji: '😴', texto: 'Rico' }
     ];
     const horaAhora = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };

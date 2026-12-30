@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=32">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=31"></script>
+    <script src="js/tema.js?v=32"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -78,9 +78,11 @@
 
             <nav class="pestanas">
                 <button class="btn-pestana activa" data-destino="inicio" aria-label="Hoy"><span class="icono-pestana" aria-hidden="true">☀️</span><span class="texto-pestana">Hoy</span></button>
+                <div class="trio-tiempo">
                 <button class="btn-pestana" data-destino="semanal" aria-label="Semana"><span class="icono-pestana" aria-hidden="true">📅</span><span class="texto-pestana">Semana</span></button>
                 <button class="btn-pestana" data-destino="calendario" aria-label="Mes"><span class="icono-pestana" aria-hidden="true">🗓️</span><span class="texto-pestana">Mes</span></button>
                 <button class="btn-pestana" data-destino="anual" aria-label="Año"><span class="icono-pestana" aria-hidden="true">🎯</span><span class="texto-pestana">Año</span></button>
+                </div>
                 <button class="btn-pestana" data-destino="tareas" aria-label="Tareas"><span class="icono-pestana" aria-hidden="true">☑️</span><span class="texto-pestana">Tareas</span></button>
                 <button class="btn-pestana" data-destino="habitos" aria-label="Hábitos"><span class="icono-pestana" aria-hidden="true">🐢</span><span class="texto-pestana">Hábitos</span></button>
                 <button class="btn-pestana" data-destino="notas" aria-label="Notas"><span class="icono-pestana" aria-hidden="true">📌</span><span class="texto-pestana">Notas</span></button>
@@ -88,10 +90,12 @@
                 <button class="btn-pestana" data-destino="billetera" aria-label="Billetera"><span class="icono-pestana" aria-hidden="true">👛</span><span class="texto-pestana">Billetera</span></button>
                 <button class="btn-pestana" data-destino="despensa" aria-label="Despensa"><span class="icono-pestana" aria-hidden="true">🛒</span><span class="texto-pestana">Despensa</span></button>
                 <button class="btn-pestana" data-destino="rincon" aria-label="Mi rincón"><span class="icono-pestana" aria-hidden="true">🫙</span><span class="texto-pestana">Mi rincón</span></button>
-                <button type="button" id="btn-guia" class="btn-pestana btn-pestana-especial" aria-label="Guía: todo lo que puedes hacer" title="Guía"><span class="icono-pestana" aria-hidden="true">💡</span><span class="texto-pestana">Guía</span></button>
+                <div class="pie-menu">
+                <button type="button" id="btn-guia" class="btn-pestana btn-pestana-especial" aria-label="Guía: todo lo que puedes hacer"><span class="icono-pestana" aria-hidden="true">💡</span><span class="texto-pestana">Guía</span></button>
                 <button type="button" id="btn-mi-espacio" class="btn-pestana btn-pestana-especial" aria-label="Mi espacio"><span class="icono-pestana" aria-hidden="true">⚙️</span><span class="texto-pestana">Mi espacio</span></button>
                 <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
                 <button type="button" id="btn-instalar-app" class="btn-pestana btn-pestana-especial oculto" aria-label="Instalar app"><span class="icono-pestana" aria-hidden="true">📲</span><span class="texto-pestana">Instalar app</span></button>
+                </div>
             </nav>
         </aside>
 
@@ -190,6 +194,12 @@
                             <div id="recorrido-animo-hoy" class="recorrido-animos" aria-live="polite"></div>
                         </div>
 
+                    <!-- Rincón brujil (se enciende en Mi espacio) -->
+                    <div class="tarjeta-hoy tarjeta-brujil modulo-apagado" data-tarjeta="brujil" data-nombre="🔮 Carta del día y luna">
+                        <h3>🔮 Carta del día</h3>
+                        <div id="brujil-hoy" class="cuerpo-brujil"></div>
+                    </div>
+
                         <!-- Card Eventos Hoy -->
                         <div class="tarjeta-hoy" data-tarjeta="eventos" data-nombre="🎉 Eventos">
                             <h3>🎉 Eventos de hoy</h3>
@@ -218,14 +228,9 @@
 
                             <div class="col-controles-agua">
                                 <div id="fila-iconos-vasos" class="fila-iconos-vasos"></div>
-                                <div class="botones-agua-flex">
-                                    <button type="button" id="btn-restar-agua" class="btn-estetico-secundario btn-compacto">-1 Vaso</button>
-                                    <button type="button" id="btn-sumar-agua" class="btn-estetico-principal btn-compacto">+1 Vaso (250ml)</button>
-                                </div>
                             </div>
                         </div>
-                        <div class="bebidas-agua" role="group" aria-label="Sumar otra bebida">
-                            <span class="etiqueta-bebidas">¿Otra cosa?</span>
+                        <div class="bebidas-agua" role="group" aria-label="Sumar una bebida">
                             <div id="botones-bebidas" class="botones-bebidas"></div>
                         </div>
                         <div id="bebidas-de-hoy" class="bebidas-de-hoy" aria-live="polite"></div>
@@ -314,7 +319,6 @@
                         </div>
                     </div>
 
-                    <!-- Fila Diario y Comidas -->
                     <!-- Rutinas -->
                     <div class="tarjeta-hoy tarjeta-rutinas" data-tarjeta="rutinas" data-nombre="🌅 Rutinas">
                         <div class="fila-entre u-gap-8">
@@ -335,8 +339,8 @@
                         <div class="fila-entre u-envolver u-gap-8">
                             <h3>📓 Mis cuadernos</h3>
                             <div class="acciones-cuadernos-hoy">
-                                <select id="select-nueva-nota-hoy" class="select-estetico select-compacto" aria-label="Crear una nota ligada a hoy">
-                                    <option value="">＋ Nueva nota de hoy…</option>
+                                <select id="select-nueva-nota-hoy" class="select-estetico select-compacto" aria-label="Crear una libreta ligada a hoy">
+                                    <option value="">＋ Nueva libreta de hoy…</option>
                                     <option value="blanco">📝 En blanco</option>
                                     <option value="diario">☀️ Diario</option>
                                     <option value="compras">🛒 Lista de compras</option>
@@ -350,35 +354,27 @@
                             </div>
                         </div>
                         <div class="barra-cuadernos-hoy">
-                            <div class="pills-cuadernos-hoy" role="group" aria-label="Qué notas mostrar">
+                            <div class="pills-cuadernos-hoy" role="group" aria-label="Qué libretas mostrar">
                                 <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="hoy">📅 De hoy</button>
                                 <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="fijadas">📌 Fijadas</button>
                                 <button type="button" class="btn-filtro-semana" data-filtro-cuadernos="recientes">🕐 Recientes</button>
                             </div>
-                            <input type="search" id="buscar-cuadernos-hoy" class="input-estetico input-buscar-cuadernos-hoy" placeholder="🔍 Buscar en tus notas…" aria-label="Buscar en tus notas">
+                            <input type="search" id="buscar-cuadernos-hoy" class="input-estetico input-buscar-cuadernos-hoy" placeholder="🔍 Buscar en tus libretas…" aria-label="Buscar en tus libretas">
                         </div>
                         <div class="cuerpo-cuadernos-hoy">
-                            <ul id="lista-cuadernos-hoy" class="lista-cuadernos-hoy" aria-label="Notas"></ul>
+                            <ul id="lista-cuadernos-hoy" class="lista-cuadernos-hoy" aria-label="Libretas"></ul>
                             <div id="visor-cuadernos-hoy" class="visor-cuadernos-hoy" aria-live="polite"></div>
                         </div>
                     </div>
 
-                    <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario, comidas y fotos" data-tamano="grande">
+                    <div class="tarjeta-hoy tarjeta-rectangulo-grande" data-tarjeta="diario" data-nombre="📖 Diario y fotos" data-tamano="grande">
                         <div class="fila-entre">
-                            <h3>📖 Resumen y diario personal</h3>
+                            <h3>📖 Diario y fotos</h3>
                             <button type="button" id="btn-scrapbook-hoy" class="btn-estetico-secundario">📸 Guardar scrapbook</button>
                         </div>
                         <div id="stickers-hoy" class="stickers-dia stickers-hoy"></div>
                         <textarea id="hoy-resumen" class="auto-expand textarea-grande-hoy" placeholder="Escribe aquí tu diario o resumen del día..."></textarea>
 
-                        <h3 class="u-mt-14">🍽️ Registro de comidas</h3>
-                        <div class="grid-comidas-cuatro">
-                            <input type="text" id="hoy-desayuno" class="input-estetico" placeholder="☕ Desayuno...">
-                            <input type="text" id="hoy-almuerzo" class="input-estetico" placeholder="🥗 Almuerzo...">
-                            <input type="text" id="hoy-cena" class="input-estetico" placeholder="🍲 Cena...">
-                            <input type="text" id="hoy-snacks" class="input-estetico" placeholder="🍎 Snacks...">
-                        </div>
-                        
                         <div class="campo-fotos-hoy u-mt-12">
                             <label>📸 Capturas / recuerdos de hoy:</label>
                             <input class="u-escondido" type="file" id="hoy-input-imagen" accept="image/*" multiple>
@@ -722,6 +718,7 @@
                 <div class="cuadernos-app" id="cuadernos-app" data-vista="lista">
                     <!-- Columna 1: cuadernos -->
                     <aside class="cuadernos-col-cuadernos">
+                        <button type="button" class="btn-encoger-panel solo-escritorio" data-panel="cuadernos" data-nombre="Cuadernos"><span class="flecha-encoger" aria-hidden="true">«</span></button>
                         <nav id="cuadernos-lista-filtros" class="cuadernos-filtros-fijos"></nav>
                         <div class="cuadernos-subtitulo">
                             <span>Mis cuadernos</span>
@@ -732,11 +729,12 @@
 
                     <!-- Columna 2: lista de notas -->
                     <div class="cuadernos-col-notas">
+                        <button type="button" class="btn-encoger-panel solo-escritorio" data-panel="notas" data-nombre="Libretas"><span class="flecha-encoger" aria-hidden="true">«</span></button>
                         <div class="cuadernos-col-cabecera">
                             <button type="button" class="btn-volver-cuadernos solo-movil" data-ir="cuadernos" aria-label="Volver a cuadernos">‹</button>
-                            <h3 id="cuadernos-titulo-lista">Todas las notas</h3>
+                            <h3 id="cuadernos-titulo-lista">📚 Mi estante</h3>
                             <div class="grupo-nueva-nota">
-                                <button type="button" id="btn-nueva-pagina" class="btn-estetico-principal btn-mini">+ Nota</button>
+                                <button type="button" id="btn-nueva-pagina" title="Nueva libreta" aria-label="Nueva libreta" class="btn-estetico-principal btn-mini">＋ Nueva</button>
                                 <select id="select-plantilla-cuaderno" class="select-estetico select-mini" aria-label="Crear desde una plantilla">
                                     <option value="">📋 Plantilla…</option>
                                     <option value="diario">📔 Diario</option>
@@ -750,8 +748,8 @@
                             </div>
                         </div>
                         <div class="cuadernos-buscador">
-                            <input type="search" id="cuadernos-buscar" class="input-estetico" placeholder="🔍 Buscar en las notas...">
-                            <select id="cuadernos-orden" class="select-estetico" aria-label="Ordenar notas">
+                            <input type="search" id="cuadernos-buscar" class="input-estetico" placeholder="🔍 Buscar en tu estante…">
+                            <select id="cuadernos-orden" class="select-estetico" aria-label="Ordenar libretas">
                                 <option value="editado">Última edición</option>
                                 <option value="creado">Fecha de creación</option>
                                 <option value="titulo">Título (A-Z)</option>
@@ -764,14 +762,14 @@
                     <div class="cuadernos-col-editor">
                         <div id="cuadernos-editor-vacio" class="cuadernos-editor-vacio">
                             <span class="icono-grande">📝</span>
-                            <p>Elige una nota o crea una nueva.</p>
+                            <p>Elige una de tu estante o abre una nueva.</p>
                         </div>
                         <div id="cuadernos-editor" class="cuadernos-editor oculto">
                             <div class="cuadernos-editor-barra-superior">
                                 <button type="button" class="btn-volver-cuadernos solo-movil" data-ir="lista" aria-label="Volver a la lista">‹</button>
-                                <select id="cuadernos-mover-a" class="select-estetico select-mini" aria-label="Cuaderno de esta nota"></select>
-                                <label class="dia-ligado-nota" title="Liga esta nota a un día: aparecerá en el calendario y en la ventana de ese día">
-                                    📅 <input type="date" id="cuadernos-dia-ligado" class="input-dia-ligado" aria-label="Día ligado a esta nota">
+                                <select id="cuadernos-mover-a" class="select-estetico select-mini" aria-label="Cuaderno de esta libreta"></select>
+                                <label class="dia-ligado-nota" title="Liga esta libreta a un día: aparecerá en el calendario y en la ventana de ese día">
+                                    📅 <input type="date" id="cuadernos-dia-ligado" class="input-dia-ligado" aria-label="Día ligado a esta libreta">
                                 </label>
                                 <span id="cuadernos-fecha-edicion" class="cuadernos-fecha-edicion"></span>
                                 <div class="cuadernos-acciones-nota">
@@ -779,9 +777,9 @@
                                     <button type="button" id="btn-favorita-pagina" class="btn-icono-cuaderno" title="Favorita" aria-label="Marcar como favorita">☆</button>
                                     <select id="select-exportar-nota" class="select-exportar-nota" aria-label="Exportar" title="Exportar">
                                         <option value="">⬇️</option>
-                                        <option value="pdf">📄 Esta nota en PDF</option>
-                                        <option value="word">📝 Esta nota en Word</option>
-                                        <option value="texto">🔤 Esta nota en texto</option>
+                                        <option value="pdf">📄 Esta libreta en PDF</option>
+                                        <option value="word">📝 Esta libreta en Word</option>
+                                        <option value="texto">🔤 Esta libreta en texto</option>
                                         <option value="pdf-cuaderno">📚 Todo el cuaderno en PDF</option>
                                         <option value="word-cuaderno">📚 Todo el cuaderno en Word</option>
                                     </select>
@@ -789,8 +787,6 @@
                                     <button type="button" id="btn-borrar-pagina" class="btn-icono-cuaderno" title="Mover a la papelera" aria-label="Mover a la papelera">🗑️</button>
                                 </div>
                             </div>
-
-                            <input type="text" id="cuadernos-titulo-pagina" class="cuadernos-titulo-pagina" placeholder="Título" aria-label="Título de la nota">
 
                             <div class="cuadernos-toolbar" id="cuadernos-toolbar" role="toolbar" aria-label="Formato de texto">
                                 <button type="button" data-cmd="formatBlock" data-valor="H1" title="Título grande" aria-label="Título grande">H1</button>
@@ -814,7 +810,13 @@
                                 <button type="button" data-cmd="removeFormat" title="Quitar formato" aria-label="Quitar formato">⌫</button>
                             </div>
 
-                            <div id="cuadernos-contenido" class="cuadernos-contenido" contenteditable="true" spellcheck="true" aria-label="Contenido de la nota"></div>
+                            <!-- La tapa, y encima la hoja con su espiral -->
+                            <div class="tapa-libreta" id="tapa-libreta">
+                                <div class="hoja-libreta">
+                                    <input type="text" id="cuadernos-titulo-pagina" class="cuadernos-titulo-pagina" placeholder="Título" aria-label="Título de la libreta">
+                                    <div id="cuadernos-contenido" class="cuadernos-contenido" contenteditable="true" spellcheck="true" aria-label="Contenido de la libreta"></div>
+                                </div>
+                            </div>
 
                             <div class="cuadernos-pie-editor">
                                 <span id="cuadernos-contador" class="cuadernos-contador"></span>
@@ -1213,6 +1215,12 @@
             </section>
 
             <section class="seccion-mi-espacio">
+                <h4>🔮 Rincón brujil <small class="texto-ayuda">(opcional)</small></h4>
+                <label class="fila-interruptor"><input type="checkbox" id="chk-brujil"> Encender lo brujil</label>
+                <p class="texto-ayuda">Una carta para cada día en Hoy, y en 🫙 Mi rincón: ritual de luna, diario de sueños y la rueda del año del hemisferio sur. Si lo apagas, se esconde sin borrar nada.</p>
+            </section>
+
+            <section class="seccion-mi-espacio">
                 <h4>🪁 Feriados</h4>
                 <label class="fila-interruptor"><input type="checkbox" id="chk-feriados"> Mostrar los feriados de Chile</label>
             </section>
@@ -1267,7 +1275,7 @@
             </div>
 
             <div id="modal-notas-cuaderno" class="campo modal-notas-cuaderno oculto">
-                <label>📓 Notas de Cuadernos de este día:</label>
+                <label>📓 Libretas de Cuadernos de este día:</label>
                 <ul id="modal-lista-notas-cuaderno" class="modal-lista-notas-cuaderno"></ul>
             </div>
 
@@ -1481,6 +1489,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=31"></script>
+    <script src="js/storage.js?v=32"></script>
 </body>
 </html>

@@ -159,7 +159,7 @@ if (location.hash && /^#[\w-]+$/.test(location.hash)) {
         btn.title = texto;
         // Minimizada: el nombre de cada sección aparece en el globito al pasar el mouse.
         document.querySelectorAll('.sidebar .btn-pestana').forEach(b => {
-            if (mini) b.setAttribute('data-tooltip', b.getAttribute('aria-label') || '');
+            if (mini || b.closest('.pie-menu')) b.setAttribute('data-tooltip', b.getAttribute('aria-label') || '');
             else b.removeAttribute('data-tooltip');
         });
     }

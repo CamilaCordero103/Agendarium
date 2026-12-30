@@ -16,8 +16,8 @@
         {
             icono: '☀️', titulo: 'Tu día en Hoy', ir: 'inicio', items: [
                 'Toca una <b>carita</b> cada vez que quieras: puedes registrar varios ánimos en el día (porque a veces parte bien y termina mal, o al revés).',
-                'Suma <b>vasos de agua</b> o marca té, café, jugo…: cada bebida cuenta lo que vale en agua.',
-                'Escribe tu <b>diario</b>, tus comidas y agrega fotos. Con <b>📸 Guardar scrapbook</b> descargas tu día como una imagen bonita.',
+                'Suma <b>vasos de agua</b> o marca té, café, jugo…: cada bebida cuenta lo que vale en agua. ¿Te equivocaste? Toca la bebida en la lista de abajo y se quita.',
+                'Escribe tu <b>diario</b> y agrega fotos. Con <b>📸 Guardar scrapbook</b> descargas tu día como una imagen bonita.',
                 'Desde las 18:00 aparece el <b>🌙 Cierre del día</b>: qué agradeces y qué quieres para mañana.',
                 '🎈 Los <b>cumpleaños</b> y ❤️ <b>aniversarios</b> que anotes como evento se repiten solos cada año, y Hoy te avisa cuando se acercan (eliges cuántos días antes en ⚙️ Mi espacio).',
                 '⏰ Si algo de hoy tiene hora, arriba verás qué viene <b>ahora</b> y qué es lo <b>próximo</b>.',
@@ -60,15 +60,16 @@
         },
         {
             icono: '🐢', titulo: 'Hábitos y rutinas', ir: 'habitos', items: [
-                'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨: una sorpresa distinta cada mes, o la que dejes fija en <b>Elegir ilustración</b>.',
+                'En <b>Hábitos</b> creas tus hábitos y los marcas día a día. Mientras avanzas el mes se revela una ilustración en píxeles 🎨 (se completa el último día, y perdona hasta un 10% de olvidos): una sorpresa distinta cada mes, o la que dejes fija en <b>Elegir ilustración</b>.',
                 '¿Feriado, vacaciones o licencia? Marca <b>🏖️ día libre</b> en los hábitos que no tocaban: no suma, pero <b>tampoco corta tu racha</b>. En Hoy está el botón 🏖️ junto a cada hábito, y en la tabla del mes cada toque cambia la casilla: ✓ → 🏖️ → vacía. También sirve para días que ya pasaron.',
-                'Las <b>rutinas</b> son listas cortas (de mañana, de noche…) que se desmarcan solas cada día. Créalas con <b>🌅 Mis rutinas</b>.'
+                'Las <b>rutinas</b> son listas cortas (de mañana, de noche…) que se desmarcan solas cada día y se pliegan al terminarlas (toca el título para verlas). Créalas con <b>🌅 Mis rutinas</b>.'
             ]
         },
         {
             icono: '📓', titulo: 'Notas y cuadernos', ir: 'cuadernos', items: [
                 '<b>Notas:</b> un muro de post-its para cosas rápidas.',
-                '<b>Cuadernos:</b> notas largas con títulos, listas y casillas, ordenadas en cuadernos. Puedes exportarlas a PDF, Word o texto.',
+                '<b>Cuadernos:</b> abre una libreta cada vez que quieras, con títulos, listas y casillas, y vuelve a ella cuando quieras: todas quedan en <b>📚 Mi estante</b>, ordenadas en cuadernos. Puedes exportarlas a PDF, Word o texto.',
+                'En el computador, las flechitas <b>«</b> achican los paneles para que tu hoja quede grande. Con 🎨 (al pasar por un cuaderno) eliges su papel y el color de la tapa.',
                 'Desde Hoy también puedes leer tus cuadernos sin cambiar de pestaña.'
             ]
         },
@@ -88,14 +89,24 @@
         {
             icono: '📅', titulo: 'Semana, mes y año', ir: 'semanal', items: [
                 '<b>Semana:</b> tu enfoque y el <b>✨ Resumen de la semana</b>.',
-                '<b>Mes:</b> toca un día para ver o editar todo lo que pasó ese día. Con <b>Resumen del mes</b> ves tu mes completo (y los primeros días de cada mes, Hoy te lo ofrece).',
+                '<b>Mes:</b> toca un día para ver o editar todo lo que pasó ese día. Ahí también puedes anotar tus 🍽️ <b>comidas</b>. Con <b>Resumen del mes</b> ves tu mes completo (y los primeros días de cada mes, Hoy te lo ofrece).',
+                '🎆 <b>Tu año:</b> en Año, tu mascota te cuenta todo lo que viviste, lámina por lámina, y al final guardas una imagen.',
+                '🔍 <b>Lo que tus días cuentan:</b> en el Resumen de la semana, un hallazgo sobre lo que suele acompañar tus días buenos.',
                 '<b>Año:</b> tus metas y tu año en píxeles de colores según tu ánimo.',
                 '🕰️ <b>Un día como hoy</b> (en Hoy) te muestra lo que viviste hace un mes o un año.'
             ]
         },
         {
+            icono: '🔮', titulo: 'Rincón brujil (opcional)', abrir: 'btn-mi-espacio', items: [
+                'Viene apagado. Enciéndelo en ⚙️ Mi espacio → <b>🔮 Rincón brujil</b>.',
+                '🃏 <b>Carta del día:</b> en Hoy sacas una carta con un mensaje y una pregunta, que puedes llevar a tu diario.',
+                '🌑 <b>Ritual de luna:</b> en Mi rincón escribes qué quieres sembrar y en la luna llena vuelve a ti.',
+                '💤 <b>Diario de sueños</b> con los símbolos que se repiten, y 🌿 <b>rueda del año</b> con las estaciones del hemisferio sur.'
+            ]
+        },
+        {
             icono: '🔍', titulo: 'Buscar', abrir: 'btn-buscar', items: [
-                'Está arriba del menú (en el celular, la 🔍 junto al saludo). Busca en todo: tareas, notas, diario, cartas, gastos… Da lo mismo si escribes con o sin tildes.',
+                'Está arriba del menú (en el celular, la 🔍 junto al saludo). Busca en todo: tareas, notas, cuadernos, diario, cartas, gastos… Da lo mismo si escribes con o sin tildes.',
                 'También encuentra <b>funciones</b>: escribe «feriados», «colores» o «stickers» y te lleva directo.',
                 'Atajo en el computador: <b>Ctrl + K</b> o la tecla <b>/</b>.'
             ]
@@ -103,6 +114,8 @@
         {
             icono: '⚙️', titulo: 'Mi espacio', abrir: 'btn-mi-espacio', items: [
                 'Toca el título de cada parte para abrirla o cerrarla.',
+                '📱 <b>Menú del celular:</b> elige tus 4 favoritas para la barra de abajo, o quítala y usa las tres rayitas ☰.',
+                '📊 <b>Lo que más uso:</b> cuántos días abres cada sección. Se queda solo en ese aparato.',
                 '🧩 <b>¿Qué quieres usar?</b> Apaga las secciones que no necesites (billetera, cuadernos…) y desaparecen del menú. Tus datos no se borran.',
                 'Tu nombre, tu cumpleaños, tu color favorito, los sonidos y la <b>decoración de temporada</b> (🎄 en diciembre, 🍂 en otoño…), que puedes apagar.',
                 'Elige una <b>mascota</b> 🐾 que te acompañe (tócala varias veces: también da tips 💡), mira tus <b>rachas</b> 🔥 y, si quieres, activa el seguimiento del <b>ciclo menstrual</b> 🌙.',

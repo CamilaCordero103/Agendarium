@@ -72,7 +72,14 @@
 
     window.Modulos = {
         recargar() { config = leer(); aplicar(); dibujarOpciones(); },
-        encendido
+        encendido,
+        apagar(id) {
+            if (!encendido(id)) return;
+            config.apagados = [...config.apagados, id];
+            guardar();
+            aplicar();
+            dibujarOpciones();
+        }
     };
     aplicar();
     dibujarOpciones();

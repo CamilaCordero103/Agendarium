@@ -777,6 +777,11 @@ function renderizarModuloHabitos() {
 
     let totalCasillasPosibles = 0;
     let totalCasillasCompletadas = 0;
+    let posiblesHastaHoy = 0;
+    const sumarPosible = clave => {
+        totalCasillasPosibles++;
+        if (clave <= obtenerClaveHoy()) posiblesHastaHoy++;
+    };
 
     listaHabitos.forEach((habito, index) => {
         if (!habito.fechaCreacion) {
@@ -951,7 +956,7 @@ function renderizarModuloHabitos() {
             if (aplica && esHabitoConMeta(habito)) {
                 // Hábito por cantidad: muestra lo avanzado y al hacer clic pide la cantidad.
                 const cantidad = cantidadHabito(habito, claveFecha);
-                if ((!esPrevio || estaMarcado) && !libre) totalCasillasPosibles++;
+                if ((!esPrevio || estaMarcado) && !libre) sumarPosible(claveFecha);
                 if (libre) {
                     celdaCheck.classList.add('libre');
                     celdaCheck.textContent = '🏖️';
@@ -978,7 +983,7 @@ function renderizarModuloHabitos() {
                 celdaCheck.title = "Día no programado";
             } else if (esPrevio) {
                 if (estaMarcado) {
-                    totalCasillasPosibles++;
+                    sumarPosible(claveFecha);
                     totalCasillasCompletadas++;
                     celdaCheck.classList.add('marcado');
                     celdaCheck.textContent = "✓";
@@ -997,7 +1002,7 @@ function renderizarModuloHabitos() {
                 });
             } else {
                 // Cada toque avanza: vacío → ✓ hecho → 🏖️ día libre → vacío.
-                if (!libre) totalCasillasPosibles++;
+                if (!libre) sumarPosible(claveFecha);
                 if (libre) {
                     celdaCheck.classList.add('libre');
                     celdaCheck.textContent = '🏖️';
@@ -1032,9 +1037,13 @@ function renderizarModuloHabitos() {
     contenedorTabla.scrollLeft = deslizado.x;
     contenedorTabla.scrollTop = deslizado.y;
 
-    const META_FLEXIBLE = 80;
-    const porcentajeReal = totalCasillasPosibles > 0 ? (totalCasillasCompletadas / totalCasillasPosibles) * 100 : 0;
-    const porcentajeAjustado = Math.min(100, Math.round((porcentajeReal / META_FLEXIBLE) * 100));
+    // Se perdona hasta un 10% de casillas sin marcar, pero la ilustración nunca va más
+    // adelantada que el mes: el 100% llega recién el último día que toca.
+    const META_FLEXIBLE = 0.9;
+    const avance = totalCasillasPosibles > 0
+        ? Math.min(1, totalCasillasCompletadas / totalCasillasPosibles / META_FLEXIBLE, posiblesHastaHoy / totalCasillasPosibles)
+        : 0;
+    const porcentajeAjustado = avance === 1 ? 100 : Math.min(99, Math.round(avance * 100));
 
     renderizarPixelArtCanvas(porcentajeAjustado);
 }

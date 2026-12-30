@@ -269,6 +269,7 @@
         { t: '¿Día difícil? Toca 🫶 Día suave y Hoy te muestra solo lo esencial.' },
         { t: '¿Respiramos? Toca 🌬️ Calma, arriba en Hoy. Es un minutito.' },
         { t: 'Puedes marcar varias caritas en un mismo día. Los días tienen capítulos 📖' },
+        { t: '¿Anotaste algo de más? Toca esa bebida en la lista y se quita 💧' },
         { t: 'El té, el café y la sopa también suman agua. ¡Hasta el mate! 🧉' },
         { t: 'En 📖 Diario puedes pegar hasta 4 stickers por día. ¿Hay uno mío? ✨' },
         { t: 'Con 📸 Guardar scrapbook tu día se convierte en una imagen bonita.' },
@@ -277,6 +278,9 @@
         { t: 'En ⚙️ Mi espacio cambias los colores de Agendarium. Yo combino con todos 🎨' },
         { t: '¿No usas alguna sección? Apágala en ⚙️ Mi espacio. Tus datos se quedan guardaditos 🧩' },
         { t: 'Tu brote puede terminar en flor o en cactus: lo eliges en ⚙️ Mi espacio 🌵' },
+        { t: '¿Quieres cartas, lunas y sueños? Enciende lo 🔮 brujil en ⚙️ Mi espacio' },
+        { t: 'En 🎯 Año hay un botón 🎆 Tu año. Yo te lo cuento, por si te tienta', modulo: 'anual' },
+        { t: 'Desde el celular, en ⚙️ Mi espacio eliges qué 4 secciones van en tu barra de abajo 📱' },
         { t: 'Toca el brote del menú para ver cuánto le falta para florecer 🌱' },
         { t: '¿Ya descargaste una copia de seguridad? Está en 💾. Una galletita de repuesto, pero de datos.' },
         { t: '¿Una tarea gigante? Toca ＋ Paso y córtala en pedacitos, como el queso 🧀', modulo: 'tareas' },
@@ -425,6 +429,7 @@
         if (feriado) opciones.push(`Hoy es feriado: ${feriado}. Modo descanso activado 🪁`);
         const sueno = (datos.sueno || {}).calidad;
         if (sueno === 1) opciones.push('Sé que dormiste mal. Hoy todo en versión suave, ¿ya? 🫶');
+        if (sueno === 2.5) opciones.push('Dormiste normal. Y normal está súper bien 😌');
         if (sueno === 3) opciones.push('¡Dormiste rico! Se te nota en la carita 😴✨');
         const ultimoAnimo = datos.animo;
         if (ultimoAnimo === '😔') opciones.push('Me quedo cerquita. No hay que decir nada 🤍', 'Los días grises también pasan. Yo te acompaño ☁️');
@@ -531,6 +536,7 @@
     if (btnSaludo) btnSaludo.addEventListener('click', dibujarOpciones);
 
     window.Mascota = {
+        quien: () => (actual() ? { emoji: actual().emoji, nombre: nombre() } : null),
         recargar() { config = leer(); dibujarOpciones(); actualizarEstado(); },
         decir
     };

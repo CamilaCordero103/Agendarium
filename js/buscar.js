@@ -21,14 +21,15 @@
 
     // ---------- Funciones de la app ----------
     // "donde" se muestra; "claves" son otras palabras con que alguien la buscaría.
-    // Para llegar: tarjeta (de Hoy) · ir (sección) + ver (se resalta) · tocar (id que se presiona) · espacio (parte de Mi espacio).
+    // Para llegar: tarjeta (de Hoy) · ir (sección) + ver (se resalta) · tocar (id que se presiona) · espacio (parte de Mi espacio) · dia (campo de la ventana del día).
     const FUNCIONES = [
         { icono: '💭', titulo: 'Ánimo de hoy', donde: 'Hoy', claves: 'emocion carita sentir', tarjeta: 'animo' },
         { icono: '💧', titulo: 'Control de hidratación', donde: 'Hoy', claves: 'agua vaso bebida te cafe jugo mate', tarjeta: 'agua' },
         { icono: '😴', titulo: '¿Cómo dormiste?', donde: 'Hoy', claves: 'sueno dormir horas', tarjeta: 'sueno' },
         { icono: '💊', titulo: 'Remedios y vitaminas', donde: 'Hoy', claves: 'pastillas medicamentos', tarjeta: 'remedios' },
         { icono: '⏱️', titulo: 'Temporizador', donde: 'Hoy', claves: 'pomodoro cronometro reloj timer', tarjeta: 'temporizador' },
-        { icono: '📖', titulo: 'Diario, comidas y fotos', donde: 'Hoy', claves: 'escribir imagen almuerzo cena desayuno once', tarjeta: 'diario' },
+        { icono: '📖', titulo: 'Diario y fotos', donde: 'Hoy', claves: 'escribir imagen', tarjeta: 'diario' },
+        { icono: '🍽️', titulo: 'Registro de comidas', donde: 'Mes, al tocar un día', claves: 'desayuno almuerzo cena once snacks', ir: 'calendario', dia: 'modal-desayuno' },
         { icono: '✨', titulo: 'Stickers', donde: 'Hoy, en Diario', claves: 'pegar decorar', tarjeta: 'diario' },
         { icono: '📸', titulo: 'Guardar scrapbook', donde: 'Hoy, en Diario', claves: 'imagen descargar foto', tarjeta: 'diario', ver: '#btn-scrapbook-hoy' },
         { icono: '🕰️', titulo: 'Un día como hoy', donde: 'Hoy', claves: 'recuerdo pasado', tarjeta: 'recuerdo' },
@@ -55,10 +56,16 @@
         { icono: '🔁', titulo: 'Movimientos fijos', donde: 'Billetera', claves: 'suscripciones arriendo sueldo recurrentes', ir: 'billetera', ver: '#lista-recurrentes-billetera' },
         { icono: '🛒', titulo: 'Lista de compras', donde: 'Despensa', claves: 'supermercado comprar', ir: 'despensa', ver: '#input-item-compra' },
         { icono: '📤', titulo: 'Compartir la lista de compras', donde: 'Despensa', claves: 'whatsapp enviar', ir: 'despensa', ver: '#btn-compartir-compras' },
+        { icono: '🎆', titulo: 'Tu año en Agendarium', donde: 'Año', claves: 'resumen anual wrapped 2026 2027', ir: 'anual', tocar: 'btn-ver-mi-ano' },
+        { icono: '🃏', titulo: 'Carta del día', donde: 'Hoy', claves: 'tarot oraculo brujil', tarjeta: 'brujil', brujil: true },
+        { icono: '🌑', titulo: 'Ritual de luna', donde: 'Mi rincón', claves: 'llena nueva intencion soltar brujil', ir: 'rincon', ver: '#brujil-luna', brujil: true },
+        { icono: '💤', titulo: 'Diario de sueños', donde: 'Mi rincón', claves: 'sone dormir brujil', ir: 'rincon', ver: '#brujil-suenos', brujil: true },
+        { icono: '🌿', titulo: 'Rueda del año', donde: 'Mi rincón', claves: 'solsticio equinoccio samhain yule brujil', ir: 'rincon', ver: '#brujil-rueda', brujil: true },
         { icono: '🫙', titulo: 'Frasco de momentos lindos', donde: 'Mi rincón', claves: 'recuerdo guardar', ir: 'rincon', ver: '#input-momento' },
         { icono: '✉️', titulo: 'Escribir una carta', donde: 'Mi rincón', claves: 'futuro', ir: 'rincon', ver: '#btn-escribir-carta' },
         { icono: '👋', titulo: 'Tu nombre y cumpleaños', donde: 'Mi espacio', claves: 'saludo apodo', espacio: 'input-nombre-mi-espacio' },
         { icono: '🧩', titulo: 'Elegir qué secciones usar', donde: 'Mi espacio', claves: 'apagar encender ocultar menu modulos', espacio: 'opciones-modulos' },
+        { icono: '📱', titulo: 'Menú del celular', donde: 'Mi espacio', claves: 'barra abajo favoritas rayitas', espacio: 'chk-barra-abajo' },
         { icono: '🎈', titulo: 'Recordatorios de fechas', donde: 'Mi espacio', claves: 'cumpleanos aniversarios repiten', espacio: 'chk-recordatorios' },
         { icono: '🎨', titulo: 'Colores', donde: 'Mi espacio', claves: 'fondo enfasis tema personalizar', espacio: 'btn-colores-originales' },
         { icono: '🍂', titulo: 'Fondo vivo', donde: 'Mi espacio', claves: 'estacion decoracion navidad nieve lluvia luces', espacio: 'chk-estaciones' },
@@ -66,6 +73,8 @@
         { icono: '🐾', titulo: 'Tu mascota', donde: 'Mi espacio', claves: 'gato perro animal cambiar', espacio: 'opciones-mascota' },
         { icono: '🔥', titulo: 'Rachas', donde: 'Mi espacio', claves: 'dias seguidos', espacio: 'caja-rachas' },
         { icono: '🌙', titulo: 'Ciclo menstrual', donde: 'Mi espacio', claves: 'periodo regla', espacio: 'chk-ciclo' },
+        { icono: '🔮', titulo: 'Rincón brujil', donde: 'Mi espacio', claves: 'cartas luna suenos tarot bruja esoterico', espacio: 'chk-brujil' },
+        { icono: '📊', titulo: 'Lo que más uso', donde: 'Mi espacio', claves: 'uso cuenta estadisticas', espacio: 'chk-uso' },
         { icono: '🪁', titulo: 'Feriados', donde: 'Mi espacio', claves: 'chile festivos', espacio: 'chk-feriados' },
         { icono: '🔊', titulo: 'Sonidos', donde: 'Mi espacio', claves: 'pop silencio ruido', espacio: 'chk-sonidos' },
         { icono: '💾', titulo: 'Copia de seguridad', donde: 'Menú', claves: 'respaldo backup drive google exportar importar datos', tocar: 'btn-modal-backup' },
@@ -98,6 +107,14 @@
             return;
         }
         if (f.ir) mostrarPestana(f.ir);
+        // Algo que vive en la ventana del día: abre la de hoy, justo en esa parte.
+        if (f.dia) {
+            setTimeout(() => {
+                abrirDia(obtenerClaveHoy());
+                setTimeout(() => $(f.dia) && $(f.dia).closest('.campo').scrollIntoView({ block: 'center' }), 60);
+            }, 60);
+            return;
+        }
         // En el celular algunas cosas están en otra pantalla de la misma sección.
         const volver = f.antes && document.querySelector(f.antes);
         if (volver && volver.getClientRects().length) volver.click();
@@ -119,6 +136,7 @@
         if (palabras.join('').length < 3) return [];
         const on = id => !id || !window.Modulos || Modulos.encendido(id);
         return FUNCIONES
+            .filter(f => !f.brujil || (window.Brujil && Brujil.activo()))
             .filter(f => on(f.tarjeta ? MODULO_DE_TARJETA[f.tarjeta] : f.ir))
             .map(f => {
                 const partir = t => normalizar(t).split(/[^a-z0-9]+/);
@@ -137,6 +155,9 @@
     function indice() {
         const items = [];
         const agregar = (icono, tipo, titulo, texto, fecha, abrir) => items.push({ icono, tipo, titulo: titulo || '', texto: texto || '', fecha: fecha || '', abrir });
+        if (window.Brujil && Brujil.activo()) {
+            Brujil.suenos().forEach(s => agregar('💤', 'Sueño', fechaCorta(s.fecha), [s.texto, ...(s.simbolos || [])].filter(Boolean).join(' · '), s.fecha, () => Brujil.abrirRincon('brujil-suenos')));
+        }
         // Lo de una sección apagada (🧩 Mi espacio) no aparece en la búsqueda.
         const on = id => !window.Modulos || Modulos.encendido(id);
 

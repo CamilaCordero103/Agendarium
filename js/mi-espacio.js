@@ -433,6 +433,7 @@
         $('select-estacion').value = config.estacion;
         $('chk-sonidos').checked = Sonidos.activos();
         $('chk-ciclo').checked = !!config.ciclo;
+        $('chk-brujil').checked = !!config.brujil;
         $('chk-feriados').checked = config.feriados !== false;
         actualizarOpcionAutomatica();
         dibujarMuestras();
@@ -460,6 +461,7 @@
             const apagadas = seccion.querySelectorAll('#opciones-modulos .opcion-modulo:not(.activa)').length;
             return apagadas ? `${apagadas} apagada${apagadas === 1 ? '' : 's'}` : 'Todo';
         }
+        if (tiene('chk-barra-abajo')) return $('chk-barra-abajo').checked ? 'Barra abajo' : 'Tres rayitas';
         if (tiene('chk-recordatorios')) {
             const fechas = seccion.querySelectorAll('.fila-fecha-anual').length;
             return !$('chk-recordatorios').checked ? 'No' : fechas ? `${fechas} fecha${fechas === 1 ? '' : 's'}` : 'Sí';
@@ -471,6 +473,8 @@
             return elegida && !nombre.disabled ? `${elegida.textContent} ${nombre.value || nombre.placeholder}` : 'Sin mascota';
         }
         if (tiene('chk-ciclo')) return siNo('chk-ciclo');
+        if (tiene('chk-brujil')) return siNo('chk-brujil');
+        if (tiene('chk-uso')) return siNo('chk-uso');
         if (tiene('chk-feriados')) return siNo('chk-feriados');
         if (tiene('chk-sonidos')) return siNo('chk-sonidos');
         return '';
@@ -559,6 +563,12 @@
         guardar();
         refrescarVistasDia();
         mostrarToast(e.target.checked ? '🌙 Listo. Registra tu período en la ventana de cada día.' : 'Seguimiento del ciclo desactivado');
+    });
+    $('chk-brujil').addEventListener('change', (e) => {
+        config.brujil = e.target.checked;
+        guardar();
+        Brujil.dibujar();
+        mostrarToast(e.target.checked ? '🔮 Encendido. Tu carta te espera en Hoy.' : 'Lo brujil se fue a dormir (todo sigue guardado)');
     });
     $('chk-feriados').addEventListener('change', (e) => {
         config.feriados = e.target.checked;

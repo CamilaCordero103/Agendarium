@@ -106,25 +106,3 @@ const refrescarCalendariosTrasAgua = crearDebounce(() => {
     renderizarVistaSemana();
     renderizarVistaAno();
 }, 500);
-
-const btnSumarAgua = document.getElementById('btn-sumar-agua');
-const btnRestarAgua = document.getElementById('btn-restar-agua');
-
-if (btnSumarAgua) {
-    btnSumarAgua.addEventListener('click', () => {
-        const claveHoy = obtenerClaveHoy();
-        const datos = Almacen.leerJSON(claveHoy) || {};
-        const actual = typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
-        if (actual + 1 === META_VASOS_AGUA) Sonidos.celebrar(); else Sonidos.pop(0.9);
-        guardarVasosAgua(actual + 1, { esAgua: true });
-    });
-}
-
-if (btnRestarAgua) {
-    btnRestarAgua.addEventListener('click', () => {
-        const claveHoy = obtenerClaveHoy();
-        const datos = Almacen.leerJSON(claveHoy) || {};
-        const actual = typeof datos.vasosAgua === 'number' ? datos.vasosAgua : 0;
-        guardarVasosAgua(actual - 1, { esAgua: true });
-    });
-}

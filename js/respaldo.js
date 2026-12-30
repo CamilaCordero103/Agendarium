@@ -38,7 +38,7 @@ const LISTAS_SINCRONIZABLES = [
     'mis_gastos_agenda', 'mis_compras_agenda', 'mi_stock_agenda',
     'mis_cuadernos_agenda', 'mis_paginas_cuadernos', 'mis_recurrentes_billetera',
     'mi_frasco_momentos', 'mis_cartas_futuro', 'mis_rutinas', 'mis_eventos_anuales', 'mis_remedios',
-    'mis_etiquetas_tareas'
+    'mis_etiquetas_tareas', 'mis_rituales_luna', 'mis_suenos'
 ];
 const CLAVES_NO_EXPORTABLES = ['__ultimo_respaldo', 'cache_clima'];
 const MARCA_RESPALDO = '__agendarium_respaldo';
@@ -353,6 +353,7 @@ function recargarTodoDesdeAlmacen() {
     if (window.Mascota) Mascota.recargar();
     if (window.EventosAnuales) EventosAnuales.recargar();
     if (window.Modulos) Modulos.recargar();
+    if (window.Brujil) Brujil.refrescar();
     if (window.Recordatorios) Recordatorios.recargar();
     refrescarModalDiaAbierto();
 }

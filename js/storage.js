@@ -295,18 +295,18 @@ const Almacen = (() => {
 
 // Carga el resto de la app solo cuando los datos ya están en memoria.
 // Cambia este número (junto con sw.js e index.html) en cada publicación: así nadie mezcla archivos viejos y nuevos.
-const VERSION_ARCHIVOS = '31';
+const VERSION_ARCHIVOS = '32';
 
 (function arrancarAgendarium() {
     // El orden importa: cada archivo puede usar lo que definieron los anteriores.
     // "arranque.js" va después de los módulos de script.js porque dibuja todo al iniciar.
     const scripts = [
         'ui.js',
-        'base.js', 'feriados.js', 'calendario.js', 'tareas.js', 'notas.js', 'habitos.js', 'hoy.js',
+        'base.js', 'lunas.js', 'feriados.js', 'calendario.js', 'tareas.js', 'notas.js', 'habitos.js', 'hoy.js',
         'semana.js', 'ano.js', 'casa.js', 'respaldo.js', 'agua.js', 'temporizador.js',
         'bienestar.js', 'scrapbook.js', 'billetera.js', 'despensa.js', 'dia-cozy.js',
         'arranque.js',
-        'billetera-extra.js', 'cuadernos.js', 'cuadernos-hoy.js', 'clima.js', 'extras.js', 'mi-espacio.js', 'rincon.js', 'ciclo.js', 'rutinas.js', 'rachas.js', 'mascota.js', 'buscar.js', 'nube.js', 'eventos-anuales.js', 'modulos.js', 'recordatorios.js', 'cuidados.js', 'guia.js'
+        'billetera-extra.js', 'cuadernos.js', 'cuadernos-hoy.js', 'clima.js', 'extras.js', 'mi-espacio.js', 'rincon.js', 'ciclo.js', 'rutinas.js', 'rachas.js', 'mascota.js', 'buscar.js', 'nube.js', 'eventos-anuales.js', 'modulos.js', 'menu.js', 'hallazgos.js', 'brujil.js', 'mi-ano.js', 'recordatorios.js', 'cuidados.js', 'guia.js', 'uso.js'
     ].map(nombre => `js/${nombre}?v=${VERSION_ARCHIVOS}`);
 
     // Se piden todos juntos (precarga) y se ejecutan en orden cuando tus datos ya están en memoria.

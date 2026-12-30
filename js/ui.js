@@ -197,10 +197,18 @@ const Dialogo = (function () {
 const Atras = (() => {
     const pila = []; // [{ token, cerrar }]
     let ignorar = 0;
+    let sobrantes = 0; // pasos por quitar; si enseguida se abre otra cosa, se reutilizan
+    let porAgregar = 0; // pasos que esperan a que el historial termine de retroceder
 
     function abrir(token, cerrar) {
         if (pila.some(e => e.token === token)) return;
         pila.push({ token, cerrar });
+        if (sobrantes > 0) { sobrantes--; return; } // algo se cerró para abrir esto: usa su mismo paso
+        if (ignorar > 0) { porAgregar++; return; }
+        agregarPaso();
+    }
+
+    function agregarPaso() {
         try { history.pushState({ agendariumAtras: pila.length }, ''); } catch (e) { /* sin historial */ }
     }
 
@@ -208,14 +216,25 @@ const Atras = (() => {
         const i = pila.findIndex(e => e.token === token);
         if (i === -1) return; // ya se quitó (se cerró con "atrás")
         pila.splice(i, 1);
-        if (history.state && history.state.agendariumAtras) {
-            ignorar++;
-            try { history.back(); } catch (e) { ignorar--; }
-        }
+        if (porAgregar > 0) { porAgregar--; return; } // su paso aún no se agregaba
+        sobrantes++;
+        setTimeout(quitarSobrantes, 50);
+    }
+
+    function quitarSobrantes() {
+        const cuantos = sobrantes;
+        sobrantes = 0;
+        if (!cuantos || !(history.state && history.state.agendariumAtras)) return;
+        ignorar++;
+        try { history.go(-cuantos); } catch (e) { ignorar--; }
     }
 
     window.addEventListener('popstate', () => {
-        if (ignorar > 0) { ignorar--; return; }
+        if (ignorar > 0) {
+            ignorar--;
+            if (!ignorar) while (porAgregar > 0) { porAgregar--; agregarPaso(); }
+            return;
+        }
         const arriba = pila.pop();
         if (arriba) {
             try { arriba.cerrar(); } catch (e) { console.warn(e); }

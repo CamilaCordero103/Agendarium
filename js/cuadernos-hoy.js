@@ -51,11 +51,11 @@
     }
 
     function textoVacio() {
-        if (buscador.value.trim()) return 'No encontré notas con ese texto.';
+        if (buscador.value.trim()) return 'No encontré libretas con ese texto.';
         const f = filtroEfectivo(API.notas());
-        if (f === 'hoy') return 'No hay notas ligadas a hoy. Crea una con "＋ Nueva nota de hoy…" o liga una desde Cuadernos con 📅.';
-        if (f === 'fijadas') return 'Aún no fijas notas. En Cuadernos, usa 📌 o ⭐ para tenerlas siempre a mano aquí.';
-        return 'Todavía no tienes notas en Cuadernos.';
+        if (f === 'hoy') return 'No hay libretas ligadas a hoy. Crea una con "＋ Nueva libreta de hoy…" o liga una desde Cuadernos con 📅.';
+        if (f === 'fijadas') return 'Aún no fijas libretas. En Cuadernos, usa 📌 o ⭐ para tenerlas siempre a mano aquí.';
+        return 'Tu estante está vacío. Abre tu primera libreta en Cuadernos 📚';
     }
 
     function dibujarFiltros() {
@@ -85,7 +85,7 @@
             boton.setAttribute('aria-pressed', p.id === seleccionadaId ? 'true' : 'false');
             const titulo = crear('span', 'titulo-item-cuadernos-hoy', `${p.fijada ? '📌 ' : ''}${p.favorita ? '⭐ ' : ''}${p.titulo || 'Sin título'}`);
             const resumen = API.textoPlano(p.contenido).slice(0, 90);
-            const extracto = crear('span', 'extracto-item-cuadernos-hoy', resumen || 'Nota vacía');
+            const extracto = crear('span', 'extracto-item-cuadernos-hoy', resumen || 'Libreta vacía');
             const meta = crear('span', 'meta-item-cuadernos-hoy', `${API.nombreCuaderno(p.cuadernoId)} · ${API.formatearFecha(p.editado)}`);
             boton.append(titulo, extracto, meta);
             boton.addEventListener('click', () => {
@@ -102,7 +102,7 @@
         visor.innerHTML = '';
         if (!nota) {
             visor.classList.add('vacio');
-            visor.appendChild(crear('p', 'visor-vacio-texto', '📓 Elige una nota para verla aquí.'));
+            visor.appendChild(crear('p', 'visor-vacio-texto', '📓 Elige una libreta para verla aquí.'));
             return;
         }
         visor.classList.remove('vacio');
@@ -127,7 +127,7 @@
         contenido.innerHTML = sanitizarHTML(nota.contenido || '');
         if (!API.textoPlano(nota.contenido)) {
             contenido.innerHTML = '';
-            contenido.appendChild(crear('p', 'visor-vacio-texto', 'Esta nota está vacía. Ábrela para escribir.'));
+            contenido.appendChild(crear('p', 'visor-vacio-texto', 'Esta libreta está vacía. Ábrela para escribir.'));
         }
         // Los enlaces se abren en otra pestaña para no salir de Agendarium.
         contenido.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });

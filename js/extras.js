@@ -654,7 +654,7 @@
             dato('💧', r.diasConAgua ? (r.sumaAgua / r.diasConAgua).toFixed(1) : '—', `vasos al día · ${r.diasMetaAgua} con meta`),
             dato('☑️', String(r.tareasHechas), 'tareas completadas'),
             dato('🎉', String(r.eventos), 'eventos'),
-            dato('📓', String(r.notasNuevas), 'notas nuevas')
+            dato('📓', String(r.notasNuevas), 'libretas nuevas')
         );
         if (esSemana) grilla.appendChild(dato('🌱', String(r.cuidados), 'cuidados para tu brote'));
         if (r.diasSueno) {
@@ -681,6 +681,10 @@
             seccion.appendChild(ul);
             tarjeta.appendChild(seccion);
         }
+
+        // Un hallazgo por semana (hallazgos.js).
+        const hallazgo = esSemana && typeof Hallazgos !== 'undefined' ? Hallazgos.seccion(fin) : null;
+        if (hallazgo) tarjeta.appendChild(hallazgo);
 
         if (r.habitos.length > 0) {
             const seccion = crear('div', 'seccion-resumen');
