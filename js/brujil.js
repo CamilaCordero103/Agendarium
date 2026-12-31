@@ -119,6 +119,43 @@
         caja.appendChild(zona);
     }
 
+    // ---------- 🌙 La luna en los signos ----------
+    let signoAbierto = false;
+    function dibujarSigno(caja) {
+        const { indice, hasta } = Lunas.signo();
+        const s = SIGNOS_LUNA[indice];
+        const siguiente = SIGNOS_LUNA[(indice + 1) % 12];
+        const hoy = obtenerClaveHoy();
+        const bloque = crear('div', 'luna-signo');
+        const mas = crear('div', 'mas-signo');
+        mas.id = 'mas-signo';
+        // Toda la línea del título abre y cierra; la flechita solo lo anuncia.
+        const cabeza = boton('', 'cabeza-signo', () => { signoAbierto = !signoAbierto; pintar(); });
+        cabeza.setAttribute('aria-controls', 'mas-signo');
+        const flecha = crear('span', 'flecha-signo');
+        flecha.setAttribute('aria-hidden', 'true');
+        cabeza.append(crear('strong', '', `🌙 Luna en ${s.nombre} ${s.simbolo}`), flecha);
+        const pintar = () => {
+            mas.classList.toggle('oculto', !signoAbierto);
+            cabeza.setAttribute('aria-expanded', signoAbierto ? 'true' : 'false');
+            cabeza.title = signoAbierto ? 'Ver menos' : 'Qué significa';
+        };
+        const linea = (titulo, texto) => { const p = crear('p'); p.append(crear('strong', '', `${titulo} `), texto); return p; };
+        const n = diasEntre(hoy, claveDeFecha(hasta));
+        const dia = n === 0 ? 'hoy' : n === 1 ? 'mañana' : `el ${hasta.toLocaleDateString('es-CL', { weekday: 'long' })}`;
+        const hora = hasta.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false });
+        mas.append(
+            crear('p', '', s.trae),
+            linea('🌿 Buen momento para:', s.momento),
+            linea('🍵 Con calma:', s.calma),
+            crear('p', 'texto-ayuda', `Sigue en ${s.nombre} hasta ${dia} a las ${hora}; después pasa a ${siguiente.nombre}. Es para mirarte, no para decidir por ti.`)
+        );
+        // Un consejo por día: la luna pasa dos o tres días en cada signo, y no se repite al día siguiente ni al mes siguiente.
+        bloque.append(cabeza, crear('p', 'consejo-signo', s.consejos[diasEntre('2026-01-01', hoy) % s.consejos.length]), mas);
+        pintar();
+        caja.appendChild(bloque);
+    }
+
     // ---------- 🌑 Ritual de luna ----------
     const rituales = () => (Almacen.leerJSON(CLAVE_RITUALES, []) || []).filter(r => r && r.luna);
     function cicloDe(hoy) {
@@ -312,6 +349,7 @@
         if (caja) {
             caja.innerHTML = '';
             dibujarCarta(caja, girando);
+            dibujarSigno(caja);
             const fiesta = proximasFiestas(hoy, 1)[0];
             const aviso = avisoLuna(hoy);
             const lineas = crear('div', 'lineas-brujil');

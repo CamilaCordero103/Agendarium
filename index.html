@@ -17,9 +17,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Agendarium">
 
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
     <!-- Tus colores de "Mi espacio", antes de dibujar la página -->
-    <script src="js/tema.js?v=32"></script>
+    <script src="js/tema.js?v=33"></script>
     <!-- Librería html2canvas para generar la imagen Scrapbook (se carga sin frenar la página) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
@@ -52,8 +52,6 @@
         };
         setTimeout(window.quitarPantallaInicio, 15000);
     </script>
-
-    <button id="btn-modo" class="btn-modo">🌙 Modo gris</button>
 
     <!-- CONTENEDOR PRINCIPAL DASHBOARD -->
     <div class="app-layout">
@@ -93,6 +91,7 @@
                 <div class="pie-menu">
                 <button type="button" id="btn-guia" class="btn-pestana btn-pestana-especial" aria-label="Guía: todo lo que puedes hacer"><span class="icono-pestana" aria-hidden="true">💡</span><span class="texto-pestana">Guía</span></button>
                 <button type="button" id="btn-mi-espacio" class="btn-pestana btn-pestana-especial" aria-label="Mi espacio"><span class="icono-pestana" aria-hidden="true">⚙️</span><span class="texto-pestana">Mi espacio</span></button>
+                <button type="button" id="btn-modo" class="btn-pestana btn-pestana-especial" aria-label="Cambiar a modo gris"><span class="icono-pestana" aria-hidden="true">🌙</span><span class="texto-pestana">Modo gris</span></button>
                 <button type="button" id="btn-modal-backup" class="btn-pestana btn-pestana-especial" aria-label="Copia de seguridad"><span class="icono-pestana" aria-hidden="true">💾</span><span class="texto-pestana">Copia de seguridad</span><span id="indicador-nube" class="indicador-nube" aria-hidden="true"></span></button>
                 <button type="button" id="btn-instalar-app" class="btn-pestana btn-pestana-especial oculto" aria-label="Instalar app"><span class="icono-pestana" aria-hidden="true">📲</span><span class="texto-pestana">Instalar app</span></button>
                 </div>
@@ -1489,6 +1488,6 @@
         </div>
     </div>
 
-    <script src="js/storage.js?v=32"></script>
+    <script src="js/storage.js?v=33"></script>
 </body>
 </html>

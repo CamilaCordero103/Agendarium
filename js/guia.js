@@ -100,6 +100,7 @@
             icono: '🔮', titulo: 'Rincón brujil (opcional)', abrir: 'btn-mi-espacio', items: [
                 'Viene apagado. Enciéndelo en ⚙️ Mi espacio → <b>🔮 Rincón brujil</b>.',
                 '🃏 <b>Carta del día:</b> en Hoy sacas una carta con un mensaje y una pregunta, que puedes llevar a tu diario.',
+                '🌙 <b>La luna en los signos:</b> debajo de tu carta, en qué signo anda la luna y un consejo distinto cada día. La flechita te cuenta más.',
                 '🌑 <b>Ritual de luna:</b> en Mi rincón escribes qué quieres sembrar y en la luna llena vuelve a ti.',
                 '💤 <b>Diario de sueños</b> con los símbolos que se repiten, y 🌿 <b>rueda del año</b> con las estaciones del hemisferio sur.'
             ]

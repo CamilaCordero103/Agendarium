@@ -51,5 +51,34 @@ const Lunas = (() => {
             return claveDeFecha(aFecha(j + 0.00001 * s / (1 + 0.0334 * cos(W) + 0.0007 * cos(2 * W))));
         });
     }
-    return { momento, entre, proxima, anterior, correr, estaciones };
+
+    // Longitud de la luna en el zodiaco, en grados (0 = comienzo de Aries). Términos principales de Meeus, cap. 47.
+    // Cada término: coeficiente, D, M, M', F.
+    const TERMINOS_LUNA = [
+        [6.288774, 0, 0, 1, 0], [1.274027, 2, 0, -1, 0], [0.658314, 2, 0, 0, 0], [0.213618, 0, 0, 2, 0], [-0.185116, 0, 1, 0, 0], [-0.114332, 0, 0, 0, 2],
+        [0.058793, 2, 0, -2, 0], [0.057066, 2, -1, -1, 0], [0.053322, 2, 0, 1, 0], [0.045758, 2, -1, 0, 0], [-0.040923, 0, 1, -1, 0], [-0.03472, 1, 0, 0, 0],
+        [-0.030383, 0, 1, 1, 0], [0.015327, 2, 0, 0, -2], [-0.012528, 0, 0, 1, 2], [0.01098, 0, 0, 1, -2], [0.010675, 4, 0, -1, 0], [0.010034, 0, 0, 3, 0],
+        [0.008548, 4, 0, -2, 0], [-0.007888, 2, 1, -1, 0], [-0.006766, 2, 1, 0, 0], [-0.005163, 1, 0, -1, 0], [0.004987, 1, 1, 0, 0], [0.004036, 2, -1, 1, 0]
+    ];
+    function longitud(fecha) {
+        const T = (fecha.getTime() / 86400000 + 2440587.5 + 70 / 86400 - 2451545) / 36525;
+        const L = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T;
+        const D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T;
+        const M = 357.5291092 + 35999.0502909 * T;
+        const Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T * T;
+        const F = 93.272095 + 483202.0175233 * T - 0.0036539 * T * T;
+        const E = 1 - 0.002516 * T;
+        const suma = TERMINOS_LUNA.reduce((a, [c, d, m, mp, f]) => a + c * (m ? E : 1) * sen(d * D + m * M + mp * Mp + f * F), 0);
+        return (((L + suma) % 360) + 360) % 360;
+    }
+    // Signo en que está la luna (0 = Aries … 11 = Piscis) y cuándo pasa al siguiente (cada dos días y medio, más o menos).
+    function signo(fecha = new Date()) {
+        const de = ms => Math.floor(longitud(new Date(ms)) / 30);
+        const actual = de(fecha.getTime());
+        let a = fecha.getTime(), b = a;
+        while (de(b) === actual) { a = b; b += 6 * 3600000; }
+        while (b - a > 60000) { const m = (a + b) / 2; if (de(m) === actual) a = m; else b = m; }
+        return { indice: actual, hasta: new Date(b) };
+    }
+    return { longitud, signo, momento, entre, proxima, anterior, correr, estaciones };
 })();

@@ -80,7 +80,13 @@ function aplicarTemaGuardado() {
     const oscuro = Almacen.getItem('tema') === 'oscuro';
     document.body.classList.toggle('modo-oscuro', oscuro);
     try { localStorage.setItem('pref_oscuro', oscuro ? '1' : '0'); } catch (e) { /* solo evita el parpadeo al abrir */ }
-    if (btnModo) btnModo.textContent = oscuro ? '☀️ Modo color' : '🌙 Modo gris';
+    if (btnModo) {
+        const texto = oscuro ? 'Modo color' : 'Modo gris';
+        btnModo.querySelector('.icono-pestana').textContent = oscuro ? '☀️' : '🌙';
+        btnModo.querySelector('.texto-pestana').textContent = texto;
+        btnModo.setAttribute('aria-label', `Cambiar a ${texto.toLowerCase()}`);
+        if (btnModo.hasAttribute('data-tooltip')) btnModo.setAttribute('data-tooltip', btnModo.getAttribute('aria-label'));
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', oscuro ? '#2b2b2b' : '#5798D7');
 }
